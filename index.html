@@ -100,20 +100,24 @@
   #permProto .pp-feature-permission-main, #permProto .pp-feature-field-name { min-width:0; display:flex; align-items:center; gap:8px; font-size:12px; }
   #permProto .pp-feature-permission-row::after, #permProto .pp-feature-field-row::after { content:""; position:absolute; z-index:0; top:0; right:var(--pp-feature-guide-right); bottom:0; width:1px; background:#e1e6ee; box-shadow:var(--pp-feature-auth-col) 0 #e1e6ee, calc(var(--pp-feature-auth-col) + var(--pp-feature-mask-col)) 0 #e1e6ee, calc(var(--pp-feature-auth-col) + var(--pp-feature-mask-col) + var(--pp-feature-search-col)) 0 #e1e6ee, var(--pp-feature-guide-width) 0 #e1e6ee; pointer-events:none; }
   #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row { position:relative; }
-  #permProto .pp-feature-permission-main { display:contents!important; }
-  #permProto .pp-feature-permission-main .pp-permission-name { width:max-content; max-width:calc(100% - 87px - var(--tree-depth) * 26px); align-self:center; justify-self:start; grid-column:1; grid-row:1; margin-left:calc(87px + var(--tree-depth) * 26px); padding:6px 8px; }
+  #permProto .pp-feature-permission-main { width:max-content; max-width:calc(100% - 52px - var(--tree-depth) * 26px); grid-column:1; justify-self:start; margin-left:calc(52px + var(--tree-depth) * 26px); padding:6px 8px; }
+  #permProto .pp-feature-permission-main .pp-permission-name { min-width:0; white-space:nowrap; }
   #permProto .pp-feature-permission-main.pp-change-added .pp-permission-name { border-radius:3px; background:#e8f7ef; color:#16784c; box-shadow:0 0 0 3px #e8f7ef; }
   #permProto .pp-feature-permission-main.pp-change-removed .pp-permission-name { border-radius:3px; background:#fff0f1; color:var(--pp-red); box-shadow:0 0 0 3px #fff0f1; }
   #permProto .pp-feature-field-name { padding:6px 8px 6px calc(52px + var(--tree-depth) * 26px); }
   #permProto .pp-feature-field-row.pp-change-added .pp-feature-field-name { border-radius:3px; background:#e8f7ef; color:#16784c; box-shadow:0 0 0 3px #e8f7ef; }
   #permProto .pp-feature-field-row.pp-change-removed .pp-feature-field-name { border-radius:3px; background:#fff0f1; color:var(--pp-red); box-shadow:0 0 0 3px #fff0f1; }
   #permProto .pp-feature-field-row.pp-change-mixed .pp-feature-field-name { border-radius:3px; background:#fff7e8; color:#9a5a00; box-shadow:0 0 0 3px #fff7e8; }
-  #permProto .pp-feature-permission-main input { z-index:1; align-self:center; grid-column:2; grid-row:1; justify-self:center; margin:0; }
+  #permProto .pp-feature-permission-main input { flex:0 0 auto; margin:0; }
   #permProto #ppFeatureTree input[type="checkbox"] { accent-color:var(--pp-primary)!important; }
   #permProto [data-panel="feature"] .pp-unified-node-head { --pp-feature-auth-col:96px; --pp-feature-mask-col:132px; --pp-feature-search-col:104px; --pp-feature-guide-width:448px; --pp-feature-guide-right:468px; --pp-feature-auth-input-right:412px; min-width:856px; position:relative; padding-right:var(--pp-feature-guide-right); }
   #permProto [data-panel="feature"] .pp-unified-node-head > .pp-check { position:static!important; }
   #permProto [data-panel="feature"] .pp-unified-node-head::after { content:""; position:absolute; z-index:0; top:0; right:var(--pp-feature-guide-right); bottom:0; width:1px; background:#e1e6ee; box-shadow:var(--pp-feature-auth-col) 0 #e1e6ee, calc(var(--pp-feature-auth-col) + var(--pp-feature-mask-col)) 0 #e1e6ee, calc(var(--pp-feature-auth-col) + var(--pp-feature-mask-col) + var(--pp-feature-search-col)) 0 #e1e6ee, var(--pp-feature-guide-width) 0 #e1e6ee; pointer-events:none; }
-  #permProto [data-panel="feature"] .pp-unified-node-head > .pp-check > input { position:absolute; z-index:1; top:50%; right:var(--pp-feature-auth-input-right); margin:0; transform:translateY(-50%); }
+  #permProto [data-panel="feature"] .pp-unified-node-head > .pp-check > input { position:static; flex:0 0 auto; margin:0; transform:none; }
+  #permProto .pp-feature-operation-cell { z-index:1; display:grid; place-items:center; margin:0; }
+  #permProto .pp-feature-permission-row > .pp-feature-operation-cell { align-self:stretch; grid-column:2; grid-row:1; }
+  #permProto [data-panel="feature"] .pp-unified-node-head > .pp-feature-operation-cell { position:absolute; top:0; right:calc(var(--pp-feature-guide-right) - var(--pp-feature-auth-col)); bottom:0; width:var(--pp-feature-auth-col); }
+  #permProto .pp-feature-operation-input { width:16px; height:16px; margin:0; }
   #permProto .pp-feature-field-group > .pp-unified-node-head { min-height:36px; padding-left:calc(78px + var(--tree-depth) * 26px); background:#fafbfe; }
   #permProto .pp-feature-field-group-title { min-width:0; display:flex; align-items:center; gap:8px; color:var(--pp-text); font-size:12px; }
   #permProto .pp-feature-field-group-title strong { font-weight:500; }
@@ -3695,11 +3699,36 @@
     }).join('');
     const tree = $('#ppFeatureTree');
     const featureTreeRows = renderNodes(featureHierarchy);
-    tree.innerHTML = featureTreeRows ? `<div class="pp-feature-column-head"><span></span><span>授权</span><span>加密</span><span>查询</span><span>导出</span></div>${featureTreeRows}` : '<div class="pp-unified-empty">未找到匹配的功能权限</div>';
+    tree.innerHTML = featureTreeRows ? `<div class="pp-feature-column-head"><span></span><span>操作</span><span>加密</span><span>查询</span><span>导出</span></div>${featureTreeRows}` : '<div class="pp-unified-empty">未找到匹配的功能权限</div>';
     renderPermissionChanges('#ppFeatureChanges', collectFeatureChanges(), 'feature');
     indeterminate.forEach(key => {
       const input = [...$$('[data-feature-resource]', tree)].find(item => item.dataset.featureResource === key);
       if (input) input.indeterminate = true;
+    });
+    [...$$('[data-feature-resource]', tree), ...$$('[data-feature-key]', tree)].forEach(source => {
+      source.classList.add('pp-feature-tree-input');
+      const mirror = source.cloneNode(false);
+      const resource = mirror.dataset.featureResource;
+      const featureKey = mirror.dataset.featureKey;
+      mirror.className = 'pp-feature-operation-input';
+      mirror.removeAttribute('data-feature-resource');
+      mirror.removeAttribute('data-feature-key');
+      if (resource) mirror.dataset.featureOperationResource = resource;
+      if (featureKey) mirror.dataset.featureOperationKey = featureKey;
+      mirror.checked = source.checked;
+      mirror.indeterminate = source.indeterminate;
+      mirror.disabled = source.disabled;
+      const label = source.getAttribute('aria-label') || source.closest('label')?.innerText.trim() || '权限';
+      mirror.setAttribute('aria-label', `${label}操作权限`);
+      const cell = document.createElement('label');
+      cell.className = 'pp-feature-operation-cell';
+      cell.appendChild(mirror);
+      source.closest('.pp-feature-permission-row, .pp-unified-node-head')?.appendChild(cell);
+      mirror.addEventListener('change', () => {
+        source.checked = mirror.checked;
+        source.indeterminate = false;
+        source.dispatchEvent(new Event('change', { bubbles:true }));
+      });
     });
     const allValues = Object.keys(featureNodeMap).flatMap(id => [currentFeatureModuleEnabled(id), ...Object.keys(featurePermissions[id]).map(key => currentFeaturePermission(id, key))]);
     const all = $('[data-feature-all]');
