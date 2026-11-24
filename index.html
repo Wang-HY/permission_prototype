@@ -87,12 +87,12 @@
   #permProto #ppRoleStatusToggle.pp-stopped { color:var(--pp-red); }
   #permProto #ppRoleStatusToggle.pp-stopped span { background:var(--pp-red); }
   #permProto .pp-feature-column-head, #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row { --pp-feature-operation-col:104px; --pp-feature-visible-col:96px; --pp-feature-edit-col:96px; --pp-feature-mask-col:96px; --pp-feature-export-col:96px; --pp-feature-guide-width:488px; --pp-feature-guide-right:508px; min-width:896px; display:grid; grid-template-columns:minmax(300px,1fr) var(--pp-feature-operation-col) var(--pp-feature-visible-col) var(--pp-feature-edit-col) var(--pp-feature-mask-col) var(--pp-feature-export-col); align-items:center; padding:0 20px; }
-  #permProto [data-panel="feature"] .pp-unified-toolbar { justify-content:space-between; flex-wrap:nowrap; gap:18px; border-bottom:0; }
-  #permProto [data-panel="feature"] .pp-unified-title { flex:0 0 auto; }
-  #permProto [data-panel="feature"] .pp-unified-tools { margin-left:auto; flex-wrap:nowrap; gap:14px; }
-  #permProto .pp-feature-column-head { min-height:72px; position:sticky; z-index:23; top:calc(56px + var(--pp-detail-sticky-height) + 58px); grid-template-rows:36px 36px; border-top:1px solid var(--pp-border); border-bottom:1px solid var(--pp-border); background:#f8faff; color:var(--pp-text); font-size:12px; font-weight:500; }
+  #permProto .pp-detail-feature-tools { margin-left:auto; flex-wrap:nowrap; gap:14px; }
+  #permProto .pp-feature-column-head { min-height:72px; position:sticky; z-index:23; top:calc(56px + var(--pp-detail-sticky-height)); grid-template-rows:36px 36px; border-top:1px solid var(--pp-border); border-bottom:1px solid var(--pp-border); background:#f8faff; color:var(--pp-text); font-size:12px; font-weight:500; }
   #permProto .pp-feature-column-head > span { align-self:stretch; display:grid; place-items:center; text-align:center; }
-  #permProto .pp-feature-column-empty { grid-column:1; grid-row:1 / 3; }
+  #permProto .pp-feature-column-empty { grid-column:1; grid-row:1 / 3; display:flex!important; align-items:center; justify-content:flex-start!important; flex-wrap:wrap; gap:12px; padding:8px 14px; text-align:left!important; }
+  #permProto .pp-feature-column-empty > strong { flex:0 0 auto; font-size:14px; font-weight:500; }
+  #permProto .pp-feature-column-empty .pp-change-counts { justify-content:flex-start; }
   #permProto .pp-feature-column-group-actions { grid-column:2; grid-row:1; border-bottom:1px solid #e1e6ee; border-left:1px solid #e1e6ee; }
   #permProto .pp-feature-column-group-fields { grid-column:3 / 7; grid-row:1; border-right:1px solid #e1e6ee; border-bottom:1px solid #e1e6ee; border-left:1px solid #e1e6ee; }
   #permProto .pp-feature-column-operation { grid-column:2; grid-row:2; border-left:1px solid #e1e6ee; }
@@ -153,8 +153,8 @@
     #permProto .pp-role-detail-sidebar { position:relative; top:auto; max-height:320px; }
     #permProto .pp-role-detail-list { max-height:276px; }
     #permProto .pp-detail-view.pp-role-detail-active .pp-detail-actions { left:10px; }
-    #permProto [data-panel="feature"] .pp-unified-toolbar { align-items:flex-start; flex-direction:column; gap:10px; }
-    #permProto [data-panel="feature"] .pp-unified-tools { width:100%; margin-left:0; flex-wrap:wrap; gap:10px 14px; }
+    #permProto .pp-detail-tabbar { align-items:flex-start; flex-direction:column; }
+    #permProto .pp-detail-feature-tools { width:100%; margin-left:0; flex-wrap:wrap; gap:10px 14px; padding-bottom:10px; }
     #permProto .pp-feature-column-head, #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row, #permProto [data-panel="feature"] .pp-unified-node-head { --pp-feature-operation-col:96px; --pp-feature-visible-col:88px; --pp-feature-edit-col:88px; --pp-feature-mask-col:88px; --pp-feature-export-col:88px; --pp-feature-guide-width:448px; --pp-feature-guide-right:468px; }
     #permProto .pp-feature-column-head, #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row { min-width:856px; }
     #permProto [data-panel="feature"] .pp-unified-node-head { min-width:856px; }
@@ -194,15 +194,15 @@
       <section class="pp-list-view" id="ppListView">
         <div class="pp-list-toolbar">
           <div class="pp-list-mode"><div class="pp-list-mode-tabs" role="tablist" aria-label="查看方式"><button type="button" role="tab" data-list-mode="role" aria-selected="true">按角色查看</button><button type="button" role="tab" data-list-mode="user" aria-selected="false">按用户查看</button></div></div>
-          <button type="button" class="pp-btn pp-btn-primary" id="ppAddEntry"><i data-lucide="plus" aria-hidden="true"></i>新增</button>
         </div>
         <div id="ppRoleListMode">
         <div class="pp-filter-bar">
           <label class="pp-filter-field"><span>角色名称</span><input type="search" id="ppRoleSearch" placeholder="请输入"></label>
-          <label class="pp-filter-field"><span>机构级别</span><select id="ppOrgFilter"><option value="all">请选择</option><option value="部门">部门</option><option value="子公司">子公司</option></select></label>
+          <label class="pp-filter-field"><span>状态</span><select id="ppRoleStatusFilter"><option value="all">全部状态</option><option value="启用">启用</option><option value="停用">停用</option></select></label>
           <button type="button" class="pp-btn pp-btn-ghost" id="ppResetRoles">重置</button>
           <button type="button" class="pp-btn pp-btn-primary" id="ppSearchRoles"><i data-lucide="search" aria-hidden="true"></i>查询</button>
         </div>
+        <div class="pp-list-actionbar"><button type="button" class="pp-btn pp-btn-primary" data-list-add><i data-lucide="plus" aria-hidden="true"></i>新增</button><button type="button" class="pp-btn pp-btn-ghost" data-list-log><i data-lucide="history" aria-hidden="true"></i>日志</button></div>
         <div class="pp-role-table-wrap">
           <table class="pp-role-table pp-role-list-table">
             <thead><tr><th>排序编码</th><th>角色名称</th><th>单据权限</th><th>应收费用权限</th><th>应付费用权限</th><th>机构级别</th><th>状态</th><th>操作</th></tr></thead>
@@ -225,11 +225,15 @@
 
         <div id="ppUserListMode" hidden>
           <div class="pp-filter-bar">
-            <label class="pp-filter-field"><span>姓名</span><input type="search" id="ppUserSearch" placeholder="请输入姓名"></label>
+            <label class="pp-filter-field"><span>员工姓名</span><input type="search" id="ppUserSearch" placeholder="请输入姓名"></label>
             <label class="pp-filter-field"><span>所属组织</span><select id="ppDeptFilter"><option value="all">全部组织</option><option value="上海客服组">上海客服组</option><option value="宁波客服组">宁波客服组</option><option value="深圳客服组">深圳客服组</option><option value="拼箱操作组">拼箱操作组</option><option value="海外操作组">海外操作组</option><option value="财务组">财务组</option></select></label>
+            <label class="pp-filter-field"><span>所属公司</span><select id="ppCompanyFilter"><option value="all">全部公司</option><option value="宁波网优达集团有限公司">宁波网优达集团有限公司</option></select></label>
+            <div class="pp-filter-field"><span>角色</span><details class="pp-filter-multiselect" id="ppUserRoleFilter"><summary><span id="ppUserRoleFilterSummary">全部角色</span><i aria-hidden="true"></i></summary><div class="pp-filter-role-options"><label><input type="checkbox" data-user-role-filter value="系统管理员">系统管理员</label><label><input type="checkbox" data-user-role-filter value="销售经理">销售经理</label><label><input type="checkbox" data-user-role-filter value="销售">销售</label><label><input type="checkbox" data-user-role-filter value="航线操作">航线操作</label><label><input type="checkbox" data-user-role-filter value="客服">客服</label><label><input type="checkbox" data-user-role-filter value="操作">操作</label><label><input type="checkbox" data-user-role-filter value="财务">财务</label><label><input type="checkbox" data-user-role-filter value="未分配角色">未分配角色</label></div></details></div>
+            <label class="pp-filter-field"><span>员工状态</span><select id="ppUserStatusFilter"><option value="all">全部状态</option><option value="在职">在职</option><option value="请假">请假</option><option value="离职">离职</option></select></label>
             <button type="button" class="pp-btn pp-btn-ghost" id="ppResetUsers">重置</button>
             <button type="button" class="pp-btn pp-btn-primary" id="ppSearchUsers"><i data-lucide="search" aria-hidden="true"></i>查询</button>
           </div>
+          <div class="pp-list-actionbar"><button type="button" class="pp-btn pp-btn-primary" data-list-add><i data-lucide="plus" aria-hidden="true"></i>新增</button><button type="button" class="pp-btn pp-btn-ghost" data-list-log><i data-lucide="history" aria-hidden="true"></i>日志</button></div>
           <div class="pp-role-table-wrap pp-user-table-wrap">
             <table class="pp-role-table pp-user-table">
               <thead><tr><th class="pp-select-cell"><input type="checkbox" id="ppUserSelectAll" aria-label="全选用户"></th><th><span class="pp-sortable">员工姓名<i data-lucide="chevrons-up-down" aria-hidden="true"></i></span></th><th><span class="pp-sortable">所属组织<i data-lucide="chevrons-up-down" aria-hidden="true"></i></span></th><th><span class="pp-sortable">所属公司<i data-lucide="chevrons-up-down" aria-hidden="true"></i></span></th><th><span class="pp-sortable">角色<i data-lucide="chevrons-up-down" aria-hidden="true"></i></span></th><th>员工状态</th><th>登录账号</th><th>操作</th></tr></thead>
@@ -268,22 +272,21 @@
         </div>
       </section>
 
+      <div class="pp-detail-tabbar">
       <div class="pp-tabs" role="tablist" aria-label="角色权限配置">
         <button type="button" class="pp-tab pp-selected" role="tab" aria-selected="true" data-tab="feature"><span data-tab-label>功能权限</span></button>
         <button type="button" class="pp-tab" role="tab" aria-selected="false" data-tab="data"><span data-tab-label>数据行权限</span></button>
+      </div>
+        <div class="pp-unified-tools pp-detail-feature-tools" id="ppFeatureHeaderTools">
+          <label class="pp-search"><i data-lucide="search" aria-hidden="true"></i><input id="ppFeatureSearch" type="search" placeholder="搜索功能权限" aria-label="搜索功能权限"></label>
+          <select class="pp-tree-level-select" id="ppFeatureExpand" aria-label="功能权限展开层级"><option value="1">展开到第一级</option><option value="2">展开到第二级</option><option value="3">展开到第三级</option><option value="last" selected>展开到最后一级</option><option value="0">全部收起</option></select>
+          <label class="pp-check"><input type="checkbox" data-feature-all><span>全部选择</span></label>
+        </div>
       </div>
       </div>
 
       <section class="pp-panel pp-visible" data-panel="feature">
         <div class="pp-unified-feature">
-          <div class="pp-unified-toolbar">
-            <div class="pp-unified-title"><strong>功能权限</strong><span class="pp-change-counts" id="ppFeatureChangeCounts" hidden></span></div>
-            <div class="pp-unified-tools">
-              <label class="pp-search"><i data-lucide="search" aria-hidden="true"></i><input id="ppFeatureSearch" type="search" placeholder="搜索功能权限" aria-label="搜索功能权限"></label>
-              <select class="pp-tree-level-select" id="ppFeatureExpand" aria-label="功能权限展开层级"><option value="1">展开到第一级</option><option value="2">展开到第二级</option><option value="3">展开到第三级</option><option value="last" selected>展开到最后一级</option><option value="0">全部收起</option></select>
-              <label class="pp-check"><input type="checkbox" data-feature-all><span>全部选择</span></label>
-            </div>
-          </div>
           <div class="pp-change-summary" id="ppFeatureChanges" hidden></div>
           <div class="pp-unified-tree" id="ppFeatureTree" role="tree" aria-label="功能权限层级"></div>
         </div>
@@ -590,6 +593,9 @@
   #permProto .pp-btn-primary.pp-save-success svg { width:16px; height:16px; }
   #permProto .pp-btn-ghost { background:var(--pp-surface); }
   #permProto .pp-tabs { display:flex; gap:26px; border-bottom:1px solid var(--pp-border); }
+  #permProto .pp-detail-tabbar { min-height:48px; display:flex; align-items:center; gap:18px; border-bottom:1px solid var(--pp-border); }
+  #permProto .pp-detail-tabbar > .pp-tabs { flex:0 0 auto; border-bottom:0; }
+  #permProto .pp-detail-feature-tools .pp-search { width:280px; min-width:190px; }
   #permProto .pp-tab { position:relative; height:40px; padding:0 2px; border:0; background:transparent; color:var(--pp-muted); }
   #permProto .pp-tab.pp-selected { color:var(--pp-primary); font-weight:500; }
   #permProto .pp-tab.pp-selected::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--pp-primary); }
@@ -860,6 +866,19 @@
 
   /* List view modes */
   #permProto .pp-list-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  #permProto .pp-list-actionbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:-2px 0 12px; }
+  #permProto #ppUserListMode .pp-filter-bar { flex-wrap:wrap; }
+  #permProto .pp-filter-multiselect { position:relative; width:200px; }
+  #permProto .pp-filter-multiselect summary { height:34px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 10px; border:1px solid var(--pp-border); border-radius:4px; background:var(--pp-surface); color:var(--pp-text); cursor:pointer; list-style:none; }
+  #permProto .pp-filter-multiselect summary::-webkit-details-marker { display:none; }
+  #permProto .pp-filter-multiselect summary > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #permProto .pp-filter-multiselect summary i { width:7px; height:7px; flex:0 0 auto; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-2px); }
+  #permProto .pp-filter-multiselect[open] summary { border-color:var(--pp-primary); }
+  #permProto .pp-filter-multiselect[open] summary i { transform:rotate(225deg) translate(-1px,-1px); }
+  #permProto .pp-filter-role-options { position:absolute; z-index:70; top:38px; left:0; width:220px; max-height:250px; overflow:auto; padding:6px 0; border:1px solid var(--pp-border); border-radius:3px; background:var(--pp-surface); box-shadow:0 8px 22px rgba(31,45,72,.16); }
+  #permProto .pp-filter-role-options label { min-height:32px; display:flex; align-items:center; gap:8px; padding:5px 11px; cursor:pointer; white-space:nowrap; }
+  #permProto .pp-filter-role-options label:hover { background:var(--pp-primary-soft); }
+  #permProto .pp-filter-role-options input { width:14px; height:14px; margin:0; accent-color:var(--pp-primary); }
   #permProto .pp-list-mode { display:flex; align-items:center; gap:8px; color:var(--pp-muted); font-size:12px; }
   #permProto .pp-list-mode-tabs { display:flex; align-items:center; gap:22px; min-height:36px; border-bottom:1px solid var(--pp-border); }
   #permProto .pp-list-mode-tabs button { align-self:stretch; padding:0 3px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--pp-muted); font-size:13px; }
@@ -1048,6 +1067,7 @@
   #permProto .pp-check.pp-change-removed { border-radius:3px; background:#fff0f1; color:var(--pp-red); box-shadow:0 0 0 3px #fff0f1; }
   #permProto .pp-check.pp-change-removed > span, #permProto .pp-check.pp-change-removed > strong { text-decoration:line-through; text-decoration-thickness:1px; }
   #permProto .pp-unified-tree { padding:10px 0 24px; }
+  #permProto #ppFeatureTree { padding-top:0; }
   #permProto .pp-unified-node { --tree-depth:0; }
   #permProto .pp-unified-node-head { display:flex; align-items:center; gap:9px; min-height:42px; padding:6px 20px 6px calc(20px + var(--tree-depth) * 26px); border-bottom:1px solid #edf0f4; }
   #permProto .pp-unified-node-head:hover { background:#f7f9fd; }
@@ -2276,6 +2296,7 @@
     state.tab = name;
     $$('.pp-tab').forEach(btn => { const active = btn.dataset.tab === name; btn.classList.toggle('pp-selected', active); btn.setAttribute('aria-selected', String(active)); });
     $$('[data-panel]').forEach(panel => { const active = panel.dataset.panel === name; panel.hidden = !active; panel.classList.toggle('pp-visible', active); });
+    $('#ppFeatureHeaderTools').hidden = name !== 'feature';
     if (save) persist();
   };
   $$('.pp-tab').forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
@@ -2811,7 +2832,8 @@
     openChangeLog(button.closest('tr[data-user]'), 'user', button);
   });
   $$('[data-list-mode]').forEach(button => button.addEventListener('click', () => setListMode(button.dataset.listMode)));
-  $('#ppAddEntry').addEventListener('click', () => showToast(state.listMode === 'user' ? '新增用户入口已打开' : '新增角色入口已打开'));
+  $$('[data-list-add]').forEach(button => button.addEventListener('click', () => showToast(state.listMode === 'user' ? '新增用户入口已打开' : '新增角色入口已打开')));
+  $$('[data-list-log]').forEach(button => button.addEventListener('click', () => openListChangeLog(state.listMode, button)));
 
   let activeRoleEditRow = null;
   let activeRoleEditMode = 'edit';
@@ -2914,6 +2936,20 @@
     $('#ppChangeLogSubtitle').textContent = isUser ? '查看当前员工角色的历史变更记录' : '查看当前角色的信息及权限变更记录';
     const changedRoles = new Set(records.flatMap(record => [...(record.added || []), ...(record.removed || [])]));
     $('#ppChangeLogSummary').innerHTML = `<span>共 <strong>${records.length}</strong> 条记录</span><span>${isUser ? '涉及角色' : '涉及配置'} <strong>${changedRoles.size}</strong> 项</span><span>最近更新 <strong>${records[0].time}</strong></span>`;
+    renderChangeLogRows(records);
+    openModal('ppChangeLogModal', opener);
+  };
+  const openListChangeLog = (kind, opener) => {
+    const isUser = kind === 'user';
+    const source = isUser ? userRoleChangeLogs : roleChangeLogs;
+    const records = Object.entries(source).flatMap(([subject, items]) => items.map(record => ({
+      ...record,
+      subject,
+      note:record.note ? `${subject}：${record.note}` : subject
+    }))).sort((a, b) => b.time.localeCompare(a.time));
+    $('#ppChangeLogTitle').textContent = isUser ? '员工变更日志' : '角色变更日志';
+    $('#ppChangeLogSubtitle').textContent = isUser ? '查看员工角色的历史变更记录' : '查看角色信息及权限的历史变更记录';
+    $('#ppChangeLogSummary').innerHTML = `<span>共 <strong>${records.length}</strong> 条记录</span><span>涉及${isUser ? '员工' : '角色'} <strong>${new Set(records.map(record => record.subject)).size}</strong> 个</span><span>最近更新 <strong>${records[0]?.time || '-'}</strong></span>`;
     renderChangeLogRows(records);
     openModal('ppChangeLogModal', opener);
   };
@@ -3378,10 +3414,11 @@
 
   const filterRoles = () => {
     const term = $('#ppRoleSearch').value.trim().toLowerCase();
-    const org = $('#ppOrgFilter').value;
+    const status = $('#ppRoleStatusFilter').value;
     let visible = 0;
     $$('tr[data-role]').forEach(row => {
-      const match = (!term || row.dataset.role.toLowerCase().includes(term)) && (org === 'all' || row.dataset.org === org);
+      const rowStatus = row.dataset.status || (row.cells[6]?.textContent.includes('停用') ? '停用' : '启用');
+      const match = (!term || row.dataset.role.toLowerCase().includes(term)) && (status === 'all' || rowStatus === status);
       row.hidden = !match;
       if (match) visible += 1;
     });
@@ -3389,7 +3426,7 @@
   };
   $('#ppSearchRoles').addEventListener('click', filterRoles);
   $('#ppRoleSearch').addEventListener('keydown', e => { if (e.key === 'Enter') filterRoles(); });
-  $('#ppResetRoles').addEventListener('click', () => { $('#ppRoleSearch').value = ''; $('#ppOrgFilter').value = 'all'; filterRoles(); });
+  $('#ppResetRoles').addEventListener('click', () => { $('#ppRoleSearch').value = ''; $('#ppRoleStatusFilter').value = 'all'; filterRoles(); });
   const updateUserSelectAll = () => {
     const visibleChecks = $$('tr[data-user]:not([hidden]) [data-user-select]', $('#ppUserBody'));
     const all = $('#ppUserSelectAll');
@@ -3399,19 +3436,43 @@
   const filterUsers = () => {
     const term = $('#ppUserSearch').value.trim().toLowerCase();
     const dept = $('#ppDeptFilter').value;
+    const company = $('#ppCompanyFilter').value;
+    const status = $('#ppUserStatusFilter').value;
+    const selectedRoles = $$('[data-user-role-filter]:checked').map(input => input.value);
     let visible = 0;
     $$('tr[data-user]', $('#ppUserBody')).forEach(row => {
       const identity = row.dataset.user.toLowerCase();
-      const match = (!term || identity.includes(term)) && (dept === 'all' || row.dataset.dept.includes(dept));
+      const rowCompany = row.cells[3].textContent.trim();
+      const rowStatus = $('.pp-user-status', row)?.textContent.trim() || '';
+      const rowRoles = [...$$('.pp-role-tag', row).map(tag => tag.textContent.trim()), ...$$('.pp-no-role', row).map(tag => tag.textContent.trim())];
+      const match = (!term || identity.includes(term))
+        && (dept === 'all' || row.dataset.dept === dept)
+        && (company === 'all' || rowCompany === company)
+        && (status === 'all' || rowStatus === status)
+        && (!selectedRoles.length || selectedRoles.some(role => rowRoles.includes(role)));
       row.hidden = !match;
       if (match) visible += 1;
     });
     $('#ppUserEmpty').hidden = visible > 0;
     updateUserSelectAll();
   };
+  const updateUserRoleFilterSummary = () => {
+    const selectedRoles = $$('[data-user-role-filter]:checked').map(input => input.value);
+    $('#ppUserRoleFilterSummary').textContent = selectedRoles.length ? `已选 ${selectedRoles.length} 项` : '全部角色';
+  };
+  $$('[data-user-role-filter]').forEach(input => input.addEventListener('change', updateUserRoleFilterSummary));
   $('#ppSearchUsers').addEventListener('click', filterUsers);
   $('#ppUserSearch').addEventListener('keydown', e => { if (e.key === 'Enter') filterUsers(); });
-  $('#ppResetUsers').addEventListener('click', () => { $('#ppUserSearch').value = ''; $('#ppDeptFilter').value = 'all'; filterUsers(); });
+  $('#ppResetUsers').addEventListener('click', () => {
+    $('#ppUserSearch').value = '';
+    $('#ppDeptFilter').value = 'all';
+    $('#ppCompanyFilter').value = 'all';
+    $('#ppUserStatusFilter').value = 'all';
+    $$('[data-user-role-filter]').forEach(input => { input.checked = false; });
+    $('#ppUserRoleFilter').open = false;
+    updateUserRoleFilterSummary();
+    filterUsers();
+  });
   $('#ppUserSelectAll').addEventListener('change', event => {
     $$('tr[data-user]:not([hidden]) [data-user-select]', $('#ppUserBody')).forEach(input => { input.checked = event.target.checked; });
     updateUserSelectAll();
@@ -3716,7 +3777,7 @@
     }).join('');
     const tree = $('#ppFeatureTree');
     const featureTreeRows = renderNodes(featureHierarchy);
-    tree.innerHTML = featureTreeRows ? `<div class="pp-feature-column-head"><span class="pp-feature-column-empty"></span><span class="pp-feature-column-group-actions">按钮权限</span><span class="pp-feature-column-group-fields">字段权限</span><span class="pp-feature-column-operation">操作</span><span class="pp-feature-column-visible">可见</span><span class="pp-feature-column-edit">编辑</span><span class="pp-feature-column-mask">脱敏</span><span class="pp-feature-column-export">导出</span></div>${featureTreeRows}` : '<div class="pp-unified-empty">未找到匹配的功能权限</div>';
+    tree.innerHTML = `<div class="pp-feature-column-head"><span class="pp-feature-column-empty"><strong>功能权限</strong><span class="pp-change-counts" id="ppFeatureChangeCounts" hidden></span></span><span class="pp-feature-column-group-actions">按钮权限</span><span class="pp-feature-column-group-fields">字段权限</span><span class="pp-feature-column-operation">操作</span><span class="pp-feature-column-visible">可见</span><span class="pp-feature-column-edit">编辑</span><span class="pp-feature-column-mask">脱敏</span><span class="pp-feature-column-export">导出</span></div>${featureTreeRows || '<div class="pp-unified-empty">未找到匹配的功能权限</div>'}`;
     renderPermissionChanges('#ppFeatureChanges', collectFeatureChanges(), 'feature');
     indeterminate.forEach(key => {
       const input = [...$$('[data-feature-resource]', tree)].find(item => item.dataset.featureResource === key);
