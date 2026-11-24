@@ -86,19 +86,25 @@
   #permProto #ppRoleStatusToggle:hover { border-color:var(--pp-border); background:var(--pp-surface); }
   #permProto #ppRoleStatusToggle.pp-stopped { color:var(--pp-red); }
   #permProto #ppRoleStatusToggle.pp-stopped span { background:var(--pp-red); }
-  #permProto .pp-feature-column-head, #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row { --pp-feature-auth-col:96px; --pp-feature-mask-col:132px; --pp-feature-search-col:104px; --pp-feature-export-col:116px; --pp-feature-guide-width:448px; --pp-feature-guide-right:468px; --pp-feature-auth-input-right:412px; min-width:856px; display:grid; grid-template-columns:minmax(300px,1fr) var(--pp-feature-auth-col) var(--pp-feature-mask-col) var(--pp-feature-search-col) var(--pp-feature-export-col); align-items:center; padding:0 20px; }
+  #permProto .pp-feature-column-head, #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row { --pp-feature-operation-col:104px; --pp-feature-visible-col:96px; --pp-feature-edit-col:96px; --pp-feature-mask-col:96px; --pp-feature-export-col:96px; --pp-feature-guide-width:488px; --pp-feature-guide-right:508px; min-width:896px; display:grid; grid-template-columns:minmax(300px,1fr) var(--pp-feature-operation-col) var(--pp-feature-visible-col) var(--pp-feature-edit-col) var(--pp-feature-mask-col) var(--pp-feature-export-col); align-items:center; padding:0 20px; }
   #permProto [data-panel="feature"] .pp-unified-toolbar { justify-content:space-between; flex-wrap:nowrap; gap:18px; border-bottom:0; }
   #permProto [data-panel="feature"] .pp-unified-title { flex:0 0 auto; }
   #permProto [data-panel="feature"] .pp-unified-tools { margin-left:auto; flex-wrap:nowrap; gap:14px; }
-  #permProto .pp-feature-column-head { min-height:40px; position:sticky; z-index:23; top:calc(56px + var(--pp-detail-sticky-height) + 58px); border-top:1px solid var(--pp-border); border-bottom:1px solid var(--pp-border); background:#f8faff; color:var(--pp-text); font-size:12px; font-weight:500; }
-  #permProto .pp-feature-column-head span:not(:first-child) { text-align:center; }
-  #permProto .pp-feature-column-head > span:nth-child(n+2) { align-self:stretch; display:grid; place-items:center; border-left:1px solid #e1e6ee; }
-  #permProto .pp-feature-column-head > span:last-child { border-right:1px solid #e1e6ee; }
+  #permProto .pp-feature-column-head { min-height:72px; position:sticky; z-index:23; top:calc(56px + var(--pp-detail-sticky-height) + 58px); grid-template-rows:36px 36px; border-top:1px solid var(--pp-border); border-bottom:1px solid var(--pp-border); background:#f8faff; color:var(--pp-text); font-size:12px; font-weight:500; }
+  #permProto .pp-feature-column-head > span { align-self:stretch; display:grid; place-items:center; text-align:center; }
+  #permProto .pp-feature-column-empty { grid-column:1; grid-row:1 / 3; }
+  #permProto .pp-feature-column-group-actions { grid-column:2; grid-row:1; border-bottom:1px solid #e1e6ee; border-left:1px solid #e1e6ee; }
+  #permProto .pp-feature-column-group-fields { grid-column:3 / 7; grid-row:1; border-right:1px solid #e1e6ee; border-bottom:1px solid #e1e6ee; border-left:1px solid #e1e6ee; }
+  #permProto .pp-feature-column-operation { grid-column:2; grid-row:2; border-left:1px solid #e1e6ee; }
+  #permProto .pp-feature-column-visible { grid-column:3; grid-row:2; border-left:1px solid #e1e6ee; }
+  #permProto .pp-feature-column-edit { grid-column:4; grid-row:2; border-left:1px solid #e1e6ee; }
+  #permProto .pp-feature-column-mask { grid-column:5; grid-row:2; border-left:1px solid #e1e6ee; }
+  #permProto .pp-feature-column-export { grid-column:6; grid-row:2; border-right:1px solid #e1e6ee; border-left:1px solid #e1e6ee; }
   #permProto .pp-unified-tree .pp-unified-actions { display:block; padding:0; border-bottom:0; background:#fcfdff; }
   #permProto .pp-unified-tree .pp-feature-action-grid { width:100%; display:block; overflow:visible; padding:0; }
   #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row { min-height:36px; border-bottom:1px solid #edf0f4; }
   #permProto .pp-feature-permission-main, #permProto .pp-feature-field-name { min-width:0; display:flex; align-items:center; gap:8px; font-size:12px; }
-  #permProto .pp-feature-permission-row::after, #permProto .pp-feature-field-row::after { content:""; position:absolute; z-index:0; top:0; right:var(--pp-feature-guide-right); bottom:0; width:1px; background:#e1e6ee; box-shadow:var(--pp-feature-auth-col) 0 #e1e6ee, calc(var(--pp-feature-auth-col) + var(--pp-feature-mask-col)) 0 #e1e6ee, calc(var(--pp-feature-auth-col) + var(--pp-feature-mask-col) + var(--pp-feature-search-col)) 0 #e1e6ee, var(--pp-feature-guide-width) 0 #e1e6ee; pointer-events:none; }
+  #permProto .pp-feature-permission-row::after, #permProto .pp-feature-field-row::after { content:""; position:absolute; z-index:0; top:0; right:var(--pp-feature-guide-right); bottom:0; width:1px; background:#e1e6ee; box-shadow:var(--pp-feature-operation-col) 0 #e1e6ee, calc(var(--pp-feature-operation-col) + var(--pp-feature-visible-col)) 0 #e1e6ee, calc(var(--pp-feature-operation-col) + var(--pp-feature-visible-col) + var(--pp-feature-edit-col)) 0 #e1e6ee, calc(var(--pp-feature-operation-col) + var(--pp-feature-visible-col) + var(--pp-feature-edit-col) + var(--pp-feature-mask-col)) 0 #e1e6ee, var(--pp-feature-guide-width) 0 #e1e6ee; pointer-events:none; }
   #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row { position:relative; }
   #permProto .pp-feature-permission-main { width:max-content; max-width:calc(100% - 52px - var(--tree-depth) * 26px); grid-column:1; justify-self:start; margin-left:calc(52px + var(--tree-depth) * 26px); padding:6px 8px; }
   #permProto .pp-feature-permission-main .pp-permission-name { min-width:0; white-space:nowrap; }
@@ -110,24 +116,27 @@
   #permProto .pp-feature-field-row.pp-change-mixed .pp-feature-field-name { border-radius:3px; background:#fff7e8; color:#9a5a00; box-shadow:0 0 0 3px #fff7e8; }
   #permProto .pp-feature-permission-main input { flex:0 0 auto; margin:0; }
   #permProto #ppFeatureTree input[type="checkbox"] { accent-color:var(--pp-primary)!important; }
-  #permProto [data-panel="feature"] .pp-unified-node-head { --pp-feature-auth-col:96px; --pp-feature-mask-col:132px; --pp-feature-search-col:104px; --pp-feature-guide-width:448px; --pp-feature-guide-right:468px; --pp-feature-auth-input-right:412px; min-width:856px; position:relative; padding-right:var(--pp-feature-guide-right); }
+  #permProto [data-panel="feature"] .pp-unified-node-head { --pp-feature-operation-col:104px; --pp-feature-visible-col:96px; --pp-feature-edit-col:96px; --pp-feature-mask-col:96px; --pp-feature-export-col:96px; --pp-feature-guide-width:488px; --pp-feature-guide-right:508px; min-width:896px; position:relative; padding-right:var(--pp-feature-guide-right); }
   #permProto [data-panel="feature"] .pp-unified-node-head > .pp-check { position:static!important; }
-  #permProto [data-panel="feature"] .pp-unified-node-head::after { content:""; position:absolute; z-index:0; top:0; right:var(--pp-feature-guide-right); bottom:0; width:1px; background:#e1e6ee; box-shadow:var(--pp-feature-auth-col) 0 #e1e6ee, calc(var(--pp-feature-auth-col) + var(--pp-feature-mask-col)) 0 #e1e6ee, calc(var(--pp-feature-auth-col) + var(--pp-feature-mask-col) + var(--pp-feature-search-col)) 0 #e1e6ee, var(--pp-feature-guide-width) 0 #e1e6ee; pointer-events:none; }
+  #permProto [data-panel="feature"] .pp-unified-node-head::after { content:""; position:absolute; z-index:0; top:0; right:var(--pp-feature-guide-right); bottom:0; width:1px; background:#e1e6ee; box-shadow:var(--pp-feature-operation-col) 0 #e1e6ee, calc(var(--pp-feature-operation-col) + var(--pp-feature-visible-col)) 0 #e1e6ee, calc(var(--pp-feature-operation-col) + var(--pp-feature-visible-col) + var(--pp-feature-edit-col)) 0 #e1e6ee, calc(var(--pp-feature-operation-col) + var(--pp-feature-visible-col) + var(--pp-feature-edit-col) + var(--pp-feature-mask-col)) 0 #e1e6ee, var(--pp-feature-guide-width) 0 #e1e6ee; pointer-events:none; }
   #permProto [data-panel="feature"] .pp-unified-node-head > .pp-check > input { position:static; flex:0 0 auto; margin:0; transform:none; }
   #permProto .pp-feature-operation-cell { z-index:1; display:grid; place-items:center; margin:0; }
   #permProto .pp-feature-permission-row > .pp-feature-operation-cell { align-self:stretch; grid-column:2; grid-row:1; }
-  #permProto [data-panel="feature"] .pp-unified-node-head > .pp-feature-operation-cell { position:absolute; top:0; right:calc(var(--pp-feature-guide-right) - var(--pp-feature-auth-col)); bottom:0; width:var(--pp-feature-auth-col); }
+  #permProto [data-panel="feature"] .pp-unified-node-head > .pp-feature-operation-cell { position:absolute; top:0; right:calc(var(--pp-feature-guide-right) - var(--pp-feature-operation-col)); bottom:0; width:var(--pp-feature-operation-col); }
   #permProto .pp-feature-operation-input { width:16px; height:16px; margin:0; }
   #permProto .pp-feature-field-group > .pp-unified-node-head { min-height:36px; padding-left:calc(78px + var(--tree-depth) * 26px); background:#fafbfe; }
   #permProto .pp-feature-field-group-title { min-width:0; display:flex; align-items:center; gap:8px; color:var(--pp-text); font-size:12px; }
   #permProto .pp-feature-field-group-title strong { font-weight:500; }
   #permProto .pp-feature-field-group-title small { color:var(--pp-muted); font-size:10px; }
   #permProto .pp-feature-field-name .pp-permission-type { display:none; }
-  #permProto .pp-feature-field-option { min-height:34px; position:relative; display:grid; place-items:center; }
+  #permProto .pp-feature-field-option { min-height:34px; position:relative; display:flex; align-items:center; justify-content:center; gap:4px; }
   #permProto .pp-feature-field-row > .pp-feature-field-option { z-index:1; align-self:stretch; }
   #permProto .pp-feature-field-row > .pp-feature-field-option:nth-of-type(1) { grid-column:3; }
   #permProto .pp-feature-field-row > .pp-feature-field-option:nth-of-type(2) { grid-column:4; }
   #permProto .pp-feature-field-row > .pp-feature-field-option:nth-of-type(3) { grid-column:5; }
+  #permProto .pp-feature-field-row > .pp-feature-field-option:nth-of-type(4) { grid-column:6; }
+  #permProto .pp-feature-query-row > .pp-feature-field-option:nth-of-type(1) { grid-column:3; }
+  #permProto .pp-feature-mask-export-hint { color:var(--pp-muted); font-size:10px; line-height:1; white-space:nowrap; }
   #permProto .pp-feature-field-option.pp-change-added { background:#e8f7ef; }
   #permProto .pp-feature-field-option.pp-change-removed { background:#fff0f1; }
   #permProto .pp-feature-field-option input { width:16px; height:16px; margin:0; }
@@ -146,9 +155,9 @@
     #permProto .pp-detail-view.pp-role-detail-active .pp-detail-actions { left:10px; }
     #permProto [data-panel="feature"] .pp-unified-toolbar { align-items:flex-start; flex-direction:column; gap:10px; }
     #permProto [data-panel="feature"] .pp-unified-tools { width:100%; margin-left:0; flex-wrap:wrap; gap:10px 14px; }
-    #permProto .pp-feature-column-head, #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row, #permProto [data-panel="feature"] .pp-unified-node-head { --pp-feature-auth-col:88px; --pp-feature-mask-col:120px; --pp-feature-search-col:96px; --pp-feature-export-col:108px; --pp-feature-guide-width:412px; --pp-feature-guide-right:432px; --pp-feature-auth-input-right:380px; }
-    #permProto .pp-feature-column-head, #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row { min-width:820px; }
-    #permProto [data-panel="feature"] .pp-unified-node-head { min-width:820px; }
+    #permProto .pp-feature-column-head, #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row, #permProto [data-panel="feature"] .pp-unified-node-head { --pp-feature-operation-col:96px; --pp-feature-visible-col:88px; --pp-feature-edit-col:88px; --pp-feature-mask-col:88px; --pp-feature-export-col:88px; --pp-feature-guide-width:448px; --pp-feature-guide-right:468px; }
+    #permProto .pp-feature-column-head, #permProto .pp-feature-permission-row, #permProto .pp-feature-field-row { min-width:856px; }
+    #permProto [data-panel="feature"] .pp-unified-node-head { min-width:856px; }
   }
 </style>
 </head>
@@ -2086,10 +2095,13 @@
     featureFieldKeysFor(getFeatureConfig(id)).forEach(key => {
       const saved = savedSettings[key];
       featureFieldSettings[id][key] = {
+        visible:typeof saved?.visible === 'boolean' ? saved.visible : true,
+        editable:typeof saved?.editable === 'boolean' ? saved.editable : true,
         masked:typeof saved?.masked === 'boolean' ? saved.masked : true,
         exportable:typeof saved?.exportable === 'boolean' ? saved.exportable : true,
         searchable:typeof saved?.searchable === 'boolean' ? saved.searchable : false
       };
+      if (featureFieldSettings[id][key].visible) featureFieldSettings[id][key].editable = true;
       if (featureFieldSettings[id][key].masked) featureFieldSettings[id][key].searchable = false;
     });
   });
@@ -2101,7 +2113,7 @@
   const featureProfileCompatible = profile => profile && Object.keys(featureNodeMap).every(id =>
     typeof profile.moduleEnabled?.[id] === 'boolean'
       && Object.keys(featurePermissions[id]).every(key => typeof profile.featurePermissions?.[id]?.[key] === 'boolean')
-      && Object.keys(featureFieldSettings[id]).every(key => ['masked','exportable','searchable'].every(setting => typeof profile.featureFieldSettings?.[id]?.[key]?.[setting] === 'boolean'))
+      && Object.keys(featureFieldSettings[id]).every(key => ['visible','editable','masked','exportable','searchable'].every(setting => typeof profile.featureFieldSettings?.[id]?.[key]?.[setting] === 'boolean'))
   );
   const baseRoleFeatureProfile = cloneFeatureProfile({ moduleEnabled, featurePermissions, featureFieldSettings });
   const makeCustomerAssistantFeatureProfile = () => {
@@ -2367,6 +2379,8 @@
   const mergeUserFeatureFieldSetting = (roles, id, key) => {
     const settings = roles.filter(role => (roleFeatureEntryMap[role] || []).includes(id)).map(role => featureProfileForRole(role).featureFieldSettings?.[id]?.[key]).filter(Boolean);
     return {
+      visible:settings.some(setting => setting.visible),
+      editable:settings.some(setting => setting.editable),
       masked:settings.length ? settings.every(setting => setting.masked) : true,
       exportable:settings.some(setting => setting.exportable),
       searchable:settings.some(setting => setting.searchable)
@@ -2395,7 +2409,7 @@
   } : null;
   const currentFeatureModuleEnabled = id => state.detailReadOnly && userFeatureView ? !!userFeatureView.moduleEnabled[id] : !!moduleEnabled[id];
   const currentFeaturePermission = (id, key) => state.detailReadOnly && userFeatureView ? !!userFeatureView.featurePermissions[id]?.[key] : !!featurePermissions[id]?.[key];
-  const currentFeatureFieldSetting = (id, key) => state.detailReadOnly && userFeatureView ? (userFeatureView.featureFieldSettings[id]?.[key] || { masked:true, exportable:false, searchable:false }) : (featureFieldSettings[id]?.[key] || { masked:true, exportable:false, searchable:false });
+  const currentFeatureFieldSetting = (id, key) => state.detailReadOnly && userFeatureView ? (userFeatureView.featureFieldSettings[id]?.[key] || { visible:false, editable:false, masked:true, exportable:false, searchable:false }) : (featureFieldSettings[id]?.[key] || { visible:false, editable:false, masked:true, exportable:false, searchable:false });
   const setUserRowRoles = (row, roles) => {
     const roleCell = row.cells[4];
     roleCell.innerHTML = roles.length ? roles.map(role => `<span class="pp-role-tag">${role}</span>`).join('') : '<span class="pp-no-role">未分配角色</span>';
@@ -3509,10 +3523,10 @@
   const expandedFeatureNodes = new Set(expandableFeatureNodes);
   const expandedFeatureResources = new Set(Object.entries(featureConfigs).flatMap(([id, config]) => config.sections.flatMap(section => [
     `page:${id}:${section.id}`,
-    ...(section.actions.some(isFeatureFieldName) ? [`field:${id}:action.${section.id}`] : []),
+    ...(section.actions.some(isFeatureFieldName) ? [`field:${id}:action.${section.id}:list`,`field:${id}:action.${section.id}:query`] : []),
     ...(section.tabs || []).flatMap(tab => [
       `tab:${id}:${section.id}:${tab.id}`,
-      ...(tab.actions.some(isFeatureFieldName) ? [`field:${id}:action.${section.id}.${tab.id}`] : [])
+      ...(tab.actions.some(isFeatureFieldName) ? [`field:${id}:action.${section.id}.${tab.id}:list`,`field:${id}:action.${section.id}.${tab.id}:query`] : [])
     ])
   ])));
   const featureNodeDepths = Object.fromEntries(Object.keys(featureNodeMap).map(id => {
@@ -3561,7 +3575,7 @@
       });
       Object.keys(featureFieldSettings[id] || {}).forEach(key => {
         const label = featurePermissionLabels[id]?.[key] || [...getFeaturePath(id), key].join(' / ');
-        [['masked','加密'],['searchable','查询'],['exportable','导出']].forEach(([property, settingLabel]) => {
+        [['visible','可见'],['editable','编辑'],['masked','脱敏'],['searchable','查询条件'],['exportable','导出']].forEach(([property, settingLabel]) => {
           const current = !!currentFeatureFieldSetting(id, key)[property];
           const before = baseline.featureFieldSettings?.[id]?.[key]?.[property];
           if (!!before !== current) changes[current ? 'added' : 'removed'].push(`${label} / ${settingLabel}`);
@@ -3582,8 +3596,8 @@
     const baseline = state.detailReadOnly ? userFeatureCompareBaseline : editBaseline;
     return permissionChangeClass(baseline?.featureFieldSettings?.[id]?.[key]?.[property], currentFeatureFieldSetting(id, key)[property]);
   };
-  const featureFieldRowChangeClass = (id, key) => {
-    const classes = ['masked','searchable','exportable'].map(property => featureFieldChangeClass(id, key, property));
+  const featureFieldRowChangeClass = (id, key, properties = ['visible','editable','masked','searchable','exportable']) => {
+    const classes = properties.map(property => featureFieldChangeClass(id, key, property));
     const added = classes.includes(' pp-change-added');
     const removed = classes.includes(' pp-change-removed');
     return added && removed ? ' pp-change-mixed' : added ? ' pp-change-added' : removed ? ' pp-change-removed' : '';
@@ -3607,7 +3621,7 @@
       return (node.children || []).some(matchesNode);
     };
     const toggle = (key, title, expanded) => `<button type="button" class="pp-tree-toggle" data-feature-toggle="${key}" aria-label="${expanded ? '收起' : '展开'}${title}" aria-expanded="${expanded}"><i data-lucide="chevron-${expanded ? 'down' : 'right'}" aria-hidden="true"></i></button>`;
-    const renderFeatureLeafRow = (id, key, name) => {
+    const renderFeatureLeafRow = (id, key, name, fieldMode = 'list') => {
       const meta = permissionTypeMeta(name);
       if (meta.type === '字段') {
         const setting = currentFeatureFieldSetting(id, key);
@@ -3615,27 +3629,30 @@
         if (exportUnavailable) setting.exportable = false;
         const option = (property, label) => {
           const maskedSearchDisabled = property === 'searchable' && setting.masked;
+          const visibleEditDisabled = property === 'editable' && setting.visible;
           const exportDisabled = property === 'exportable' && exportUnavailable;
-          const disabled = state.detailReadOnly || maskedSearchDisabled || exportDisabled;
-          const tooltip = exportDisabled ? '该字段不在列表，无法导出' : maskedSearchDisabled ? '该字段已开启脱敏，查询条件默认不显示' : '';
+          const disabled = state.detailReadOnly || maskedSearchDisabled || visibleEditDisabled || exportDisabled;
+          const tooltip = exportDisabled ? '该字段不在列表，无法导出' : maskedSearchDisabled ? '该字段已开启脱敏，查询条件默认不显示' : visibleEditDisabled ? '列表字段已勾选可见，编辑自动开启' : '';
           const checked = exportDisabled ? false : setting[property];
-          return `<label class="pp-feature-field-option${disabled ? ' pp-disabled' : ''}${featureFieldChangeClass(id, key, property)}"${tooltip ? ` data-tooltip="${tooltip}"` : ''}><input type="checkbox" data-feature-field-key="${key}" data-feature-field-setting="${property}" data-module-id="${id}" aria-label="${escapeHtml(meta.text)}${label}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}></label>`;
+          const exportHint = property === 'exportable' && checked && setting.masked ? '<span class="pp-feature-mask-export-hint">(****)</span>' : '';
+          return `<label class="pp-feature-field-option${disabled ? ' pp-disabled' : ''}${featureFieldChangeClass(id, key, property)}"${tooltip ? ` data-tooltip="${tooltip}"` : ''}><input type="checkbox" data-feature-field-key="${key}" data-feature-field-setting="${property}" data-module-id="${id}" aria-label="${escapeHtml(meta.text)}${label}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}>${exportHint}</label>`;
         };
-        return `<div class="pp-feature-field-row${featureFieldRowChangeClass(id, key)}"><span class="pp-feature-field-name pp-permission-name">${renderPermissionName(name)}</span>${option('masked','脱敏')}${option('searchable','查询条件')}${option('exportable','导出')}</div>`;
+        if (fieldMode === 'query') return `<div class="pp-feature-field-row pp-feature-query-row${featureFieldRowChangeClass(id, key, ['searchable'])}"><span class="pp-feature-field-name pp-permission-name">${renderPermissionName(name)}</span>${option('searchable','查询条件可见')}</div>`;
+        return `<div class="pp-feature-field-row pp-feature-list-row${featureFieldRowChangeClass(id, key, ['visible','editable','masked','exportable'])}"><span class="pp-feature-field-name pp-permission-name">${renderPermissionName(name)}</span>${option('visible','可见')}${option('editable','编辑')}${option('masked','脱敏')}${option('exportable','导出')}</div>`;
       }
       return `<div class="pp-feature-permission-row"><label class="pp-check pp-feature-permission-main${featureChangeClass(id, key)}"><input type="checkbox" data-feature-key="${key}" data-module-id="${id}" ${currentFeaturePermission(id, key) ? 'checked' : ''} ${state.detailReadOnly ? 'disabled' : ''}><span class="pp-permission-name">${renderPermissionName(name)}</span></label></div>`;
     };
-    const renderFeatureFieldGroup = (id, items, depth, groupKey) => {
+    const renderFeatureFieldGroup = (id, items, depth, groupKey, fieldMode, title) => {
       if (!items.length) return '';
       const expanded = expandedFeatureResources.has(groupKey) || !!term;
-      const children = expanded ? `<div class="pp-unified-children"><div class="pp-unified-actions pp-feature-type-row" style="--tree-depth:${depth + 1}"><div class="pp-unified-action-list pp-feature-action-grid">${items.map(item => renderFeatureLeafRow(id, item.key, item.name)).join('')}</div></div></div>` : '';
-      return `<div class="pp-unified-node pp-feature-field-group" data-kind="field-group" style="--tree-depth:${depth}"><div class="pp-unified-node-head">${toggle(groupKey, '字段权限', expanded)}<span class="pp-feature-field-group-title"><strong>字段权限</strong><small>${items.length} 项</small></span></div>${children}</div>`;
+      const children = expanded ? `<div class="pp-unified-children"><div class="pp-unified-actions pp-feature-type-row" style="--tree-depth:${depth + 1}"><div class="pp-unified-action-list pp-feature-action-grid">${items.map(item => renderFeatureLeafRow(id, item.key, item.name, fieldMode)).join('')}</div></div></div>` : '';
+      return `<div class="pp-unified-node pp-feature-field-group pp-feature-field-group-${fieldMode}" data-kind="field-group" style="--tree-depth:${depth}"><div class="pp-unified-node-head">${toggle(groupKey, title, expanded)}<span class="pp-feature-field-group-title"><strong>${title}</strong><small>${items.length} 项</small></span></div>${children}</div>`;
     };
     const renderFeatureItems = (id, items, depth, fieldGroupKey) => {
       const permissionItems = items.filter(item => permissionTypeMeta(item.name).type !== '字段');
       const fieldItems = items.filter(item => permissionTypeMeta(item.name).type === '字段');
       const permissions = permissionItems.length ? `<div class="pp-unified-actions pp-feature-type-row" style="--tree-depth:${depth}"><div class="pp-unified-action-list pp-feature-action-grid">${permissionItems.map(item => renderFeatureLeafRow(id, item.key, item.name)).join('')}</div></div>` : '';
-      return permissions + renderFeatureFieldGroup(id, fieldItems, depth, fieldGroupKey);
+      return permissions + renderFeatureFieldGroup(id, fieldItems, depth, `${fieldGroupKey}:list`, 'list', '列表字段') + renderFeatureFieldGroup(id, fieldItems, depth, `${fieldGroupKey}:query`, 'query', '查询条件');
     };
     const actions = (id, section, names, prefix, parentKeys, depth) => {
       const items = names.map((name, index) => ({ name, key:`${prefix}.${index}` }));
@@ -3699,7 +3716,7 @@
     }).join('');
     const tree = $('#ppFeatureTree');
     const featureTreeRows = renderNodes(featureHierarchy);
-    tree.innerHTML = featureTreeRows ? `<div class="pp-feature-column-head"><span></span><span>操作</span><span>加密</span><span>查询</span><span>导出</span></div>${featureTreeRows}` : '<div class="pp-unified-empty">未找到匹配的功能权限</div>';
+    tree.innerHTML = featureTreeRows ? `<div class="pp-feature-column-head"><span class="pp-feature-column-empty"></span><span class="pp-feature-column-group-actions">按钮权限</span><span class="pp-feature-column-group-fields">字段权限</span><span class="pp-feature-column-operation">操作</span><span class="pp-feature-column-visible">可见</span><span class="pp-feature-column-edit">编辑</span><span class="pp-feature-column-mask">脱敏</span><span class="pp-feature-column-export">导出</span></div>${featureTreeRows}` : '<div class="pp-unified-empty">未找到匹配的功能权限</div>';
     renderPermissionChanges('#ppFeatureChanges', collectFeatureChanges(), 'feature');
     indeterminate.forEach(key => {
       const input = [...$$('[data-feature-resource]', tree)].find(item => item.dataset.featureResource === key);
@@ -3784,8 +3801,9 @@
       const id = input.dataset.moduleId;
       const key = input.dataset.featureFieldKey;
       const property = input.dataset.featureFieldSetting;
-      if (!featureFieldSettings[id]?.[key] || !['masked','exportable','searchable'].includes(property)) return;
+      if (!featureFieldSettings[id]?.[key] || !['visible','editable','masked','exportable','searchable'].includes(property)) return;
       featureFieldSettings[id][key][property] = input.checked;
+      if (property === 'visible' && input.checked) featureFieldSettings[id][key].editable = true;
       if (property === 'masked' && input.checked) featureFieldSettings[id][key].searchable = false;
       state.currentModule = id;
       renderFeatureTree();
@@ -3818,10 +3836,16 @@
       expandableFeatureNodes.forEach(id => expandedFeatureNodes.add(id));
       Object.entries(featureConfigs).forEach(([id, config]) => config.sections.forEach(section => {
         expandedFeatureResources.add(`page:${id}:${section.id}`);
-        if (section.actions.some(isFeatureFieldName)) expandedFeatureResources.add(`field:${id}:action.${section.id}`);
+        if (section.actions.some(isFeatureFieldName)) {
+          expandedFeatureResources.add(`field:${id}:action.${section.id}:list`);
+          expandedFeatureResources.add(`field:${id}:action.${section.id}:query`);
+        }
         (section.tabs || []).forEach(tab => {
           expandedFeatureResources.add(`tab:${id}:${section.id}:${tab.id}`);
-          if (tab.actions.some(isFeatureFieldName)) expandedFeatureResources.add(`field:${id}:action.${section.id}.${tab.id}`);
+          if (tab.actions.some(isFeatureFieldName)) {
+            expandedFeatureResources.add(`field:${id}:action.${section.id}.${tab.id}:list`);
+            expandedFeatureResources.add(`field:${id}:action.${section.id}.${tab.id}:query`);
+          }
         });
       }));
     } else {
