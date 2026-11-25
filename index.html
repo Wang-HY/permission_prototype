@@ -141,7 +141,12 @@
   #permProto .pp-feature-field-option.pp-change-removed { background:#fff0f1; }
   #permProto .pp-feature-field-option input { width:16px; height:16px; margin:0; }
   #permProto .pp-feature-field-option.pp-disabled { cursor:not-allowed; }
-  #permProto .pp-feature-field-option.pp-disabled input { opacity:.42; }
+  #permProto .pp-feature-field-option.pp-disabled input { opacity:.68; }
+  #permProto .pp-feature-field-option.pp-field-linked { background:#f3f6fc; }
+  #permProto .pp-feature-field-option.pp-field-linked:has(input:checked) { background:#e5ecf8; }
+  #permProto .pp-feature-field-option.pp-field-linked input:disabled { position:relative; appearance:none; -webkit-appearance:none; border:1px solid #8d9bb2; border-radius:2px; background:#fff; opacity:1; }
+  #permProto .pp-feature-field-option.pp-field-linked input:disabled:checked { border-color:#243d73; background:#243d73; box-shadow:0 0 0 1px rgba(36,61,115,.08); }
+  #permProto .pp-feature-field-option.pp-field-linked input:disabled:checked::after { content:""; position:absolute; left:4px; top:1px; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
   #permProto .pp-feature-field-option[data-tooltip] { cursor:help; }
   #permProto .pp-feature-field-option[data-tooltip]::after { content:attr(data-tooltip); position:absolute; z-index:70; left:50%; bottom:calc(100% + 7px); width:max-content; max-width:260px; padding:7px 9px; border-radius:3px; background:#26344f; color:#fff; box-shadow:0 6px 18px rgba(31,45,72,.2); font-size:11px; font-weight:400; line-height:1.45; white-space:normal; opacity:0; visibility:hidden; transform:translate(-50%,3px); transition:.15s ease; pointer-events:none; }
   #permProto .pp-feature-field-option[data-tooltip]::before { content:""; position:absolute; z-index:71; left:50%; bottom:calc(100% + 3px); width:7px; height:7px; background:#26344f; opacity:0; visibility:hidden; transform:translateX(-50%) rotate(45deg); transition:.15s ease; pointer-events:none; }
@@ -2094,6 +2099,16 @@
     });
     return keys;
   };
+  const featureFieldNamesFor = config => {
+    const names = {};
+    config.sections.forEach(section => {
+      section.actions.forEach((action, index) => { if (isFeatureFieldName(action)) names[`action.${section.id}.${index}`] = action; });
+      (section.tabs || []).forEach(tab => tab.actions.forEach((action, index) => { if (isFeatureFieldName(action)) names[`action.${section.id}.${tab.id}.${index}`] = action; }));
+    });
+    return names;
+  };
+  const featureFieldNames = Object.fromEntries(Object.keys(featureNodeMap).map(id => [id, featureFieldNamesFor(getFeatureConfig(id))]));
+  const isIndependentEditableFeatureField = name => /销售/.test(String(name || '').replace(/【字段】$/i, ''));
   if (!featureNodeMap[state.currentModule]) state.currentModule = 'orderList';
   if (!permissionLeafIds.includes(state.currentFieldModule)) state.currentFieldModule = 'settlementTracking';
   if (!permissionLeafIds.includes(state.currentExportModule)) state.currentExportModule = 'settlementTracking';
@@ -2121,7 +2136,7 @@
         exportable:typeof saved?.exportable === 'boolean' ? saved.exportable : true,
         searchable:typeof saved?.searchable === 'boolean' ? saved.searchable : false
       };
-      if (featureFieldSettings[id][key].visible) featureFieldSettings[id][key].editable = true;
+      if (!isIndependentEditableFeatureField(featureFieldNames[id]?.[key])) featureFieldSettings[id][key].editable = featureFieldSettings[id][key].visible;
       if (featureFieldSettings[id][key].masked) featureFieldSettings[id][key].searchable = false;
     });
   });
@@ -3686,17 +3701,18 @@
       const meta = permissionTypeMeta(name);
       if (meta.type === '字段') {
         const setting = currentFeatureFieldSetting(id, key);
+        const independentEditable = isIndependentEditableFeatureField(name);
         const exportUnavailable = meta.text === '总利润/利润率';
         if (exportUnavailable) setting.exportable = false;
         const option = (property, label) => {
           const maskedSearchDisabled = property === 'searchable' && setting.masked;
-          const visibleEditDisabled = property === 'editable' && setting.visible;
+          const visibleEditDisabled = property === 'editable' && !independentEditable;
           const exportDisabled = property === 'exportable' && exportUnavailable;
           const disabled = state.detailReadOnly || maskedSearchDisabled || visibleEditDisabled || exportDisabled;
-          const tooltip = exportDisabled ? '该字段不在列表，无法导出' : maskedSearchDisabled ? '该字段已开启脱敏，查询条件默认不显示' : visibleEditDisabled ? '列表字段已勾选可见，编辑自动开启' : '';
-          const checked = exportDisabled ? false : setting[property];
+          const tooltip = exportDisabled ? '该字段不在列表，无法导出' : maskedSearchDisabled ? '该字段已开启脱敏，查询条件默认不显示' : visibleEditDisabled ? '普通列表字段的编辑权限与可见权限同步' : '';
+          const checked = exportDisabled ? false : visibleEditDisabled ? setting.visible : setting[property];
           const exportHint = property === 'exportable' && checked && setting.masked ? '<span class="pp-feature-mask-export-hint">(****)</span>' : '';
-          return `<label class="pp-feature-field-option${disabled ? ' pp-disabled' : ''}${featureFieldChangeClass(id, key, property)}"${tooltip ? ` data-tooltip="${tooltip}"` : ''}><input type="checkbox" data-feature-field-key="${key}" data-feature-field-setting="${property}" data-module-id="${id}" aria-label="${escapeHtml(meta.text)}${label}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}>${exportHint}</label>`;
+          return `<label class="pp-feature-field-option${disabled ? ' pp-disabled' : ''}${visibleEditDisabled ? ' pp-field-linked' : ''}${featureFieldChangeClass(id, key, property)}"${tooltip ? ` data-tooltip="${tooltip}"` : ''}><input type="checkbox" data-feature-field-key="${key}" data-feature-field-setting="${property}" data-module-id="${id}" aria-label="${escapeHtml(meta.text)}${label}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}>${exportHint}</label>`;
         };
         if (fieldMode === 'query') return `<div class="pp-feature-field-row pp-feature-query-row${featureFieldRowChangeClass(id, key, ['searchable'])}"><span class="pp-feature-field-name pp-permission-name">${renderPermissionName(name)}</span>${option('searchable','查询条件可见')}</div>`;
         return `<div class="pp-feature-field-row pp-feature-list-row${featureFieldRowChangeClass(id, key, ['visible','editable','masked','exportable'])}"><span class="pp-feature-field-name pp-permission-name">${renderPermissionName(name)}</span>${option('visible','可见')}${option('editable','编辑')}${option('masked','脱敏')}${option('exportable','导出')}</div>`;
@@ -3864,7 +3880,7 @@
       const property = input.dataset.featureFieldSetting;
       if (!featureFieldSettings[id]?.[key] || !['visible','editable','masked','exportable','searchable'].includes(property)) return;
       featureFieldSettings[id][key][property] = input.checked;
-      if (property === 'visible' && input.checked) featureFieldSettings[id][key].editable = true;
+      if (property === 'visible' && !isIndependentEditableFeatureField(featureFieldNames[id]?.[key])) featureFieldSettings[id][key].editable = input.checked;
       if (property === 'masked' && input.checked) featureFieldSettings[id][key].searchable = false;
       state.currentModule = id;
       renderFeatureTree();
