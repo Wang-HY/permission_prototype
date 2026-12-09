@@ -1281,7 +1281,7 @@
 (() => {
   const root = document.getElementById('permProto');
   if (!root) return;
-  const defaults = { dataVersion:7, view: 'list', listMode:'role', detailReadOnly:false, selectedUserRoles:[], selectedRole: 'B2B客服', tab: 'feature', currentModule: 'orderList', currentFieldModule:'settlementTracking', currentExportModule:'settlementTracking', scopes:{ query:'本部门及下级部门', edit:'仅本人负责', delete:'无权限', export:'本部门' }, dataPermissions:{ document:'user', receivable:'module', payable:'module' }, customOrganizations:[], feeSelections:{ receivable:{ modules:['订单'], stages:[] }, payable:{ modules:['订单'], stages:[] } } };
+  const defaults = { dataVersion:9, view: 'list', listMode:'role', detailReadOnly:false, selectedUserRoles:[], selectedRole: 'B2B客服', tab: 'feature', currentModule: 'orderList', currentFieldModule:'settlementTracking', currentExportModule:'settlementTracking', scopes:{ query:'本部门及下级部门', edit:'仅本人负责', delete:'无权限', export:'本部门' }, dataPermissions:{ document:'user', receivable:'module', payable:'module' }, customOrganizations:[], feeSelections:{ receivable:{ modules:['订单'], stages:[] }, payable:{ modules:['订单'], stages:[] } } };
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem('permission-center-tree-prototype') || 'null'); } catch (_) {}
   const resetFeatureExample = !saved || saved.dataVersion !== defaults.dataVersion;
@@ -1322,6 +1322,60 @@
   };
   const featureHierarchy = [
   {
+    "id": "home",
+    "title": "首页",
+    "icon": "house",
+    "children": [
+      {
+        "id": "mm_00bf9f9b057da5eb02775f041075fce3",
+        "title": "通用看板",
+        "icon": "file-text"
+      }
+    ]
+  },
+  {
+    "id": "affairs",
+    "title": "事务",
+    "icon": "inbox",
+    "children": [
+      {
+        "id": "mm_ee6d6289993429447805fe7564b9f1b6",
+        "title": "询价管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_792814196c418289f82955ce05d50384",
+        "title": "异常管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_64553f8f3bf76f8a36e557d9bc14b778",
+        "title": "任务管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_72e3db1aba287b4d382b6dcc91baa304",
+        "title": "消息管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_a80428b94aa4dde7c07e82208d57c93c",
+        "title": "话题管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_b3992b30a1098870f2da5ec8ea9f5d16",
+        "title": "报告管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_aad60853093ab9166c5ace7351bb635a",
+        "title": "审批中心",
+        "icon": "file-text"
+      }
+    ]
+  },
+  {
     "id": "order",
     "title": "订单",
     "icon": "shopping-cart",
@@ -1329,17 +1383,52 @@
       {
         "id": "orderList",
         "title": "订单列表",
-        "icon": "list"
+        "icon": "file-text"
       },
       {
         "id": "orderImport",
         "title": "订单导入",
-        "icon": "file-up"
+        "icon": "file-text"
+      },
+      {
+        "id": "release",
+        "title": "放货管理",
+        "icon": "file-text"
       },
       {
         "id": "quotation",
         "title": "报价管理",
-        "icon": "badge-dollar-sign"
+        "icon": "file-text"
+      },
+      {
+        "id": "bookingManagement",
+        "title": "订舱管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "sailingManagement",
+        "title": "船期管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "spaceReleaseManagement",
+        "title": "放舱管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "oceanFreightManagement",
+        "title": "海运费管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "freightRateManagement",
+        "title": "运价管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "contractManagement",
+        "title": "合约管理",
+        "icon": "file-text"
       }
     ]
   },
@@ -1350,34 +1439,30 @@
     "children": [
       {
         "id": "seaExportOrderList",
-        "title": "订单列表",
-        "icon": "list"
+        "title": "订单管理",
+        "icon": "file-text"
       },
       {
         "id": "lcl",
         "title": "拼箱管理",
-        "icon": "boxes"
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_ec6638919131f69aadf5f8863bca4c67",
+        "title": "进仓管理照片详情",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_75706c9b754ad9af7b565beadbd1de87",
+        "title": "进仓管理详情",
+        "icon": "file-text"
       }
     ]
   },
   {
     "id": "customs",
     "title": "关务",
-    "icon": "badge-check",
-    "children": [
-      {
-        "id": "customsClearance",
-        "title": "清关业务",
-        "icon": "clipboard-check",
-        "children": [
-          {
-            "id": "customsOrderList",
-            "title": "订单列表",
-            "icon": "list"
-          }
-        ]
-      }
-    ]
+    "icon": "badge-check"
   },
   {
     "id": "seaImport",
@@ -1385,16 +1470,202 @@
     "icon": "ship-wheel",
     "children": [
       {
-        "id": "seaImportBusiness",
-        "title": "进口业务",
-        "icon": "briefcase-business",
-        "children": [
-          {
-            "id": "seaImportManagement",
-            "title": "进口管理",
-            "icon": "container"
-          }
-        ]
+        "id": "seaImportManagement",
+        "title": "进口管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_5a092ed35a98007be47ddca423a9100a",
+        "title": "Ship Track",
+        "icon": "file-text"
+      }
+    ]
+  },
+  {
+    "id": "transport",
+    "title": "运输",
+    "icon": "truck",
+    "children": [
+      {
+        "id": "mm_6f90a0745d62b62c39de8eafd447a8a8",
+        "title": "端到端管理",
+        "icon": "file-text"
+      }
+    ]
+  },
+  {
+    "id": "warehouse",
+    "title": "仓储",
+    "icon": "warehouse",
+    "children": [
+      {
+        "id": "mm_8221f7e9d259089a93a58bfffda0f97e",
+        "title": "派送管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_cb305c3b129de744004d47b02250101b",
+        "title": "国内仓储",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_ad7b58025639e3a808aa1c2d142c55da",
+        "title": "海外仓储",
+        "icon": "file-text"
+      }
+    ]
+  },
+  {
+    "id": "settlement",
+    "title": "结算",
+    "icon": "calculator",
+    "children": [
+      {
+        "id": "reconciliation",
+        "title": "对账管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "posting",
+        "title": "归账管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_41c10271fafdf3de219b9c116bc286e0",
+        "title": "费用导入",
+        "icon": "file-text"
+      },
+      {
+        "id": "settlementTracking",
+        "title": "结算单跟踪",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_d1abf0dfb92a56e39d76c38eac60b629",
+        "title": "汇率管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_2dfdcccb147d49009bb114fe6e92bdbe",
+        "title": "WAH数据推送",
+        "icon": "file-text"
+      },
+      {
+        "id": "invoiceManagement",
+        "title": "开票管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "writeOffManagement",
+        "title": "核销管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "paymentRequest",
+        "title": "请款管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "invoiceReceipt",
+        "title": "收票管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "paymentPlan",
+        "title": "付款计划",
+        "icon": "file-text"
+      },
+      {
+        "id": "paymentManagement",
+        "title": "付款管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_f2ec541b3705c2352ad9330b1f52d17e",
+        "title": "费用确认详情",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_01654b77392eb34e0cb264edfb2c2cfb",
+        "title": "费用确认新增",
+        "icon": "file-text"
+      }
+    ]
+  },
+  {
+    "id": "reports",
+    "title": "报表",
+    "icon": "chart-column",
+    "children": [
+      {
+        "id": "mm_6b391ae86600a4d2b365a373621db2b1",
+        "title": "卡车集货报表",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_6066083860502411d1cc528e60b9f172",
+        "title": "利润亏损统计报表",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_1105f73308da10bc793fac86446ccdba",
+        "title": "海运时效报表",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_22304bee9b1e0993247c7070c3537259",
+        "title": "异常费用报表",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_1a8a810b9495b7f0eb1648e1153188f3",
+        "title": "岗位工作量报表",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_40212d7e94a1827ac1592e83973bc861",
+        "title": "海运货量统计报表",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_d513a2570d74dca3cbacac678fec1e63",
+        "title": "客户引入报表",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_0de4c07f23ef1409bdcece239bbfd2b1",
+        "title": "国内拖车箱量统计报表",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_4941fa045d7377d894586639427ceca2",
+        "title": "目标完成率报表",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_03284d09b9b294c99ff7f8c2d546117c",
+        "title": "应收汇总",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_5d10bcf89934111b29cd9bf629e8e0f0",
+        "title": "环节亏损月报",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_e33aa7322603b7e88168cb48832ba78e",
+        "title": "周回款率",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_32d55175b085b7ff2bc2efa9693d75af",
+        "title": "月回款率",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_891d68fec6f1a8cc77091f006378e22c",
+        "title": "对账率",
+        "icon": "file-text"
       }
     ]
   },
@@ -1404,56 +1675,288 @@
     "icon": "database",
     "children": [
       {
-        "id": "customerData",
-        "title": "客商数据",
-        "icon": "building-2",
-        "children": [
-          {
-            "id": "customerInfo",
-            "title": "客商信息",
-            "icon": "building"
-          },
-          {
-            "id": "customerAccount",
-            "title": "客户账号管理",
-            "icon": "user-cog"
-          },
-          {
-            "id": "customerVerify",
-            "title": "客商核实",
-            "icon": "badge-check"
-          },
-          {
-            "id": "importerInfo",
-            "title": "进口商信息",
-            "icon": "contact"
-          },
-          {
-            "id": "customerContract",
-            "title": "合同信息",
-            "icon": "file-text"
-          },
-          {
-            "id": "costingPlan",
-            "title": "成本方案",
-            "icon": "calculator"
-          },
-          {
-            "id": "customerFiles",
-            "title": "客商文件",
-            "icon": "folder-open"
-          },
-          {
-            "id": "taxPoint",
-            "title": "可开税点",
-            "icon": "receipt-text"
-          },
-          {
-            "id": "customerFeedback",
-            "title": "客商反馈",
-            "icon": "message-square-text"
-          }
-        ]
+        "id": "customerInfo",
+        "title": "客商信息",
+        "icon": "file-text"
+      },
+      {
+        "id": "customerVerify",
+        "title": "客商核实",
+        "icon": "file-text"
+      },
+      {
+        "id": "customerFiles",
+        "title": "客商文件",
+        "icon": "file-text"
+      },
+      {
+        "id": "importerInfo",
+        "title": "进口商信息",
+        "icon": "file-text"
+      },
+      {
+        "id": "customerContract",
+        "title": "合同信息",
+        "icon": "file-text"
+      },
+      {
+        "id": "costingPlan",
+        "title": "成本方案",
+        "icon": "file-text"
+      },
+      {
+        "id": "customerAccount",
+        "title": "客户账号管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "taxPoint",
+        "title": "可开税点",
+        "icon": "file-text"
+      },
+      {
+        "id": "customerFeedback",
+        "title": "客商反馈",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_abcafb8b65649f24da4ef0b2cde45325",
+        "title": "费用管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_a17f258af2a1c6cd0daef1a6e62cf3e7",
+        "title": "港口信息",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_3de32af566c41ceb80dbe04757168e14",
+        "title": "船舶信息",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_b2aa89e2c2f48cb80ac8735546522455",
+        "title": "箱型信息",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_7121b35276c01755c7dc83697995ef5a",
+        "title": "车型信息",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_76bbb793e8ff8780d3278d6d61223b6e",
+        "title": "商品信息",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_e8b65bac8a36ed8bdbdfbc6e27173865",
+        "title": "品名库",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_ce2a704c21ecfedc4f1d017246e707db",
+        "title": "城市信息",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_bcdbe7f3d7c293aec34dc04255125e97",
+        "title": "仓库信息",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_d4f0da589c41f9d8ae53c7cd6920944c",
+        "title": "渠道产品",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_77ae6b70d6677b14de80bba919d27e19",
+        "title": "组织机构",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_d4a334c6fc82cd720d75c13a6cfcf2b8",
+        "title": "员工管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_347ae36bf81419b2d48f1aadcfdef228",
+        "title": "角色权限",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_913253ab59e49cc550d4c607465f5f0e",
+        "title": "单据转派",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_82f28e8f420995d33e8bad6097faf75b",
+        "title": "角色权限编辑",
+        "icon": "file-text"
+      }
+    ]
+  },
+  {
+    "id": "management",
+    "title": "管理",
+    "icon": "settings-2",
+    "children": [
+      {
+        "id": "mm_2eade2df2467ac541fd70bf3bb737451",
+        "title": "任务配置",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_040b79a655632b36b333b4250ed6b2b1",
+        "title": "异常配置",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_3c26d64331f5e8e87f9e518f03628c32",
+        "title": "工作流节点配置",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_0a5b455d1f8d66361ce5a75a47436515",
+        "title": "审批流配置",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_6c32b7605e5282be42c232b31e008483",
+        "title": "客户画像文件权限配置",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_9fdf9f4df579e692cc96685fe9918ccd",
+        "title": "港口集货仓对应关系",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_5a27a4d52b58c0b46e3e1ab9919f1f78",
+        "title": "责任人规则配置",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_378a6b2538bb640a5037c34dfd9065f2",
+        "title": "责任人属性配置",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_37a8dcafb27b7ca8a17f1a86b2c89952",
+        "title": "进仓编号规则",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_b1705a47cc0d964bf88c1b70735131f3",
+        "title": "业务环节",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_fcfe05c7032fc1d9e20b423869ce97f2",
+        "title": "报表",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_d05000c26a5f09d40d59adf2460c9b57",
+        "title": "客户画像",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_197e149404db417edf5666bc2c3391e2",
+        "title": "风控中心",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_d6678ae8a42f2c77a383d384e1c58fc8",
+        "title": "文档管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_1e26306e428165eba628cd6c86e3974d",
+        "title": "邮件记录",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_8cdd21a5d24c638af4421220d7b3986b",
+        "title": "费用日志",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_d5483a19afdb3213536e8d5338f4edf2",
+        "title": "公告管理",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_f17bed073f8579318c7e7b3827217633",
+        "title": "消息模板",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_85e6528b610002e7f81d9641b9f6bf51",
+        "title": "邮件模板",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_1b0b19d2c8acc46b99212f103e86914c",
+        "title": "附件模板",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_5f2c116ff50dc2377c9964cfdf5185ea",
+        "title": "导入导出模板",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_36b6f4dcf5973549bcb0d4069d60d42c",
+        "title": "打印模板",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_b6c97962f17924d3d6db08e1e35f773a",
+        "title": "打印设置",
+        "icon": "file-text"
+      }
+    ]
+  },
+  {
+    "id": "system",
+    "title": "系统",
+    "icon": "shield-cog",
+    "children": [
+      {
+        "id": "mm_7ab0387a8710f2b081eb8da9c9dd26c9",
+        "title": "数据字典",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_2e2251d7c449bd0bdbb00313b96baaf1",
+        "title": "菜单设置",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_c4d08e87c839f1a075fafebb067898e9",
+        "title": "单号规则",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_1e1785bf5576553861f805cb3a9207f6",
+        "title": "系统异常日志",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_b65b612cf4c55a23b965382a5891aa3f",
+        "title": "映射字段配置",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_d8edd10cc8566241028c7f81ec2c72f4",
+        "title": "多语言设置",
+        "icon": "file-text"
+      },
+      {
+        "id": "mm_47827250865711bbdd5e633cd5c0fa96",
+        "title": "网站维护",
+        "icon": "file-text"
       }
     ]
   }
@@ -1463,491 +1966,2936 @@
     sections:[{ id:'main', title, kind:'page', entryKey:'page.main', actions }]
   });
   const featureConfigs = {
-    orderList: {
-      "title": "订单列表",
-      "sections": [
-        {
-          "id": "excel-section-main",
-          "title": "订单列表",
-          "kind": "page",
-          "entryKey": "",
-          "actions": [
-            "订单创建【按钮】",
-            "批量变更【按钮】",
-            "订单提交【按钮】",
-            "订单终止【按钮】",
-            "导出【按钮】",
-            "仅看亏损单【按钮】",
-            "订单列表-异常说明【字段】",
-            "订单列表-利润（不含税）【字段】"
-          ],
-          "tabs": [],
-          "flat": true
-        },
-        {
-          "id": "excel-section-0",
-          "title": "订单管理详情【页面】",
-          "kind": "page",
-          "entryKey": "page.excel-section-0",
-          "actions": [],
-          "tabs": [
-            {
-              "id": "excel-tab-1-0",
-              "title": "委托Tab",
-              "actions": [
-                "可否编辑Tab页",
-                "复制订单",
-                "确认签收",
-                "修改船期",
-                "二程船",
-                "修改销售人员",
-                "订单重启",
-                "订单终止",
-                "放舱申请",
-                "撤回放舱申请",
-                "订单受理",
-                "订单提交",
-                "退舱申请",
-                "转为已退关"
-              ]
-            },
-            {
-              "id": "excel-tab-1-1",
-              "title": "本地Tab",
-              "actions": [
-                "可否编辑Tab页",
-                "资料发送",
-                "进仓新增",
-                "进仓删除",
-                "客户门点-进仓编号生成规则",
-                "客户门点新增",
-                "客户门点删除"
-              ]
-            },
-            {
-              "id": "excel-tab-1-2",
-              "title": "装箱Tab",
-              "actions": [
-                "可否编辑Tab页",
-                "一键装箱",
-                "重新装箱"
-              ]
-            },
-            {
-              "id": "excel-tab-1-3",
-              "title": "提单Tab",
-              "actions": [
-                "可否编辑Tab页",
-                "MBL资料发送",
-                "清关资料发送",
-                "FCR",
-                "提单"
-              ]
-            },
-            {
-              "id": "excel-tab-1-4",
-              "title": "舱单Tab",
-              "actions": [
-                "生成舱单",
-                "舱单-重新生成",
-                "舱单-导出"
-              ]
-            },
-            {
-              "id": "excel-tab-1-5",
-              "title": "申报Tab",
-              "actions": [
-                "FCR",
-                "提单"
-              ]
-            },
-            {
-              "id": "excel-tab-1-6",
-              "title": "预报Tab",
-              "actions": [
-                "可否编辑Tab页",
-                "订单-预报-清关新增",
-                "订单-预报-清关删除",
-                "订单-预报-清关引入货物明细",
-                "订单-预报-清关提交",
-                "派送新增",
-                "派送删除",
-                "派送引入货物明细",
-                "派送提交",
-                "装进HBL",
-                "清关撤回",
-                "派送撤回"
-              ]
-            },
-            {
-              "id": "excel-tab-1-7",
-              "title": "费用Tab",
-              "actions": [
-                "可否编辑Tab页",
-                "应收【TAB】",
-                "应收_新增【按钮】",
-                "应收_删除【按钮】",
-                "应收_申请开票【按钮】",
-                "应收_费用确认【按钮】",
-                "应收_账单推送【按钮】",
-                "应付【TAB】",
-                "应付_新增【按钮】",
-                "应付_删除【按钮】",
-                "应付_收票登记【按钮】",
-                "应付_付款申请【按钮】",
-                "应付_反向费用生成【按钮】",
-                "DC【TAB】",
-                "DC_新增【按钮】",
-                "DC_删除【按钮】",
-                "费用提交【按钮】",
-                "海运费同步【按钮】",
-                "总利润/利润率【字段】"
-              ],
-              "layout": "fee-groups"
-            },
-            {
-              "id": "excel-tab-1-8",
-              "title": "报价单Tab",
-              "actions": [
-                "选择报价单",
-                "生成报价"
-              ]
-            },
-            {
-              "id": "excel-tab-1-9",
-              "title": "文档Tab",
-              "actions": [
-                "新增",
-                "删除",
-                "下载",
-                "邮件发送",
-                "操作栏_下载",
-                "操作栏_预览"
-              ]
-            },
-            {
-              "id": "excel-tab-1-10",
-              "title": "异常Tab",
-              "actions": [
-                "新增【按钮】",
-                "原因标记【按钮】",
-                "处理记录【按钮】",
-                "导出【按钮】",
-                "利润异常可见【字段】"
-              ]
-            },
-            {
-              "id": "excel-tab-1-11",
-              "title": "日志Tab",
-              "actions": [
-                "费用日志"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    orderImport: {
-      "title": "订单导入",
-      "sections": [
-        {
-          "id": "excel-section-main",
-          "title": "订单导入",
-          "kind": "page",
-          "entryKey": "page.excel-section-main",
-          "actions": [],
-          "tabs": []
-        }
-      ]
-    },
-    quotation: {
-      "title": "报价管理",
-      "sections": [
-        {
-          "id": "excel-section-0",
-          "title": "报价管理详情【页面】",
-          "kind": "page",
-          "entryKey": "page.excel-section-0",
-          "actions": [],
-          "tabs": []
-        },
-        {
-          "id": "excel-section-main",
-          "title": "报价管理",
-          "kind": "page",
-          "entryKey": "page.excel-section-main",
-          "actions": [
-            "模板报价单新增【按钮】",
-            "模板报价单删除【按钮】",
-            "模板报价单复制【按钮】",
-            "模板报价单提交【按钮】",
-            "模板报价单作废【按钮】",
-            "报价单新增【按钮】",
-            "报价单删除【按钮】",
-            "报价单复制【按钮】",
-            "报价单提交【按钮】",
-            "报价单作废【按钮】",
-            "报价单预览【按钮】",
-            "报价单分享【按钮】",
-            "报价单客户确认【按钮】",
-            "报价单暂存【按钮】",
-            "报价单撤销【按钮】",
-            "报价单审核【按钮】",
-            "报价单去建单【按钮】",
-            "报价单编辑【按钮】",
-            "报价单去报价【按钮】"
-          ],
-          "tabs": []
-        }
-      ]
-    },
-    bookingManagement:{
-      title:'订舱管理',
-      sections:[
-        { id:'detail', title:'详情页', kind:'page', entryKey:'page.detail', actions:['托书发送','成本价/参考价编辑','订舱文档新增','订舱文档删除','订舱文档下载','订舱文档资料发送','订舱文档操作下载','订舱文档操作预览'], tabs:[
-          { id:'fee', title:'费用Tab', actions:['补录关闭','补录开启','申请开票','收票登记','付款申请','AR列表','AP列表','DC列表','费用-反向费用生成','编辑（新增、删除、减免、反向费用生成）','补录申请','AR费用新增','AR费用删除','AP费用新增','AP费用删除','DC费用新增','DC费用删除','账单推送','客户驳回','费用确认','费用-海运费同步','总利润/利润率'] },
-          { id:'log', title:'费用日志', actions:['费用日志'] }
-        ] },
-        { id:'management', title:'订舱管理', kind:'page', entryKey:'page.management', actions:['新增','复制','导入','导出','资料发送','订舱确认-成本价/参考价编辑'] },
-        { id:'create', title:'订舱管理新增', kind:'page', entryKey:'page.create', actions:['订舱确认','订舱取消','可否编辑详情页'] }
-      ]
-    },
-    sailingManagement:simpleFeatureConfig('船期管理',['新增','详情页','改价','询价','下单','同步','船期管理列表','订阅','复制','删除','编辑','旺季容量调整','是否可编辑详情页','导出','订舱']),
-    spaceReleaseManagement:{ title:'放舱管理', sections:[
-      { id:'list', title:'放舱管理', kind:'page', entryKey:'page.list', actions:['放舱管理列表','放舱币种、参考价编辑'] },
-      { id:'redirect', title:'订单号跳转页面', kind:'page', entryKey:'page.redirect', actions:[] }
-    ] },
-    oceanFreightManagement:simpleFeatureConfig('海运费管理',['海运费管理','海运费管理详情','新增','详情-费用删除','批量改价','编辑公告','修改价单有效期','可否编辑详情页','详情-费用新增','价单-删除','详情-暂存','详情-保存并生效','详情-作废']),
-    contractManagement:simpleFeatureConfig('合约管理',['合约管理']),
-    seaExportOrderList: {
-      "title": "订单列表",
-      "sections": [
-        {
-          "id": "excel-section-main",
-          "title": "订单列表",
-          "kind": "page",
-          "entryKey": "page.excel-section-main",
-          "actions": [
-            "新增【按钮】",
-            "删除【按钮】",
-            "仅看亏损单【按钮】",
-            "异常说明【字段】",
-            "利润（不含税）【字段】"
-          ],
-          "tabs": []
-        },
-        {
-          "id": "excel-section-0",
-          "title": "订单详情【详情】",
-          "kind": "page",
-          "entryKey": "page.excel-section-0",
-          "actions": [],
-          "tabs": [
-            {
-              "id": "excel-tab-1-0",
-              "title": "委托Tab",
-              "actions": [
-                "可否编辑Tab页",
-                "资料发送",
-                "二程船",
-                "修改船期",
-                "放舱申请",
-                "撤回放舱申请",
-                "退舱申请",
-                "订单终止",
-                "转为已退关"
-              ]
-            },
-            {
-              "id": "excel-tab-1-1",
-              "title": "内装Tab",
-              "actions": [
-                "可否编辑Tab页",
-                "资料发送",
-                "进仓新增",
-                "进仓删除",
-                "客户门点-进仓编号生成规则",
-                "客户门点新增",
-                "客户门点删除"
-              ]
-            },
-            {
-              "id": "excel-tab-1-2",
-              "title": "装箱Tab",
-              "actions": [
-                "可否编辑Tab页",
-                "装箱-资料发送",
-                "一键装箱",
-                "重新装箱"
-              ]
-            },
-            {
-              "id": "excel-tab-1-3",
-              "title": "舱单Tab",
-              "actions": [
-                "生成舱单",
-                "舱单-重新生成",
-                "舱单-导出"
-              ]
-            },
-            {
-              "id": "excel-tab-1-4",
-              "title": "申报Tab",
-              "actions": [
-                "FCR",
-                "提单"
-              ]
-            },
-            {
-              "id": "excel-tab-1-5",
-              "title": "提单Tab",
-              "actions": [
-                "可否编辑Tab页",
-                "MBL资料发送",
-                "清关资料发送",
-                "FCR",
-                "提单",
-                "电放保函",
-                "OK件",
-                "提单打印",
-                "改单确认",
-                "收回确认",
-                "遗失确认",
-                "遗失二次确认"
-              ]
-            },
-            {
-              "id": "excel-tab-1-6",
-              "title": "预报Tab",
-              "actions": [
-                "派送新增",
-                "派送删除",
-                "派送引入货物明细",
-                "派送提交",
-                "装进HBL",
-                "派送撤回",
-                "清关撤回",
-                "可否编辑Tab页",
-                "预报-清关新增",
-                "预报-清关删除",
-                "预报-清关引入货物明细",
-                "预报-清关提交"
-              ]
-            },
-            {
-              "id": "excel-tab-1-7",
-              "title": "费用Tab",
-              "actions": [
-                "可否编辑Tab页【按钮】",
-                "应收【TAB】",
-                "应收_新增【按钮】",
-                "应收_删除【按钮】",
-                "应收_申请开票【按钮】",
-                "应收_费用确认【按钮】",
-                "应付【TAB】",
-                "应付_新增【按钮】",
-                "应付_删除【按钮】",
-                "应付_收票登记【按钮】",
-                "应付_付款申请【按钮】",
-                "应付_反向费用生成【按钮】",
-                "DC【TAB】",
-                "DC_新增【按钮】",
-                "DC_删除【按钮】",
-                "海运费同步【按钮】",
-                "账单推送【按钮】",
-                "费用提交【按钮】",
-                "补录申请【按钮】",
-                "费用日志",
-                "总利润/利润率【字段】"
-              ]
-            },
-            {
-              "id": "excel-tab-1-8",
-              "title": "报价单Tab",
-              "actions": [
-                "选择报价单",
-                "生成报价"
-              ]
-            },
-            {
-              "id": "excel-tab-1-9",
-              "title": "文档Tab",
-              "actions": [
-                "新增",
-                "下载",
-                "删除",
-                "邮件发送",
-                "邮件发送_预报发送",
-                "操作栏_下载",
-                "操作栏_预览"
-              ]
-            },
-            {
-              "id": "excel-tab-1-10",
-              "title": "异常Tab",
-              "actions": [
-                "新增",
-                "原因标记",
-                "处理记录",
-                "导出"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    lcl: {
-      "title": "拼箱管理",
-      "sections": [
-        {
-          "id": "excel-section-0",
-          "title": "进仓管理详情",
-          "kind": "page",
-          "entryKey": "page.excel-section-0",
-          "actions": [],
-          "tabs": []
-        }
-      ]
-    },
-    customsOrderList:{
-      title:'关务订单列表',
-      sections:[
-        { id:'list', title:'订单列表', kind:'page', entryKey:'page.list', actions:['关务列表仅看亏损单','关务列表-异常说明','关务列表-利润（不含税）'] },
-        { id:'detail', title:'进口清关管理详情', kind:'page', entryKey:'page.detail', actions:['编辑（新增、删除、减免、反向费用生成）','补录开启','补录关闭','申请开票','收票登记','付款申请','AR列表','DC列表','AP列表','费用-反向费用生成'], tabs:[
-          { id:'document', title:'进口清关文档Tab', actions:['文档-新增','文档-下载','文档-删除','文档-邮件发送','文档-操作栏-下载','文档-操作栏-预览'] },
-          { id:'exception', title:'进口清关异常Tab', actions:['异常-删除','异常-提交','异常-新增','新增','原因标记','处理记录','异常关闭','导出'] },
-          { id:'fee', title:'进口清关费用Tab', actions:['补录申请','AR费用新增','AR费用删除','AP费用新增','AP费用删除','DC费用新增','DC费用删除','客户驳回','费用确认','费用提交','抬头脱敏-应收','编辑可见费用','总利润/利润率'] },
-          { id:'compare', title:'业务操作', actions:['差异对比','修改船期','二程船','费用日志'] }
-        ] }
-      ]
-    },
-    seaImportManagement:{
-      title:'海进进口管理',
-      sections:[
-        { id:'shipTrack', title:'ShipTrack', kind:'page', entryKey:'page.shipTrack', actions:[] },
-        { id:'list', title:'进口管理', kind:'page', entryKey:'page.list', actions:['海进列表仅看亏损单','海进列表-异常说明','海进列表-利润（不含税）','bol导出'] },
-        { id:'detail', title:'进口管理详情', kind:'page', entryKey:'page.detail', actions:['编辑（新增、删除、减免、反向费用生成）','申请开票','收票登记','付款申请','AR列表','AP列表','DC列表','费用-反向费用生成'], tabs:[
-          { id:'document', title:'进口运输文档Tab', actions:['文档-新增','文档-下载','文档-删除','文档-邮件发送','文档-操作栏-下载','文档-操作栏-预览'] },
-          { id:'exception', title:'进口运输异常Tab', actions:['异常-新增','异常-删除','异常-提交','新增','原因标记','处理记录','异常关闭','导出'] },
-          { id:'fee', title:'进口运输费用Tab', actions:['补录申请','AR费用新增','AR费用删除','AP费用新增','AP费用删除','DC费用新增','DC费用删除','客户驳回','费用确认','费用提交','总利润/利润率'] },
-          { id:'compare', title:'业务操作', actions:['差异对比','修改船期','客户驳回','二程船','编辑可见费用','费用日志'] }
-        ] }
-      ]
-    },
-    seaOrder:simpleFeatureConfig('海出订单列表',['查询','新增','编辑','导出','分配']),
-    customerData:simpleFeatureConfig('客商数据',['查询','新增','编辑','删除','导入','导出','分配']),
-    baseData:simpleFeatureConfig('基础数据',['查询','新增','编辑','删除','导入']),
-    employeeData:simpleFeatureConfig('员工数据',['查询','新增','编辑','停用','导出']),
-    customerInfo:simpleFeatureConfig('客商信息',['查询','新增','编辑','删除','分配负责人','查看详情']),
-    customerAccount:simpleFeatureConfig('客户账号管理',['查询','新增账号','编辑账号','重置密码','停用账号']),
-    customerVerify:simpleFeatureConfig('客商核实',['查询','提交核实','审核通过','审核驳回','查看记录']),
-    importerInfo:simpleFeatureConfig('进口商信息',['查询','新增','编辑','删除','导入']),
-    customerContract:simpleFeatureConfig('合同信息',['查询','新增合同','编辑合同','提交审核','终止合同']),
-    costingPlan:simpleFeatureConfig('成本方案',['查询','新增方案','编辑方案','复制方案','删除方案']),
-    customerFiles:simpleFeatureConfig('客商文件',['查询','上传文件','下载文件','删除文件']),
-    taxPoint:simpleFeatureConfig('可开税点',['查询','新增','编辑','停用']),
-    customerFeedback:simpleFeatureConfig('客商反馈',['查询','新增反馈','回复反馈','关闭反馈'])
-  };
+  "mm_00bf9f9b057da5eb02775f041075fce3": {
+    "title": "通用看板",
+    "sections": [
+      {
+        "id": "main",
+        "title": "通用看板【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_ee6d6289993429447805fe7564b9f1b6": {
+    "title": "询价管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "询价管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_792814196c418289f82955ce05d50384": {
+    "title": "异常管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "异常管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "原因标记【按钮】",
+          "处理记录【按钮】",
+          "导出【按钮】",
+          "去处理【按钮】",
+          "异常确认【按钮】",
+          "异常结束【按钮】",
+          "异常登记【按钮】",
+          "异常关闭【按钮】",
+          "异常关闭【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_64553f8f3bf76f8a36e557d9bc14b778": {
+    "title": "任务管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "任务管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "任务完成【按钮】",
+          "任务催办【按钮】",
+          "导出【按钮】",
+          "去处理（任务处理）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_72e3db1aba287b4d382b6dcc91baa304": {
+    "title": "消息管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "消息管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_a80428b94aa4dde7c07e82208d57c93c": {
+    "title": "话题管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "话题管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_b3992b30a1098870f2da5ec8ea9f5d16": {
+    "title": "报告管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "报告管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "报告预览【按钮】",
+          "创建定时报告【按钮】",
+          "发送定时报告（定时报告编辑）【按钮】",
+          "重发【按钮】",
+          "定时报告删除【按钮】",
+          "定时报告查看【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_aad60853093ab9166c5ace7351bb635a": {
+    "title": "审批中心",
+    "sections": [
+      {
+        "id": "main",
+        "title": "审批中心【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "导出【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "orderList": {
+    "title": "订单列表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "订单列表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "订单创建【按钮】",
+          "批量变更(批量编辑按钮)【按钮】",
+          "订单提交（列表订单提交）【按钮】",
+          "订单终止（列表订单终止）【按钮】",
+          "导出（导出按钮）【按钮】",
+          "仅看亏损单（订单仅看亏损单）【按钮】",
+          "复制列【按钮】",
+          "订单业务扣货【按钮】",
+          "订单财务扣货【按钮】",
+          "异常说明【字段】",
+          "利润（不含税）【字段】",
+          "委托单位【字段】",
+          "结算单位【字段】",
+          "订舱代理【字段】",
+          "进口商（委托）【字段】",
+          "客户收货人（委托）【字段】",
+          "收货人信息（委托）【字段】",
+          "客户发货人（委托）【字段】",
+          "发货人信息（委托）【字段】",
+          "车队名称（本地）【字段】",
+          "收货人（MBL）【字段】",
+          "收货人（HBL）【字段】",
+          "海外代理（HBL）【字段】",
+          "收货人（AMS）【字段】",
+          "收货人（ACI）【字段】",
+          "收货人（EMF）【字段】",
+          "收货人（ICS2）【字段】",
+          "IMPORTER（ISF）【字段】",
+          "CONSIGNEE（ISF）【字段】",
+          "BUYER（ISF）【字段】",
+          "SHIP TO（ISF）【字段】",
+          "委托单位【查询字段】",
+          "结算单位【查询字段】",
+          "订舱代理【查询字段】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_857240b7197ba72aebfde8631ac4008f",
+        "title": "订单列表 / 订单管理详情【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_857240b7197ba72aebfde8631ac4008f",
+        "actions": [],
+        "tabs": [
+          {
+            "id": "mm_f5e71320d9adf6982c7b0931ede42c65",
+            "title": "委托TAB【TAB】",
+            "actions": [
+              "保存（可否编辑TAB页）【TAB】",
+              "复制订单【按钮】",
+              "确认签收【按钮】",
+              "修改船期【按钮】",
+              "二程船【按钮】",
+              "订单受理【按钮】",
+              "订单提交【按钮】",
+              "放舱申请【按钮】",
+              "撤回放舱申请【按钮】",
+              "退舱申请【按钮】",
+              "订单重启【按钮】",
+              "订单终止【按钮】",
+              "转为已退关【按钮】",
+              "放舱确认【按钮】",
+              "取消订舱【按钮】",
+              "销售【字段】",
+              "换舱申请【按钮】",
+              "修改箱型【按钮】"
+            ]
+          },
+          {
+            "id": "mm_eb64449bce909ffcac47d347cd460b9b",
+            "title": "本地内装TAB【TAB】",
+            "actions": [
+              "保存（可否编辑TAB页）【TAB】",
+              "资料发送【按钮】",
+              "进仓新增【按钮】",
+              "进仓删除【按钮】",
+              "客户门点新增【按钮】",
+              "客户门点删除【按钮】",
+              "客户门点-进仓编号生成规则【按钮】"
+            ]
+          },
+          {
+            "id": "mm_60dbf1ebb70ebd287cb3e1b8bee11598",
+            "title": "装箱TAB【TAB】",
+            "actions": [
+              "保存（可否编辑Tab页）【TAB】",
+              "一键装箱【按钮】",
+              "重新装箱【按钮】",
+              "订单-装箱-资料发送【按钮】"
+            ]
+          },
+          {
+            "id": "mm_bcbc71c741e619f855e14c701d6117f5",
+            "title": "提单TAB【TAB】",
+            "actions": [
+              "保存（可否编辑Tab页）【TAB】",
+              "MBL资料发送【按钮】",
+              "HBL资料发送-FCR（FCR）【按钮】",
+              "HBL资料发送-提单（提单）【按钮】",
+              "清关资料发送【按钮】",
+              "HBL生成【按钮】"
+            ]
+          },
+          {
+            "id": "mm_21e79f4e8e2b09b26d1d6f17b8afaada",
+            "title": "舱单TAB【TAB】",
+            "actions": [
+              "生成舱单【按钮】",
+              "重新生成【按钮】",
+              "导出【按钮】"
+            ]
+          },
+          {
+            "id": "mm_4a91d8d5840cf39bda9b1f62771df5d7",
+            "title": "申报TAB【TAB】",
+            "actions": [
+              "资料发送-FCR（FCR）【按钮】",
+              "资料发送-提单（提单）【按钮】",
+              "订单-申报-单证生成【按钮】"
+            ]
+          },
+          {
+            "id": "mm_b3be256f9ff31d34c36122ef9b06d24a",
+            "title": "预报TAB【TAB】",
+            "actions": [
+              "保存（可否编辑TAB页）【TAB】",
+              "清关新增（订单-预报-清关新增）【按钮】",
+              "清关删除（订单-预报-清关删除）【按钮】",
+              "清关引入货物明细（订单-预报-清关引入货物明细）【按钮】",
+              "清关提交（订单-预报-清关提交）【按钮】",
+              "清关撤回【按钮】",
+              "派送新增【按钮】",
+              "派送删除【按钮】",
+              "派送引入货物明细【按钮】",
+              "派送提交【按钮】",
+              "派送撤回【按钮】",
+              "装进HBL【按钮】"
+            ]
+          },
+          {
+            "id": "mm_f560ccc1f247e870bed4f82a634658b9",
+            "title": "货物明细TAB【TAB】",
+            "actions": [
+              "可否编辑TAB页【TAB】",
+              "订单-货物详情-新增【按钮】",
+              "订单-货物详情-导入【按钮】",
+              "订单-货物详情-删除【按钮】",
+              "订单拆分【按钮】"
+            ]
+          },
+          {
+            "id": "mm_b9d1971a43ec7091fd17e60480ccb316",
+            "title": "费用TAB【TAB】",
+            "actions": [
+              "保存（可否编辑TAB页）【TAB】",
+              "订单列表编辑可见费用【按钮】",
+              "应收TAB（AR列表）【TAB】",
+              "应收费用新增（AR费用新增）【按钮】",
+              "应收费用删除（AR费用删除）【按钮】",
+              "申请开票【按钮】",
+              "费用确认【按钮】",
+              "账单推送（资料发送）【按钮】",
+              "应付TAB（AP列表）【TAB】",
+              "应付费用新增（AP费用新增）【按钮】",
+              "应付费用删除（AP费用删除）【按钮】",
+              "收票登记【按钮】",
+              "付款申请【按钮】",
+              "反向费用生成【按钮】",
+              "DC TAB（DC列表）【TAB】",
+              "DC费用新增【按钮】",
+              "DC费用删除【按钮】",
+              "费用提交【按钮】",
+              "费用-海运费同步【按钮】",
+              "订单抬头脱敏【字段】",
+              "总利润/利润率【字段】",
+              "客户驳回【按钮】",
+              "补录开启【按钮】",
+              "补录关闭【按钮】",
+              "补录申请【按钮】",
+              "费用-新增【按钮】",
+              "费用-删除【按钮】"
+            ]
+          },
+          {
+            "id": "mm_be763c44f20a12f9d31499222b967918",
+            "title": "报价单TAB【TAB】",
+            "actions": [
+              "选择报价单【按钮】",
+              "生成报价【按钮】"
+            ]
+          },
+          {
+            "id": "mm_849113227a66f8c3804e9a618b3748d2",
+            "title": "文档TAB【TAB】",
+            "actions": [
+              "新增（订单-文档-新增）【按钮】",
+              "删除（订单-文档-删除）【按钮】",
+              "下载（订单-文档-下载）【按钮】",
+              "邮件发送（订单-文档-邮件发送）【按钮】",
+              "操作-下载（文档-操作栏-下载）【按钮】",
+              "操作-预览（文档-操作栏-预览）【按钮】"
+            ]
+          },
+          {
+            "id": "mm_c0a2a33d7341cf1ed841a670eff90af2",
+            "title": "异常TAB【TAB】",
+            "actions": [
+              "新增【按钮】",
+              "原因标记【按钮】",
+              "处理记录【按钮】",
+              "导出【按钮】",
+              "订单-异常-新增【按钮】",
+              "订单-异常-删除【按钮】",
+              "订单-异常-提交【按钮】",
+              "异常关闭【按钮】",
+              "利润异常可见【按钮】"
+            ]
+          },
+          {
+            "id": "mm_74f04b621c08b86b1a64febccc60eaae",
+            "title": "日志TAB【TAB】",
+            "actions": [
+              "费用日志【按钮】"
+            ]
+          }
+        ],
+        "flat": false
+      },
+      {
+        "id": "mm_4c4db257f80a961d62b0d6fee356186d",
+        "title": "订单列表 / 订单管理详情 / 客户画像【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_4c4db257f80a961d62b0d6fee356186d",
+        "actions": [
+          "服务要求TAB【TAB】"
+        ],
+        "tabs": [],
+        "flat": false
+      }
+    ]
+  },
+  "orderImport": {
+    "title": "订单导入",
+    "sections": [
+      {
+        "id": "main",
+        "title": "订单导入【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "release": {
+    "title": "放货管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "放货管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "业务放货申请（业务功能）【按钮】",
+          "财务放货申请（财务功能）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "quotation": {
+    "title": "报价管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "报价管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "复制列【按钮】",
+          "报价管理详情（报价单编辑）【按钮】",
+          "报价管理-新增（报价单新增）【按钮】",
+          "报价管理-删除（报价单删除）【按钮】",
+          "报价管理-复制（报价单复制）【按钮】",
+          "报价管理-提交（报价单提交）【按钮】",
+          "报价管理-作废（报价单作废）【按钮】",
+          "报价管理-预览（报价单预览）【按钮】",
+          "报价管理-客户确认（报价单客户确认）【按钮】",
+          "报价单审核【按钮】",
+          "模板报价-新增【按钮】",
+          "模板报价-删除【按钮】",
+          "模板报价-复制【按钮】",
+          "模板报价-提交【按钮】",
+          "模板报价-撤销（报价单撤销）【按钮】",
+          "模板报价-作废【按钮】",
+          "报价单去报价【按钮】",
+          "报价单去建单【按钮】",
+          "报价单暂存【按钮】",
+          "报价管理详情【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "bookingManagement": {
+    "title": "订舱管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "订舱管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "sailingManagement": {
+    "title": "船期管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "船期管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "spaceReleaseManagement": {
+    "title": "放舱管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "放舱管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "oceanFreightManagement": {
+    "title": "海运费管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "海运费管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "freightRateManagement": {
+    "title": "运价管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "运价管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "contractManagement": {
+    "title": "合约管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "合约管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "seaExportOrderList": {
+    "title": "订单管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "订单管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "删除【按钮】",
+          "仅看亏损单（工作号列表仅看亏损单）【按钮】",
+          "复制列【按钮】",
+          "异常说明（工作号列表-异常说明）【字段】",
+          "利润（不含税）（工作号列表-利润（不含税））【字段】",
+          "结算单位【字段】",
+          "委托单位【字段】",
+          "订舱代理【字段】",
+          "拖车行【字段】",
+          "报关行【字段】",
+          "进口商【字段】",
+          "IMPORTER【字段】",
+          "AMS收货人【字段】",
+          "收货人【字段】",
+          "结算单位【查询字段】",
+          "委托单位【查询字段】",
+          "订舱代理【查询字段】",
+          "拖车行【查询字段】",
+          "报关行【查询字段】",
+          "进口商【查询字段】",
+          "IMPORTER【查询字段】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_524a3cb92b23f87d98ac756edcb15799",
+        "title": "订单管理 / 工作号管理详情【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_524a3cb92b23f87d98ac756edcb15799",
+        "actions": [
+          "编辑（新增、删除、减免、反向费用生成）【按钮】",
+          "补录开启【按钮】"
+        ],
+        "tabs": [
+          {
+            "id": "mm_e5fb69565aba34fcb962c088010cacac",
+            "title": "委托TAB【TAB】",
+            "actions": [
+              "保存（可否编辑TAB页）【TAB】",
+              "资料发送【按钮】",
+              "二程船【按钮】",
+              "修改船期【按钮】",
+              "放舱申请【按钮】",
+              "撤回放舱申请【按钮】",
+              "退舱申请【按钮】",
+              "订单终止【按钮】",
+              "转为已退关【按钮】",
+              "放舱确认【按钮】"
+            ]
+          },
+          {
+            "id": "mm_b4ee94d42ec2b1ffa7856bdcf2311fc8",
+            "title": "本地内装TAB【TAB】",
+            "actions": [
+              "保存（可否编辑TAB页）【TAB】",
+              "资料发送【按钮】",
+              "进仓新增【按钮】",
+              "进仓删除【按钮】",
+              "客户门点新增【按钮】",
+              "客户门点删除【按钮】",
+              "客户门点-进仓编号生成规则【按钮】"
+            ]
+          },
+          {
+            "id": "mm_8209208462bdeaf7201459d53e2c4d40",
+            "title": "装箱TAB【TAB】",
+            "actions": [
+              "保存（可否编辑TAB页）【TAB】",
+              "一键装箱【按钮】",
+              "重新装箱【按钮】",
+              "装箱-资料发送【按钮】"
+            ]
+          },
+          {
+            "id": "mm_d814080d0dc431f797d6ade2816d063e",
+            "title": "提单TAB【TAB】",
+            "actions": [
+              "保存（可否编辑TAB页）【TAB】",
+              "MBL资料发送【按钮】",
+              "MBL/HBL资料发送-电放保函（电放保函）【按钮】",
+              "MBL资料发送-OK件（OK件）【按钮】",
+              "清关资料发送【按钮】",
+              "HBL资料发送-FCR（FCR）【按钮】",
+              "HBL资料发送-提单（提单）【按钮】",
+              "HBL资料发送-提单确认件（提单确认件）【按钮】",
+              "改单确认【按钮】",
+              "收回确认【按钮】",
+              "遗失确认【按钮】",
+              "遗失二次确认【按钮】",
+              "HBL生成【按钮】"
+            ]
+          },
+          {
+            "id": "mm_647bc955b9c461adb3d1e7a731a80f45",
+            "title": "舱单TAB【TAB】",
+            "actions": [
+              "生成舱单【按钮】",
+              "舱单-重新生成【按钮】",
+              "舱单-导出【按钮】"
+            ]
+          },
+          {
+            "id": "mm_367ecf3bc1873c75fbabf0f5b1efafb7",
+            "title": "申报TAB【TAB】",
+            "actions": [
+              "资料发送-FCR【按钮】",
+              "资料发送-提单【按钮】",
+              "申报-单证生成【按钮】"
+            ]
+          },
+          {
+            "id": "mm_26805bbf227b148dd59c086a35d7f8f4",
+            "title": "预报TAB【TAB】",
+            "actions": [
+              "保存（可否编辑TAB页）【TAB】",
+              "清关新增（预报-清关新增）【按钮】",
+              "清关删除（预报-清关删除）【按钮】",
+              "清关引入货物明细（预报-清关引入货物明细）【按钮】",
+              "清关提交（预报-清关提交）【按钮】",
+              "清关撤回【按钮】",
+              "派送新增【按钮】",
+              "派送删除【按钮】",
+              "派送引入货物明细【按钮】",
+              "派送提交【按钮】",
+              "派送撤回【按钮】",
+              "装进HBL【按钮】"
+            ]
+          },
+          {
+            "id": "mm_3fe4a64e4e990216cde46858b920e176",
+            "title": "货物明细TAB【TAB】",
+            "actions": [
+              "可否编辑TAB页【TAB】",
+              "订单拆分【按钮】",
+              "货物详情-新增【按钮】",
+              "货物详情-删除【按钮】",
+              "货物详情-导入【按钮】"
+            ]
+          },
+          {
+            "id": "mm_725eb784dcf5f650b3cc3fdae9ef6537",
+            "title": "费用TAB【TAB】",
+            "actions": [
+              "保存（可否编辑TAB页）【TAB】",
+              "编辑可见费用【按钮】",
+              "全局-账单生成【按钮】",
+              "应收TAB（AR列表）【TAB】",
+              "应收费用新增（AR费用新增）【按钮】",
+              "应收费用删除（AR费用删除）【按钮】",
+              "申请开票【按钮】",
+              "费用确认【按钮】",
+              "账单推送【按钮】",
+              "应付TAB（AP列表）【TAB】",
+              "应付费用新增（AP费用新增）【按钮】",
+              "应付费用删除（AP费用删除）【按钮】",
+              "收票登记【按钮】",
+              "付款申请【按钮】",
+              "反向费用生成【按钮】",
+              "DC TAB（DC列表）【TAB】",
+              "DC费用新增【按钮】",
+              "DC费用删除【按钮】",
+              "费用提交【按钮】",
+              "费用-海运费同步【按钮】",
+              "补录开启【按钮】",
+              "补录关闭【按钮】",
+              "补录申请【按钮】",
+              "费用-新增【按钮】",
+              "费用-删除【按钮】",
+              "客户驳回【按钮】",
+              "抬头脱敏-应收【字段】",
+              "总利润/利润率【字段】"
+            ]
+          },
+          {
+            "id": "mm_3333259d848cc2ed597f0f66ccaadbf7",
+            "title": "报价单TAB【TAB】",
+            "actions": [
+              "选择报价单【按钮】",
+              "生成报价【按钮】"
+            ]
+          },
+          {
+            "id": "mm_a0234671977f386fb9aa736f3cac528e",
+            "title": "文档TAB【TAB】",
+            "actions": [
+              "新增（文档-新增）【按钮】",
+              "删除（文档-删除）【按钮】",
+              "下载（文档-下载）【按钮】",
+              "邮件发送（文档-邮件发送）【按钮】",
+              "邮件发送-预报发送（文档-邮件-预报发送）【按钮】",
+              "操作-下载（文档-操作栏-下载）【按钮】",
+              "操作-预览（文档-操作栏-预览）【按钮】"
+            ]
+          },
+          {
+            "id": "mm_90c08139ca69e3258f2ad0e4dd40a932",
+            "title": "异常TAB【TAB】",
+            "actions": [
+              "新增【按钮】",
+              "原因标记【按钮】",
+              "处理记录【按钮】",
+              "导出【按钮】",
+              "异常-新增【按钮】",
+              "异常-删除【按钮】",
+              "异常-提交【按钮】",
+              "异常关闭【按钮】"
+            ]
+          },
+          {
+            "id": "mm_6516d59b0a729c0fb3c888766c81a0f4",
+            "title": "日志TAB【TAB】",
+            "actions": [
+              "费用日志【按钮】"
+            ]
+          }
+        ],
+        "flat": false
+      },
+      {
+        "id": "mm_40b75a11319fdbbcdbcdc54730730ad6",
+        "title": "订单管理 / 工作号管理详情 / 客户画像【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_40b75a11319fdbbcdbcdc54730730ad6",
+        "actions": [
+          "服务要求TAB【TAB】"
+        ],
+        "tabs": [],
+        "flat": false
+      }
+    ]
+  },
+  "lcl": {
+    "title": "拼箱管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "拼箱管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "复制列【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_ec6638919131f69aadf5f8863bca4c67": {
+    "title": "进仓管理照片详情",
+    "sections": [
+      {
+        "id": "main",
+        "title": "进仓管理照片详情【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_75706c9b754ad9af7b565beadbd1de87": {
+    "title": "进仓管理详情",
+    "sections": [
+      {
+        "id": "main",
+        "title": "进仓管理详情【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "customs": {
+    "title": "关务",
+    "sections": [
+      {
+        "id": "main",
+        "title": "关务【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "仅看亏损单【按钮】",
+          "异常说明【字段】",
+          "利润（不含税）【字段】",
+          "结算单位【字段】",
+          "委托单位【字段】",
+          "IMPORTER【字段】",
+          "AMS收货人【字段】",
+          "清关代理【字段】",
+          "结算单位【查询字段】",
+          "委托单位【查询字段】",
+          "IMPORTER【查询字段】",
+          "AMS收货人【查询字段】",
+          "清关代理【查询字段】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_130158dfcefd7cdb4456242fed317af5",
+        "title": "关务 / 查看详情【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_130158dfcefd7cdb4456242fed317af5",
+        "actions": [],
+        "tabs": [
+          {
+            "id": "mm_d68ced7874fe0bb700ca09e3939a7f12",
+            "title": "基础TAB【TAB】",
+            "actions": [
+              "差异对比【按钮】",
+              "修改船期【按钮】",
+              "二程船【按钮】",
+              "转为已退关【按钮】"
+            ]
+          },
+          {
+            "id": "mm_f4b0f8460c5dafffabac41a262a9d9d6",
+            "title": "费用TAB【TAB】",
+            "actions": [
+              "应收列表【按钮】",
+              "应收新增【按钮】",
+              "应收删除【按钮】",
+              "费用确认【按钮】",
+              "申请开票【按钮】",
+              "应付列表【按钮】",
+              "应付新增【按钮】",
+              "应付删除【按钮】",
+              "收票登记【按钮】",
+              "付款申请【按钮】",
+              "反向费用生成（费用-反向费用生成）【按钮】",
+              "DC列表【按钮】",
+              "DC新增【按钮】",
+              "DC删除【按钮】",
+              "费用提交【按钮】",
+              "编辑可见费用【按钮】",
+              "抬头脱敏-应收【字段】",
+              "总利润/利润率【字段】",
+              "编辑（新增、删除、减免、反向费用生成）【按钮】",
+              "补录开启【按钮】",
+              "补录关闭【按钮】",
+              "客户驳回【按钮】",
+              "补录申请【按钮】"
+            ]
+          },
+          {
+            "id": "mm_8a4307e49f039ce0c94bc98fd04d6fb1",
+            "title": "文档TAB【TAB】",
+            "actions": [
+              "新增（文档-新增）【按钮】",
+              "删除（文档-删除）【按钮】",
+              "下载（文档-下载）【按钮】",
+              "邮件发送（文档-邮件发送）【按钮】",
+              "操作-下载（操作栏-下载）【按钮】",
+              "操作-预览（操作栏-预览）【按钮】"
+            ]
+          },
+          {
+            "id": "mm_70e55d36449ce7409f440d105dd96b79",
+            "title": "异常TAB【TAB】",
+            "actions": [
+              "新增【按钮】",
+              "原因标记【按钮】",
+              "处理记录【按钮】",
+              "导出【按钮】",
+              "异常-新增【按钮】",
+              "异常-删除【按钮】",
+              "异常-提交【按钮】",
+              "异常关闭【按钮】"
+            ]
+          },
+          {
+            "id": "mm_036624a6511cf47ac836c5c400a93fec",
+            "title": "日志TAB【TAB】",
+            "actions": [
+              "费用日志【按钮】"
+            ]
+          }
+        ],
+        "flat": false
+      }
+    ]
+  },
+  "seaImportManagement": {
+    "title": "进口管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "进口管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "推送出库单【按钮】",
+          "BOL导出【按钮】",
+          "仅看亏损单【按钮】",
+          "异常说明【字段】",
+          "利润（不含税）【字段】",
+          "结算单位【字段】",
+          "提柜代理【字段】",
+          "拆柜仓代理【字段】",
+          "结算单位【查询字段】",
+          "提柜代理【查询字段】",
+          "拆柜仓代理【查询字段】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_5f5589de307c15b7d4f6e2d91023ee77",
+        "title": "进口管理 / 查看详情【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_5f5589de307c15b7d4f6e2d91023ee77",
+        "actions": [],
+        "tabs": [
+          {
+            "id": "mm_080549ad9f37fa195487cf4936cee9c6",
+            "title": "基础TAB【TAB】",
+            "actions": [
+              "差异对比【按钮】",
+              "修改船期【按钮】",
+              "二程船【按钮】",
+              "转为已退关【按钮】"
+            ]
+          },
+          {
+            "id": "mm_3e42849360ae58993acb382b8d45bd24",
+            "title": "费用TAB【TAB】",
+            "actions": [
+              "应收列表【按钮】",
+              "应收新增【按钮】",
+              "应收删除【按钮】",
+              "费用确认【按钮】",
+              "申请开票【按钮】",
+              "应付列表【按钮】",
+              "应付新增【按钮】",
+              "应付删除【按钮】",
+              "收票登记【按钮】",
+              "付款申请【按钮】",
+              "反向费用生成（费用-反向费用生成）【按钮】",
+              "DC列表【按钮】",
+              "DC新增【按钮】",
+              "DC删除【按钮】",
+              "费用提交【按钮】",
+              "编辑可见费用【按钮】",
+              "抬头脱敏-应收【字段】",
+              "总利润/利润率【字段】",
+              "编辑（新增、删除、减免、反向费用生成）【按钮】",
+              "补录开启【按钮】",
+              "补录关闭【按钮】",
+              "客户驳回【按钮】",
+              "补录申请【按钮】",
+              "客户驳回【按钮】"
+            ]
+          },
+          {
+            "id": "mm_9d52f65053e3f054ad9054c7b50eb21d",
+            "title": "文档TAB【TAB】",
+            "actions": [
+              "新增（文档-新增）【按钮】",
+              "删除（文档-删除）【按钮】",
+              "下载（文档-下载）【按钮】",
+              "邮件发送（文档-邮件发送）【按钮】",
+              "操作-下载（操作栏-下载）【按钮】",
+              "操作-预览（操作栏-预览）【按钮】"
+            ]
+          },
+          {
+            "id": "mm_2f2ea377166ba35fa33bd282c3b0025d",
+            "title": "异常TAB【TAB】",
+            "actions": [
+              "新增【按钮】",
+              "原因标记【按钮】",
+              "处理记录【按钮】",
+              "导出【按钮】",
+              "异常-新增【按钮】",
+              "异常-删除【按钮】",
+              "异常-提交【按钮】",
+              "异常关闭【按钮】"
+            ]
+          },
+          {
+            "id": "mm_125f12ba1003e30b83d65eb7bd2ab1e4",
+            "title": "日志TAB【TAB】",
+            "actions": [
+              "费用日志【按钮】"
+            ]
+          }
+        ],
+        "flat": false
+      }
+    ]
+  },
+  "mm_5a092ed35a98007be47ddca423a9100a": {
+    "title": "Ship Track",
+    "sections": [
+      {
+        "id": "main",
+        "title": "Ship Track【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_6f90a0745d62b62c39de8eafd447a8a8": {
+    "title": "端到端管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "端到端管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "仅看亏损单【按钮】",
+          "BOL导出【按钮】",
+          "异常说明【字段】",
+          "利润（不含税）【字段】",
+          "结算单位【字段】",
+          "结算单位【查询字段】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_af144c502e80f1278a8e6baaafb7a0eb",
+        "title": "端到端管理 / 查看详情【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_af144c502e80f1278a8e6baaafb7a0eb",
+        "actions": [],
+        "tabs": [
+          {
+            "id": "mm_718d063115fd404015f3c7b8083f4370",
+            "title": "基础TAB【TAB】",
+            "actions": [
+              "转为已退关【按钮】"
+            ]
+          },
+          {
+            "id": "mm_8937e098d7a003a2aed34cc4b4f44a7a",
+            "title": "费用TAB【TAB】",
+            "actions": [
+              "编辑可见费用【按钮】",
+              "应收列表【按钮】",
+              "应收新增【按钮】",
+              "应收删除【按钮】",
+              "费用确认【按钮】",
+              "申请开票【按钮】",
+              "应付列表【按钮】",
+              "应付新增【按钮】",
+              "应付删除【按钮】",
+              "收票登记【按钮】",
+              "付款申请【按钮】",
+              "反向费用生成（费用-反向费用生成）【按钮】",
+              "DC列表【按钮】",
+              "DC新增【按钮】",
+              "DC删除【按钮】",
+              "费用提交【按钮】",
+              "总利润/利润率【字段】",
+              "抬头脱敏-应收【字段】",
+              "编辑（新增、删除、减免、反向费用生成）【按钮】",
+              "补录开启【按钮】",
+              "补录关闭【按钮】",
+              "客户驳回【按钮】",
+              "补录申请【按钮】"
+            ]
+          },
+          {
+            "id": "mm_ca011a23df19c08d20c16242cf3a01ae",
+            "title": "文档TAB【TAB】",
+            "actions": [
+              "新增（文档-新增）【按钮】",
+              "删除（文档-删除）【按钮】",
+              "下载（文档-下载）【按钮】",
+              "邮件发送（文档-邮件发送）【按钮】",
+              "操作-下载（操作栏-下载）【按钮】",
+              "操作-预览（操作栏-预览）【按钮】"
+            ]
+          },
+          {
+            "id": "mm_62f922d8be5a378a99b5ff9a9fcb178e",
+            "title": "异常TAB【TAB】",
+            "actions": [
+              "新增【按钮】",
+              "原因标记【按钮】",
+              "处理记录【按钮】",
+              "导出【按钮】",
+              "异常-新增【按钮】",
+              "异常-删除【按钮】",
+              "异常-提交【按钮】",
+              "异常关闭【按钮】"
+            ]
+          },
+          {
+            "id": "mm_2a66a031dd41c9fb25b46662a82a06bc",
+            "title": "日志TAB【TAB】",
+            "actions": [
+              "费用日志【按钮】"
+            ]
+          }
+        ],
+        "flat": false
+      }
+    ]
+  },
+  "mm_8221f7e9d259089a93a58bfffda0f97e": {
+    "title": "派送管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "派送管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_cb305c3b129de744004d47b02250101b": {
+    "title": "国内仓储",
+    "sections": [
+      {
+        "id": "main",
+        "title": "国内仓储【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "深圳市海运通物流有限公司【按钮】",
+          "厦门鑫速航物流有限公司【按钮】",
+          "新增【按钮】",
+          "删除【按钮】",
+          "导入【按钮】",
+          "导出【按钮】",
+          "同步【按钮】",
+          "查询【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_ad7b58025639e3a808aa1c2d142c55da": {
+    "title": "海外仓储",
+    "sections": [
+      {
+        "id": "main",
+        "title": "海外仓储【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "reconciliation": {
+    "title": "对账管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "对账管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增（对账列表新增权限）（按钮显隐）【按钮】",
+          "删除（对账列表删除权限）【按钮】",
+          "提交（对账列表提交权限）【按钮】",
+          "撤销（对账列表撤销权限）【按钮】",
+          "确认（对账列表确认权限）【按钮】",
+          "审核（对账列表审核权限）【按钮】",
+          "去收票【按钮】",
+          "快速创建AR（对账列表系统对账权限）【按钮】",
+          "资料发送（对账列表资料发送权限）【按钮】",
+          "导出（对账管理列表-导出）【按钮】",
+          "生成账单【按钮】",
+          "对账列表-费用仅应收【按钮】",
+          "未对账费用【按钮】",
+          "对账列表-费用所有【按钮】",
+          "对账单新增（新增权限控制）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_7b83bae41a6e7378001f86bb1146557a",
+        "title": "对账管理 / 查看详情（跳转对账管理详情）【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_7b83bae41a6e7378001f86bb1146557a",
+        "actions": [
+          "币制转换（币制转换）【按钮】",
+          "分账（分账按钮）【按钮】",
+          "所有【按钮】",
+          "保存（编辑权限（保存按钮））【按钮】",
+          "提交（提交按钮）【按钮】",
+          "系统对账（AR）（系统对账）【按钮】",
+          "撤销（撤销按钮）【按钮】",
+          "审核（审核按钮）【按钮】",
+          "费用移入按钮【按钮】",
+          "费用删除按钮【按钮】",
+          "驳回按钮【按钮】",
+          "确认按钮【按钮】",
+          "仅应收【按钮】",
+          "减免申请【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      }
+    ]
+  },
+  "posting": {
+    "title": "归账管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "归账管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "归账（归账列表归账按钮）【按钮】",
+          "取消归账（归账列表取消归账按钮）【按钮】",
+          "导出（对账列表导出）【按钮】",
+          "归账列表图片导出【按钮】",
+          "归账管理-费用详情【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_4e7488c150b466948b5a294ef28aef3d",
+        "title": "归账管理 / 查看详情（归账能否预览权限）【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_4e7488c150b466948b5a294ef28aef3d",
+        "actions": [
+          "导出（归账详情导出）【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      }
+    ]
+  },
+  "mm_41c10271fafdf3de219b9c116bc286e0": {
+    "title": "费用导入",
+    "sections": [
+      {
+        "id": "main",
+        "title": "费用导入【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "settlementTracking": {
+    "title": "结算单跟踪",
+    "sections": [
+      {
+        "id": "main",
+        "title": "结算单跟踪【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "按结算单【按钮】",
+          "总利润/利润率【字段】",
+          "按派送单【按钮】",
+          "加入对账单【按钮】",
+          "申请开票【按钮】",
+          "未对账费用导出【按钮】",
+          "按订单（所有）【按钮】",
+          "按订单（应收）【按钮】",
+          "按订单（应付）【按钮】",
+          "按费用（AR）【按钮】",
+          "按费用（AP）【按钮】",
+          "按费用（DC）【按钮】",
+          "按结算单菜单【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_2f3e8d5d5b23463580e7831512f3155d",
+        "title": "结算单跟踪 / 按订单【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_2f3e8d5d5b23463580e7831512f3155d",
+        "actions": [
+          "成本完成【按钮】",
+          "关账【按钮】",
+          "结算复核【按钮】",
+          "异常说明【字段】",
+          "利润（不含税）【字段】"
+        ],
+        "tabs": [],
+        "flat": false
+      },
+      {
+        "id": "mm_7e2b63ae06c8fd247329656c7d203feb",
+        "title": "结算单跟踪 / 按费用【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_7e2b63ae06c8fd247329656c7d203feb",
+        "actions": [
+          "新增【按钮】",
+          "自动开票（抵冲）【按钮】",
+          "批量编辑【按钮】",
+          "抵扣核销、抵扣开票、取消抵扣开票共用权限【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      },
+      {
+        "id": "mm_850bb24056c59e2d8dd297a80ff24126",
+        "title": "结算单跟踪 / 查看详情（结算单详情）【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_850bb24056c59e2d8dd297a80ff24126",
+        "actions": [
+          "费用日志【按钮】",
+          "关账【按钮】",
+          "费用提交【按钮】",
+          "客户驳回【按钮】",
+          "客户确认【按钮】",
+          "成本完成【按钮】",
+          "补录开启【按钮】",
+          "补录关闭【按钮】",
+          "调账【按钮】",
+          "费用-反向费用生成【按钮】",
+          "补录申请【按钮】",
+          "变更计划【按钮】",
+          "费用明细【按钮】",
+          "日志【按钮】",
+          "重启计划【按钮】",
+          "中止计划【按钮】",
+          "确认执行费用【按钮】",
+          "去请款【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      },
+      {
+        "id": "mm_aa06099f0cd4acc7f80c4435e2883d5e",
+        "title": "结算单跟踪 / 查看详情（结算单详情） / 应收列表（AR列表）【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_aa06099f0cd4acc7f80c4435e2883d5e",
+        "actions": [
+          "新增（AR费用新增）【按钮】",
+          "删除（AR费用删除）【按钮】",
+          "申请开票【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      },
+      {
+        "id": "mm_f5482e099658305df20d751a757ccfba",
+        "title": "结算单跟踪 / 查看详情（结算单详情） / 应付列表（AP列表）【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_f5482e099658305df20d751a757ccfba",
+        "actions": [
+          "新增（AP费用新增）【按钮】",
+          "删除（AP费用删除）【按钮】",
+          "收票登记【按钮】",
+          "付款申请【按钮】",
+          "编辑（新增、删除、减免、反向费用生成）【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      },
+      {
+        "id": "mm_fbc558ad48f8e94e06326563cc07084e",
+        "title": "结算单跟踪 / 查看详情（结算单详情） / DC列表（DC列表）【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_fbc558ad48f8e94e06326563cc07084e",
+        "actions": [
+          "新增（DC费用新增）【按钮】",
+          "删除（DC费用删除）【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      }
+    ]
+  },
+  "mm_d1abf0dfb92a56e39d76c38eac60b629": {
+    "title": "汇率管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "汇率管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_2dfdcccb147d49009bb114fe6e92bdbe": {
+    "title": "WAH数据推送",
+    "sections": [
+      {
+        "id": "main",
+        "title": "WAH数据推送【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "删除【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "invoiceManagement": {
+    "title": "开票管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "开票管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "删除（开票删除操作）【按钮】",
+          "提交申请、提交开票（开票提交申请/开票）【按钮】",
+          "合并开票（开票合并操作）【按钮】",
+          "红冲发票（开票红冲操作）【按钮】",
+          "作废（开票作废操作）【按钮】",
+          "红冲作废【按钮】",
+          "开票编辑（单币种）【按钮】",
+          "开票详情【按钮】",
+          "开票编辑（多币种）【按钮】",
+          "驳回（开票驳回操作）【按钮】",
+          "撤销（开票撤销操作）【按钮】",
+          "开票手动同步操作【按钮】",
+          "导出（开票导出）【按钮】",
+          "去核销【按钮】",
+          "自动开票【按钮】",
+          "开票提交申请【按钮】",
+          "开票保存【按钮】",
+          "上传发票【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_d16f2b18a8adbf41fd37fbf42f223d11",
+        "title": "开票管理 / 资料发送（开票资料发送）【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_d16f2b18a8adbf41fd37fbf42f223d11",
+        "actions": [
+          "形式发票明细-预览（形式发票确认书预览）【按钮】",
+          "形式发票明细-邮件（形式发票确认书邮件）【按钮】",
+          "形式发票明细-下载（形式发票确认书下载）【按钮】",
+          "形式发票-下载【按钮】",
+          "形式发票-预览【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      }
+    ]
+  },
+  "writeOffManagement": {
+    "title": "核销管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "核销管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "删除【按钮】",
+          "去开票【按钮】",
+          "审核【按钮】",
+          "核销打印【按钮】",
+          "申请红冲（红冲申请）【按钮】",
+          "红冲审核【按钮】",
+          "核销导出【按钮】",
+          "核销完成按钮【按钮】",
+          "取消审核按钮【按钮】",
+          "已核销费用导出【按钮】",
+          "已核销费用导出所有【按钮】",
+          "核销新增【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_53bab0ae2c1dce3b9ef6819c1fdd2882",
+        "title": "核销管理 / 查看详情（核销详情）【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_53bab0ae2c1dce3b9ef6819c1fdd2882",
+        "actions": [
+          "保存【按钮】",
+          "核销完成【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      }
+    ]
+  },
+  "paymentRequest": {
+    "title": "请款管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "请款管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "删除【按钮】",
+          "编辑【按钮】",
+          "提交申请【按钮】",
+          "提交【按钮】",
+          "撤销申请【按钮】",
+          "作废【按钮】",
+          "撤销【按钮】",
+          "付款登记【按钮】",
+          "付款打印【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_7d6b76987ffa27f6d06a8b0bb09ee3aa",
+        "title": "请款管理 / 请款详情【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_7d6b76987ffa27f6d06a8b0bb09ee3aa",
+        "actions": [
+          "仅应付【按钮】",
+          "所有费用【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      }
+    ]
+  },
+  "invoiceReceipt": {
+    "title": "收票管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "收票管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "红冲【按钮】",
+          "收票编辑【按钮】",
+          "收票详情【按钮】",
+          "重新生成【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "paymentPlan": {
+    "title": "付款计划",
+    "sections": [
+      {
+        "id": "main",
+        "title": "付款计划【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "删除【按钮】",
+          "确认付款【按钮】",
+          "违约【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "paymentManagement": {
+    "title": "付款管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "付款管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "作废【按钮】",
+          "导出【按钮】",
+          "导出【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_f2ec541b3705c2352ad9330b1f52d17e": {
+    "title": "费用确认详情",
+    "sections": [
+      {
+        "id": "main",
+        "title": "费用确认详情【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_01654b77392eb34e0cb264edfb2c2cfb": {
+    "title": "费用确认新增",
+    "sections": [
+      {
+        "id": "main",
+        "title": "费用确认新增【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_6b391ae86600a4d2b365a373621db2b1": {
+    "title": "卡车集货报表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "卡车集货报表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "组合仓库配置【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_6066083860502411d1cc528e60b9f172": {
+    "title": "利润亏损统计报表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "利润亏损统计报表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "异常说明【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_1105f73308da10bc793fac86446ccdba": {
+    "title": "海运时效报表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "海运时效报表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_22304bee9b1e0993247c7070c3537259": {
+    "title": "异常费用报表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "异常费用报表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "导入标识【按钮】",
+          "导出【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_1a8a810b9495b7f0eb1648e1153188f3": {
+    "title": "岗位工作量报表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "岗位工作量报表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "商务【按钮】",
+          "配载【按钮】",
+          "客服【按钮】",
+          "出口单证（客服助理）【按钮】",
+          "出口操作（拼箱）（国内操作（拼箱））【按钮】",
+          "出口操作（整箱）（国内操作（整箱））【按钮】",
+          "进口单证（清关操作）【按钮】",
+          "进口操作（海外操作）【按钮】",
+          "导出【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_40212d7e94a1827ac1592e83973bc861": {
+    "title": "海运货量统计报表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "海运货量统计报表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_d513a2570d74dca3cbacac678fec1e63": {
+    "title": "客户引入报表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "客户引入报表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_0de4c07f23ef1409bdcece239bbfd2b1": {
+    "title": "国内拖车箱量统计报表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "国内拖车箱量统计报表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_4941fa045d7377d894586639427ceca2": {
+    "title": "目标完成率报表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "目标完成率报表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "整箱货量【按钮】",
+          "拼箱货量【按钮】",
+          "整箱收入【按钮】",
+          "拼箱收入【按钮】",
+          "配置目标值【按钮】",
+          "导出【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_03284d09b9b294c99ff7f8c2d546117c": {
+    "title": "应收汇总",
+    "sections": [
+      {
+        "id": "main",
+        "title": "应收汇总【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_5d10bcf89934111b29cd9bf629e8e0f0": {
+    "title": "环节亏损月报",
+    "sections": [
+      {
+        "id": "main",
+        "title": "环节亏损月报【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "发送记录【按钮】",
+          "资料发送【按钮】",
+          "导出全部【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_e33aa7322603b7e88168cb48832ba78e": {
+    "title": "周回款率",
+    "sections": [
+      {
+        "id": "main",
+        "title": "周回款率【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_32d55175b085b7ff2bc2efa9693d75af": {
+    "title": "月回款率",
+    "sections": [
+      {
+        "id": "main",
+        "title": "月回款率【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_891d68fec6f1a8cc77091f006378e22c": {
+    "title": "对账率",
+    "sections": [
+      {
+        "id": "main",
+        "title": "对账率【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "导出全部【按钮】",
+          "资料发送【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "customerInfo": {
+    "title": "客商信息",
+    "sections": [
+      {
+        "id": "main",
+        "title": "客商信息【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增（客商信息新增）【按钮】",
+          "删除（客商删除）【按钮】",
+          "信控批量导入【按钮】",
+          "信控批量导出【按钮】",
+          "风险客户导出【按钮】",
+          "客商账号申请【按钮】",
+          "客商修改状态【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_4e6ac412f57961d65e718cfa7b766d80",
+        "title": "客商信息 / 客商信息详情【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_4e6ac412f57961d65e718cfa7b766d80",
+        "actions": [
+          "保存【按钮】",
+          "账号管理【按钮】",
+          "模板设置【按钮】",
+          "报价管理【按钮】",
+          "成本方案【按钮】",
+          "日志TAB【TAB】",
+          "费用方案新增【按钮】"
+        ],
+        "tabs": [
+          {
+            "id": "mm_e119ba069bfdbffa142d261f50edb1e6",
+            "title": "基础信息TAB【TAB】",
+            "actions": [
+              "税控管理【按钮】",
+              "银行账户-新增【按钮】",
+              "银行账户-删除【按钮】",
+              "银行账户-编辑【按钮】",
+              "发票信息-新增（开票信息新增）【按钮】",
+              "发票信息-删除（开票信息删除）【按钮】",
+              "发票信息-编辑（开票信息编辑）【按钮】",
+              "信用控制新增【按钮】",
+              "信用控制删除【按钮】",
+              "信用控制编辑【按钮】",
+              "成本管理【按钮】"
+            ]
+          },
+          {
+            "id": "mm_f8d9d7e09326b11ef160997129da663a",
+            "title": "文档管理TAB【TAB】",
+            "actions": [
+              "新增（文档-新增）【按钮】",
+              "删除（文档-删除）【按钮】",
+              "下载（文档-下载）【按钮】",
+              "邮件发送（文档-邮件发送）【按钮】",
+              "操作-下载（文档-操作栏-下载）【按钮】",
+              "操作-预览（文档-操作栏-预览）【按钮】"
+            ]
+          },
+          {
+            "id": "mm_d884cac4b5b37056f564c9bacf6f283f",
+            "title": "客户画像TAB【TAB】",
+            "actions": [
+              "基本信息TAB【TAB】",
+              "服务要求TAB【TAB】",
+              "客户画像TAB【TAB】",
+              "关系价值TAB【TAB】",
+              "投诉理赔TAB【TAB】",
+              "日志TAB【TAB】",
+              "系统额度【按钮】"
+            ]
+          },
+          {
+            "id": "mm_975fe5f06ac4cb5328fb1eba6f16c8a6",
+            "title": "扣费计划TAB（客商成本管理TAB)【TAB】",
+            "actions": [
+              "配置（成本管理-配置）【按钮】",
+              "成本管理-费用方案-新增【按钮】",
+              "成本管理-费用方案-导出【按钮】",
+              "成本管理-TAB页【TAB】",
+              "成本计划【按钮】",
+              "新建成本计划【按钮】",
+              "去请款【按钮】",
+              "确认执行【按钮】",
+              "费用明细【按钮】",
+              "变更计划【按钮】",
+              "中止计划【按钮】",
+              "重启计划【按钮】",
+              "删除计划【按钮】",
+              "日志【按钮】",
+              "成本管理-费用方案-编辑【按钮】",
+              "成本管理-费用方案-重启计划【按钮】",
+              "成本管理-费用方案-删除【按钮】",
+              "成本管理-费用方案-终止计划【按钮】",
+              "成本管理-费用方案-取消订阅【按钮】",
+              "成本方案-费用方案-订阅【按钮】",
+              "成本管理-费用方案-查看版本【按钮】"
+            ]
+          },
+          {
+            "id": "mm_ccd07d2694e317dc1dc396fff9fd5af9",
+            "title": "合同管理TAB【TAB】",
+            "actions": [
+              "新增（客商合同新增）【按钮】",
+              "删除（客商合同删除）【按钮】",
+              "附件下载（客商合同下载）【按钮】"
+            ]
+          }
+        ],
+        "flat": false
+      }
+    ]
+  },
+  "customerVerify": {
+    "title": "客商核实",
+    "sections": [
+      {
+        "id": "main",
+        "title": "客商核实【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "customerFiles": {
+    "title": "客商文件",
+    "sections": [
+      {
+        "id": "main",
+        "title": "客商文件【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "上传文件【按钮】",
+          "操作-修改【按钮】",
+          "操作-日志【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "importerInfo": {
+    "title": "进口商信息",
+    "sections": [
+      {
+        "id": "main",
+        "title": "进口商信息【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增（进口商新增）【按钮】",
+          "进口商详情【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "customerContract": {
+    "title": "合同信息",
+    "sections": [
+      {
+        "id": "main",
+        "title": "合同信息【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "costingPlan": {
+    "title": "成本方案",
+    "sections": [
+      {
+        "id": "main",
+        "title": "成本方案【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增（成本模板列表-新增）【按钮】",
+          "删除（成本模板列表-删除）【按钮】",
+          "复制（成本模板列表-复制）【按钮】",
+          "提交（成本模板列表-提交）【按钮】",
+          "作废（成本模板列表-作废）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_02599a1d4c3cf50cf18418bbd318876a",
+        "title": "成本方案 / 成本方案详情（成本模板列表编辑）【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_02599a1d4c3cf50cf18418bbd318876a",
+        "actions": [
+          "新增（成本模板详情新增）【按钮】",
+          "删除（成本模板详情删除）【按钮】",
+          "提交（成本模板详情提交）【按钮】",
+          "作废（成本模板详情作废）【按钮】",
+          "保存（成本模板详情保存）【按钮】",
+          "成本模板详情导出【按钮】",
+          "成本模板详情删除列表数据【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      }
+    ]
+  },
+  "customerAccount": {
+    "title": "客户账号管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "客户账号管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "taxPoint": {
+    "title": "可开税点",
+    "sections": [
+      {
+        "id": "main",
+        "title": "可开税点【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "删除【按钮】",
+          "导出【按钮】",
+          "发票税点【按钮】",
+          "费用税点【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "customerFeedback": {
+    "title": "客商反馈",
+    "sections": [
+      {
+        "id": "main",
+        "title": "客商反馈【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "导入【按钮】",
+          "导出【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_abcafb8b65649f24da4ef0b2cde45325": {
+    "title": "费用管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "费用管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "批量导入【按钮】",
+          "编辑【按钮】",
+          "启用【按钮】",
+          "费用管理详情（费用管理新增与详情）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_a17f258af2a1c6cd0daef1a6e62cf3e7": {
+    "title": "港口信息",
+    "sections": [
+      {
+        "id": "main",
+        "title": "港口信息【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_3de32af566c41ceb80dbe04757168e14": {
+    "title": "船舶信息",
+    "sections": [
+      {
+        "id": "main",
+        "title": "船舶信息【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "船舶信息详情【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_b2aa89e2c2f48cb80ac8735546522455": {
+    "title": "箱型信息",
+    "sections": [
+      {
+        "id": "main",
+        "title": "箱型信息【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_7121b35276c01755c7dc83697995ef5a": {
+    "title": "车型信息",
+    "sections": [
+      {
+        "id": "main",
+        "title": "车型信息【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_76bbb793e8ff8780d3278d6d61223b6e": {
+    "title": "商品信息",
+    "sections": [
+      {
+        "id": "main",
+        "title": "商品信息【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_e8b65bac8a36ed8bdbdfbc6e27173865": {
+    "title": "品名库",
+    "sections": [
+      {
+        "id": "main",
+        "title": "品名库【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "品名库详情（品名库管理详情）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_ce2a704c21ecfedc4f1d017246e707db": {
+    "title": "城市信息",
+    "sections": [
+      {
+        "id": "main",
+        "title": "城市信息【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_bcdbe7f3d7c293aec34dc04255125e97": {
+    "title": "仓库信息",
+    "sections": [
+      {
+        "id": "main",
+        "title": "仓库信息【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_d4f0da589c41f9d8ae53c7cd6920944c": {
+    "title": "渠道产品",
+    "sections": [
+      {
+        "id": "main",
+        "title": "渠道产品【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "组合仓点配置【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_77ae6b70d6677b14de80bba919d27e19": {
+    "title": "组织机构",
+    "sections": [
+      {
+        "id": "main",
+        "title": "组织机构【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增（新增网点）【按钮】",
+          "编辑（编辑网点）【按钮】",
+          "删除（删除网点）【按钮】",
+          "查询网点详情【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_d4a334c6fc82cd720d75c13a6cfcf2b8": {
+    "title": "员工管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "员工管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增（员工新增）【按钮】",
+          "删除（员工删除）【按钮】",
+          "重置密码【按钮】",
+          "查询【按钮】",
+          "清空【按钮】",
+          "详情【按钮】",
+          "新增【按钮】",
+          "编辑【按钮】",
+          "导出【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_347ae36bf81419b2d48f1aadcfdef228": {
+    "title": "角色权限",
+    "sections": [
+      {
+        "id": "main",
+        "title": "角色权限【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增（新增角色）【按钮】",
+          "操作-编辑（编辑角色）【按钮】",
+          "操作-权限编辑（查询详情）【按钮】",
+          "操作-人员查看（角色人员查看权限）【按钮】",
+          "操作-删除（删除角色）【按钮】",
+          "绑定权限（跟查询详情重合了，一个点击提示无权限，一个隐藏了按钮）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_913253ab59e49cc550d4c607465f5f0e": {
+    "title": "单据转派",
+    "sections": [
+      {
+        "id": "main",
+        "title": "单据转派【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "请假转派【按钮】",
+          "离职转派【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_82f28e8f420995d33e8bad6097faf75b": {
+    "title": "角色权限编辑",
+    "sections": [
+      {
+        "id": "main",
+        "title": "角色权限编辑【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_2eade2df2467ac541fd70bf3bb737451": {
+    "title": "任务配置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "任务配置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "删除【按钮】",
+          "复制【按钮】",
+          "编辑【按钮】",
+          "查看详情（任务配置新增编辑）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_040b79a655632b36b333b4250ed6b2b1": {
+    "title": "异常配置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "异常配置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "删除【按钮】",
+          "复制【按钮】",
+          "查看详情（异常配置详情）【按钮】",
+          "可否编辑详情页【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_3c26d64331f5e8e87f9e518f03628c32": {
+    "title": "工作流节点配置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "工作流节点配置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_0a5b455d1f8d66361ce5a75a47436515": {
+    "title": "审批流配置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "审批流配置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "查看详情（审批配置流程图）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_6c32b7605e5282be42c232b31e008483": {
+    "title": "客户画像文件权限配置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "客户画像文件权限配置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "客户画像文件权限【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_9fdf9f4df579e692cc96685fe9918ccd": {
+    "title": "港口集货仓对应关系",
+    "sections": [
+      {
+        "id": "main",
+        "title": "港口集货仓对应关系【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_5a27a4d52b58c0b46e3e1ab9919f1f78": {
+    "title": "责任人规则配置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "责任人规则配置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_378a6b2538bb640a5037c34dfd9065f2": {
+    "title": "责任人属性配置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "责任人属性配置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_37a8dcafb27b7ca8a17f1a86b2c89952": {
+    "title": "进仓编号规则",
+    "sections": [
+      {
+        "id": "main",
+        "title": "进仓编号规则【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_b1705a47cc0d964bf88c1b70735131f3": {
+    "title": "业务环节",
+    "sections": [
+      {
+        "id": "main",
+        "title": "业务环节【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增（业务环节新增）【按钮】",
+          "服务配置（业务环节服务配置）【按钮】",
+          "编辑（业务环节编辑）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_fcfe05c7032fc1d9e20b423869ce97f2": {
+    "title": "报表",
+    "sections": [
+      {
+        "id": "main",
+        "title": "报表【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_d05000c26a5f09d40d59adf2460c9b57": {
+    "title": "客户画像",
+    "sections": [
+      {
+        "id": "main",
+        "title": "客户画像【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "基本信息TAB【TAB】",
+          "服务要求TAB【TAB】",
+          "客户画像TAB【TAB】",
+          "关系价值TAB【TAB】",
+          "投诉理赔TAB【TAB】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_197e149404db417edf5666bc2c3391e2": {
+    "title": "风控中心",
+    "sections": [
+      {
+        "id": "main",
+        "title": "风控中心【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "导出【按钮】",
+          "风控限制【字段】",
+          "客户等级【字段】",
+          "海外仓库存及余额【字段】"
+        ],
+        "tabs": [],
+        "flat": true
+      },
+      {
+        "id": "mm_1114b6708edceeb884ac7d6a144deea1",
+        "title": "风控中心 / 查看详情（风控中心详情）【页面】",
+        "kind": "page",
+        "entryKey": "page.mm_1114b6708edceeb884ac7d6a144deea1",
+        "actions": [
+          "申请临时额度【按钮】",
+          "新增付款计划【按钮】"
+        ],
+        "tabs": [],
+        "flat": false
+      }
+    ]
+  },
+  "mm_d6678ae8a42f2c77a383d384e1c58fc8": {
+    "title": "文档管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "文档管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "删除（文档tab删除按钮）【TAB】",
+          "操作-下载（文档tab下载按钮权限）【TAB】",
+          "操作-预览（文明tab预览按钮权限）【TAB】",
+          "文档tab新增按钮权限【TAB】",
+          "文档tab邮件发送按钮权限【TAB】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_1e26306e428165eba628cd6c86e3974d": {
+    "title": "邮件记录",
+    "sections": [
+      {
+        "id": "main",
+        "title": "邮件记录【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_8cdd21a5d24c638af4421220d7b3986b": {
+    "title": "费用日志",
+    "sections": [
+      {
+        "id": "main",
+        "title": "费用日志【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_d5483a19afdb3213536e8d5338f4edf2": {
+    "title": "公告管理",
+    "sections": [
+      {
+        "id": "main",
+        "title": "公告管理【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增公告【按钮】",
+          "编辑公告【按钮】",
+          "保存公告【按钮】",
+          "保存并审核【按钮】",
+          "删除公告【按钮】",
+          "作废公告【按钮】",
+          "审核公告【按钮】",
+          "详情-修改公告【按钮】",
+          "立即发布公告【按钮】",
+          "查看公告【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_f17bed073f8579318c7e7b3827217633": {
+    "title": "消息模板",
+    "sections": [
+      {
+        "id": "main",
+        "title": "消息模板【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_85e6528b610002e7f81d9641b9f6bf51": {
+    "title": "邮件模板",
+    "sections": [
+      {
+        "id": "main",
+        "title": "邮件模板【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_1b0b19d2c8acc46b99212f103e86914c": {
+    "title": "附件模板",
+    "sections": [
+      {
+        "id": "main",
+        "title": "附件模板【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_5f2c116ff50dc2377c9964cfdf5185ea": {
+    "title": "导入导出模板",
+    "sections": [
+      {
+        "id": "main",
+        "title": "导入导出模板【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_36b6f4dcf5973549bcb0d4069d60d42c": {
+    "title": "打印模板",
+    "sections": [
+      {
+        "id": "main",
+        "title": "打印模板【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "操作-设计（模板设计详情）【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_b6c97962f17924d3d6db08e1e35f773a": {
+    "title": "打印设置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "打印设置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "打印模块配置【按钮】",
+          "编辑【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_7ab0387a8710f2b081eb8da9c9dd26c9": {
+    "title": "数据字典",
+    "sections": [
+      {
+        "id": "main",
+        "title": "数据字典【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "查询【按钮】",
+          "清空【按钮】",
+          "详情【按钮】",
+          "新增【按钮】",
+          "编辑【按钮】",
+          "删除【按钮】",
+          "新增1【按钮】",
+          "编辑1【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_2e2251d7c449bd0bdbb00313b96baaf1": {
+    "title": "菜单设置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "菜单设置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "编辑【按钮】",
+          "删除【按钮】",
+          "查看详情【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_c4d08e87c839f1a075fafebb067898e9": {
+    "title": "单号规则",
+    "sections": [
+      {
+        "id": "main",
+        "title": "单号规则【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "新增【按钮】",
+          "删除【按钮】",
+          "修改【按钮】",
+          "查看【按钮】",
+          "查询【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_1e1785bf5576553861f805cb3a9207f6": {
+    "title": "系统异常日志",
+    "sections": [
+      {
+        "id": "main",
+        "title": "系统异常日志【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_b65b612cf4c55a23b965382a5891aa3f": {
+    "title": "映射字段配置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "映射字段配置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_d8edd10cc8566241028c7f81ec2c72f4": {
+    "title": "多语言设置",
+    "sections": [
+      {
+        "id": "main",
+        "title": "多语言设置【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [
+          "修改【按钮】",
+          "删除【按钮】"
+        ],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  },
+  "mm_47827250865711bbdd5e633cd5c0fa96": {
+    "title": "网站维护",
+    "sections": [
+      {
+        "id": "main",
+        "title": "网站维护【页面】",
+        "kind": "page",
+        "entryKey": "page.main",
+        "actions": [],
+        "tabs": [],
+        "flat": true
+      }
+    ]
+  }
+};
+  Object.values(featureConfigs).forEach(config => config.sections.forEach(section => {
+    section.actions = [...new Set(section.actions)];
+    (section.tabs || []).forEach(tab => { tab.actions = [...new Set(tab.actions)]; });
+  }));
   const permissionMenu = [
     { id:'finance', title:'财务', children:[
       { id:'settlement', title:'结算', children:[
@@ -2078,7 +5026,9 @@
       sections:(node?.children || []).map(child => ({ id:child.id, title:child.title, kind:'menu', entryKey:`menu.${child.id}`, actions:[] }))
     };
   };
-  const isFeatureFieldName = name => /【字段】$/i.test(String(name || ''));
+  const isListFeatureFieldName = name => /【字段】$/i.test(String(name || ''));
+  const isQueryFeatureFieldName = name => /【查询字段】$/i.test(String(name || ''));
+  const isFeatureFieldName = name => isListFeatureFieldName(name) || isQueryFeatureFieldName(name);
   const featureKeysFor = config => {
     const keys = [];
     config.sections.forEach(section => {
@@ -2108,7 +5058,7 @@
     return names;
   };
   const featureFieldNames = Object.fromEntries(Object.keys(featureNodeMap).map(id => [id, featureFieldNamesFor(getFeatureConfig(id))]));
-  const isIndependentEditableFeatureField = name => /销售/.test(String(name || '').replace(/【字段】$/i, ''));
+  const isIndependentEditableFeatureField = name => /销售/.test(String(name || '').replace(/【(?:查询)?字段】$/i, ''));
   if (!featureNodeMap[state.currentModule]) state.currentModule = 'orderList';
   if (!permissionLeafIds.includes(state.currentFieldModule)) state.currentFieldModule = 'settlementTracking';
   if (!permissionLeafIds.includes(state.currentExportModule)) state.currentExportModule = 'settlementTracking';
@@ -2129,15 +5079,16 @@
     featureFieldSettings[id] = {};
     featureFieldKeysFor(getFeatureConfig(id)).forEach(key => {
       const saved = savedSettings[key];
+      const queryField = isQueryFeatureFieldName(featureFieldNames[id]?.[key]);
       featureFieldSettings[id][key] = {
         visible:typeof saved?.visible === 'boolean' ? saved.visible : true,
         editable:typeof saved?.editable === 'boolean' ? saved.editable : true,
-        masked:typeof saved?.masked === 'boolean' ? saved.masked : true,
+        masked:queryField ? false : typeof saved?.masked === 'boolean' ? saved.masked : true,
         exportable:typeof saved?.exportable === 'boolean' ? saved.exportable : true,
         searchable:typeof saved?.searchable === 'boolean' ? saved.searchable : false
       };
       if (!isIndependentEditableFeatureField(featureFieldNames[id]?.[key])) featureFieldSettings[id][key].editable = featureFieldSettings[id][key].visible;
-      if (featureFieldSettings[id][key].masked) featureFieldSettings[id][key].searchable = false;
+      if (!queryField && featureFieldSettings[id][key].masked) featureFieldSettings[id][key].searchable = false;
     });
   });
   const cloneFeatureProfile = profile => ({
@@ -3100,11 +6051,12 @@
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[character]);
   const permissionTypeMeta = value => {
     const raw = String(value ?? '');
-    const match = raw.match(/^(.*?)【(页面|字段|按钮|TAB|详情)】$/i);
-    if (!match) return { text:raw, type:'', className:'' };
-    const type = match[2].toUpperCase() === 'TAB' ? 'TAB' : match[2];
+    const match = raw.match(/^(.*?)【(查询字段|页面|字段|按钮|TAB|详情)】$/i);
+    if (!match) return { text:raw, type:'', className:'', fieldMode:'' };
+    const marker = match[2].toUpperCase() === 'TAB' ? 'TAB' : match[2];
+    const type = marker === '查询字段' ? '字段' : marker;
     const className = ({ 页面:'page', 字段:'field', 按钮:'button', TAB:'tab', 详情:'detail' })[type] || '';
-    return { text:match[1], type, className };
+    return { text:match[1], type, className, fieldMode:marker === '查询字段' ? 'query' : type === '字段' ? 'list' : '' };
   };
   const renderPermissionName = value => {
     const meta = permissionTypeMeta(value);
@@ -3701,11 +6653,13 @@
       const meta = permissionTypeMeta(name);
       if (meta.type === '字段') {
         const setting = currentFeatureFieldSetting(id, key);
+        const linkedListField = fieldMode === 'query' ? Object.entries(featureFieldNames[id] || {}).find(([, fieldName]) => isListFeatureFieldName(fieldName) && permissionTypeMeta(fieldName).text === meta.text) : null;
+        const linkedListSetting = linkedListField ? currentFeatureFieldSetting(id, linkedListField[0]) : null;
         const independentEditable = isIndependentEditableFeatureField(name);
         const exportUnavailable = meta.text === '总利润/利润率';
         if (exportUnavailable) setting.exportable = false;
         const option = (property, label) => {
-          const maskedSearchDisabled = property === 'searchable' && setting.masked;
+          const maskedSearchDisabled = property === 'searchable' && !!linkedListSetting?.masked;
           const visibleEditDisabled = property === 'editable' && !independentEditable;
           const exportDisabled = property === 'exportable' && exportUnavailable;
           const disabled = state.detailReadOnly || maskedSearchDisabled || visibleEditDisabled || exportDisabled;
@@ -3727,9 +6681,10 @@
     };
     const renderFeatureItems = (id, items, depth, fieldGroupKey) => {
       const permissionItems = items.filter(item => permissionTypeMeta(item.name).type !== '字段');
-      const fieldItems = items.filter(item => permissionTypeMeta(item.name).type === '字段');
+      const listFieldItems = items.filter(item => permissionTypeMeta(item.name).fieldMode === 'list');
+      const queryFieldItems = items.filter(item => permissionTypeMeta(item.name).fieldMode === 'query');
       const permissions = permissionItems.length ? `<div class="pp-unified-actions pp-feature-type-row" style="--tree-depth:${depth}"><div class="pp-unified-action-list pp-feature-action-grid">${permissionItems.map(item => renderFeatureLeafRow(id, item.key, item.name)).join('')}</div></div>` : '';
-      return permissions + renderFeatureFieldGroup(id, fieldItems, depth, `${fieldGroupKey}:list`, 'list', '列表字段') + renderFeatureFieldGroup(id, fieldItems, depth, `${fieldGroupKey}:query`, 'query', '查询条件');
+      return permissions + renderFeatureFieldGroup(id, listFieldItems, depth, `${fieldGroupKey}:list`, 'list', '列表字段') + renderFeatureFieldGroup(id, queryFieldItems, depth, `${fieldGroupKey}:query`, 'query', '查询条件');
     };
     const actions = (id, section, names, prefix, parentKeys, depth) => {
       const items = names.map((name, index) => ({ name, key:`${prefix}.${index}` }));
@@ -3764,28 +6719,31 @@
       const key = section.entryKey;
       const keys = featureKeysFor({ sections:[section] });
       const status = resourceState(id, keys);
-      const expanded = expandedFeatureResources.has(`page:${id}:${section.id}`) || !!term;
       const titleMatches = forceMatch || section.title.toLowerCase().includes(term);
       const visibleTabs = (section.tabs || []).filter(tab => !term || titleMatches || [tab.title, ...tab.actions].join(' ').toLowerCase().includes(term));
       const visibleActions = !term || titleMatches ? section.actions : section.actions.filter(name => name.toLowerCase().includes(term));
       if (term && !titleMatches && !visibleActions.length && !visibleTabs.length) return '';
+      const hasSectionChildren = visibleActions.length > 0 || visibleTabs.length > 0;
+      const expanded = hasSectionChildren && (expandedFeatureResources.has(`page:${id}:${section.id}`) || !!term);
       if (status.partial) indeterminate.push(`page:${id}:${section.id}`);
       const children = expanded ? `<div class="pp-unified-children">${actions(id, section, visibleActions, `action.${section.id}`, [key], depth + 1)}${visibleTabs.map(tab => {
         const tabKey = `tab.${section.id}.${tab.id}`;
         const tabKeys = [tabKey, ...tab.actions.flatMap((action, index) => isFeatureFieldName(action) ? [] : [`action.${section.id}.${tab.id}.${index}`])];
         const tabStatus = resourceState(id, tabKeys);
         if (tabStatus.partial) indeterminate.push(`tab:${id}:${section.id}:${tab.id}`);
-        const tabExpanded = expandedFeatureResources.has(`tab:${id}:${section.id}:${tab.id}`) || !!term;
+        const hasTabChildren = tab.actions.length > 0;
+        const tabExpanded = hasTabChildren && (expandedFeatureResources.has(`tab:${id}:${section.id}:${tab.id}`) || !!term);
         const tabActions = !term || titleMatches || tab.title.toLowerCase().includes(term) ? tab.actions : tab.actions.filter(name => name.toLowerCase().includes(term));
-        return `<div class="pp-unified-node${!currentFeaturePermission(id, tabKey) ? ' pp-resource-off' : ''}" data-kind="tab" style="--tree-depth:${depth + 1}"><div class="pp-unified-node-head">${toggle(`tab:${id}:${section.id}:${tab.id}`, tab.title, tabExpanded)}<label class="pp-check${featureChangeClass(id, tabKey)}"><input type="checkbox" data-feature-resource="tab:${id}:${section.id}:${tab.id}" ${tabStatus.checked ? 'checked' : ''} ${state.detailReadOnly ? 'disabled' : ''}><strong class="pp-permission-name">${renderPermissionName(tab.title)}</strong></label></div>${tabExpanded ? `<div class="pp-unified-children">${renderTabActions(id, section, tab, tabActions, depth + 2)}</div>` : ''}</div>`;
+        return `<div class="pp-unified-node${!currentFeaturePermission(id, tabKey) ? ' pp-resource-off' : ''}" data-kind="tab" style="--tree-depth:${depth + 1}"><div class="pp-unified-node-head">${hasTabChildren ? toggle(`tab:${id}:${section.id}:${tab.id}`, tab.title, tabExpanded) : '<span class="pp-tree-toggle-space"></span>'}<label class="pp-check${featureChangeClass(id, tabKey)}"><input type="checkbox" data-feature-resource="tab:${id}:${section.id}:${tab.id}" ${tabStatus.checked ? 'checked' : ''} ${state.detailReadOnly ? 'disabled' : ''}><strong class="pp-permission-name">${renderPermissionName(tab.title)}</strong></label></div>${tabExpanded ? `<div class="pp-unified-children">${renderTabActions(id, section, tab, tabActions, depth + 2)}</div>` : ''}</div>`;
       }).join('')}</div>` : '';
-      return `<div class="pp-unified-node${!currentFeaturePermission(id, key) ? ' pp-resource-off' : ''}" data-kind="${section.kind}" style="--tree-depth:${depth}"><div class="pp-unified-node-head">${toggle(`page:${id}:${section.id}`, section.title, expanded)}<label class="pp-check${featureChangeClass(id, key)}"><input type="checkbox" data-feature-resource="page:${id}:${section.id}" ${status.checked ? 'checked' : ''} ${state.detailReadOnly ? 'disabled' : ''}><strong class="pp-permission-name">${renderPermissionName(section.title)}</strong></label></div>${children}</div>`;
+      return `<div class="pp-unified-node${!currentFeaturePermission(id, key) ? ' pp-resource-off' : ''}" data-kind="${section.kind}" style="--tree-depth:${depth}"><div class="pp-unified-node-head">${hasSectionChildren ? toggle(`page:${id}:${section.id}`, section.title, expanded) : '<span class="pp-tree-toggle-space"></span>'}<label class="pp-check${featureChangeClass(id, key)}"><input type="checkbox" data-feature-resource="page:${id}:${section.id}" ${status.checked ? 'checked' : ''} ${state.detailReadOnly ? 'disabled' : ''}><strong class="pp-permission-name">${renderPermissionName(section.title)}</strong></label></div>${children}</div>`;
     };
     const renderNodes = (nodes, depth = 0) => nodes.filter(matchesNode).map(node => {
       const config = featureConfigs[node.id];
       const status = moduleState(node.id);
       if (status.partial) indeterminate.push(`menu:${node.id}`);
-      const hasChildren = !!node.children?.length || !!config?.sections.length;
+      const configHasChildren = !!config?.sections.some(section => section.actions.length || (section.tabs || []).length || config.sections.length > 1);
+      const hasChildren = !!node.children?.length || configHasChildren;
       const expanded = expandedFeatureNodes.has(node.id) || !!term;
       const matchedTitle = node.title.toLowerCase().includes(term);
       const sections = (config?.sections || []).filter(section => !term || matchedTitle || [section.title, ...section.actions, ...(section.tabs || []).flatMap(tab => [tab.title, ...tab.actions])].join(' ').toLowerCase().includes(term));
@@ -3913,14 +6871,18 @@
       expandableFeatureNodes.forEach(id => expandedFeatureNodes.add(id));
       Object.entries(featureConfigs).forEach(([id, config]) => config.sections.forEach(section => {
         expandedFeatureResources.add(`page:${id}:${section.id}`);
-        if (section.actions.some(isFeatureFieldName)) {
+        if (section.actions.some(isListFeatureFieldName)) {
           expandedFeatureResources.add(`field:${id}:action.${section.id}:list`);
+        }
+        if (section.actions.some(isQueryFeatureFieldName)) {
           expandedFeatureResources.add(`field:${id}:action.${section.id}:query`);
         }
         (section.tabs || []).forEach(tab => {
           expandedFeatureResources.add(`tab:${id}:${section.id}:${tab.id}`);
-          if (tab.actions.some(isFeatureFieldName)) {
+          if (tab.actions.some(isListFeatureFieldName)) {
             expandedFeatureResources.add(`field:${id}:action.${section.id}.${tab.id}:list`);
+          }
+          if (tab.actions.some(isQueryFeatureFieldName)) {
             expandedFeatureResources.add(`field:${id}:action.${section.id}.${tab.id}:query`);
           }
         });
