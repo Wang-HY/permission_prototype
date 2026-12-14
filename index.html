@@ -9,13 +9,14 @@
   #permProto .pp-feature-action-grid .pp-permission-name { gap:8px; }
   #permProto .pp-feature-type-row .pp-feature-action-grid { flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; padding-bottom:1px; }
   #permProto .pp-sidebar { position:sticky; top:56px; align-self:start; height:calc(100vh - 56px); overflow-y:auto; }
-  #permProto .pp-role-list-table th:first-child, #permProto .pp-role-list-table td:first-child, #permProto .pp-role-list-table th:nth-child(6), #permProto .pp-role-list-table td:nth-child(6), #permProto .pp-user-table th:first-child, #permProto .pp-user-table td:first-child { display:none; }
+  #permProto .pp-role-list-table th:first-child, #permProto .pp-role-list-table td:first-child, #permProto .pp-role-list-table th:nth-child(7), #permProto .pp-role-list-table td:nth-child(7), #permProto .pp-user-table th:first-child, #permProto .pp-user-table td:first-child { display:none; }
   #permProto .pp-role-list-table { min-width:980px; }
-  #permProto .pp-role-list-table th:nth-child(2) { width:14%!important; }
+  #permProto .pp-role-list-table th:nth-child(2) { width:12%!important; }
   #permProto .pp-role-list-table th:nth-child(3) { width:18%!important; }
-  #permProto .pp-role-list-table th:nth-child(4), #permProto .pp-role-list-table th:nth-child(5) { width:16%!important; }
-  #permProto .pp-role-list-table th:nth-child(7) { width:8%!important; }
-  #permProto .pp-role-list-table th:nth-child(8) { width:28%!important; }
+  #permProto .pp-role-list-table th:nth-child(4) { width:15%!important; }
+  #permProto .pp-role-list-table th:nth-child(5), #permProto .pp-role-list-table th:nth-child(6) { width:13%!important; }
+  #permProto .pp-role-list-table th:nth-child(8) { width:7%!important; }
+  #permProto .pp-role-list-table th:nth-child(9) { width:22%!important; }
   #permProto .pp-user-table { min-width:1120px!important; table-layout:fixed; }
   #permProto .pp-user-table th:nth-child(2) { width:96px!important; }
   #permProto .pp-user-table th:nth-child(3) { width:140px!important; }
@@ -210,7 +211,7 @@
         <div class="pp-list-actionbar"><button type="button" class="pp-btn pp-btn-primary" data-list-add><i data-lucide="plus" aria-hidden="true"></i>新增</button><button type="button" class="pp-btn pp-btn-ghost" data-list-log><i data-lucide="history" aria-hidden="true"></i>日志</button></div>
         <div class="pp-role-table-wrap">
           <table class="pp-role-table pp-role-list-table">
-            <thead><tr><th>排序编码</th><th>角色名称</th><th>单据权限</th><th>应收费用权限</th><th>应付费用权限</th><th>机构级别</th><th>状态</th><th>操作</th></tr></thead>
+            <thead><tr><th>排序编码</th><th>角色名称</th><th>角色描述</th><th>单据权限</th><th>应收费用权限</th><th>应付费用权限</th><th>机构级别</th><th>状态</th><th>操作</th></tr></thead>
             <tbody id="ppRoleBody">
               <tr data-role="B2B客服" data-org="部门"><td>1</td><td><strong>B2B客服</strong></td><td>当前用户数据权限</td><td>部门</td><td><span class="pp-enabled"><i></i>启用</span></td><td class="pp-actions"><button type="button">复制新增</button><button type="button" class="pp-edit-permission">权限编辑</button><button type="button" class="pp-view-members">人员查看</button><button type="button">删除</button></td></tr>
               <tr data-role="海外操作经理" data-org="部门"><td>1</td><td><strong>海外操作经理</strong></td><td>当前组织及下级数据权限</td><td>部门</td><td><span class="pp-enabled"><i></i>启用</span></td><td class="pp-actions"><button type="button">复制新增</button><button type="button" class="pp-edit-permission">权限编辑</button><button type="button" class="pp-view-members">人员查看</button><button type="button">删除</button></td></tr>
@@ -385,11 +386,19 @@
           <header class="pp-modal-head"><h2 id="ppRoleEditTitle">角色编辑</h2><button type="button" class="pp-modal-close" data-close-modal="ppRoleEditModal" aria-label="关闭"><span aria-hidden="true">&times;</span></button></header>
           <form id="ppRoleEditForm" novalidate>
             <div class="pp-modal-body pp-role-edit-grid">
-              <label class="pp-modal-field"><span>角色编号</span><input id="ppEditRoleCode" type="text" disabled></label>
-              <label class="pp-modal-field pp-required"><span>角色名称</span><span class="pp-input-count"><input id="ppEditRoleName" type="text" maxlength="50" required><small><b id="ppEditRoleNameCount">0</b> / 50</small></span></label>
-              <label class="pp-modal-field pp-required"><span>机构级别</span><select id="ppEditOrgLevel" required><option>部门</option><option>子公司</option><option>集团</option></select></label>
-              <div class="pp-modal-field pp-required pp-modal-radio"><span>状态</span><div><label><input type="radio" name="ppEditRoleStatus" value="启用" checked>启用</label><label><input type="radio" name="ppEditRoleStatus" value="停用">停用</label></div></div>
-              <p class="pp-modal-error" id="ppRoleEditError" role="alert" hidden>请填写角色名称</p>
+              <div class="pp-role-edit-column">
+                <label class="pp-modal-field"><span>角色编号</span><input id="ppEditRoleCode" type="text" disabled></label>
+                <label class="pp-modal-field pp-required"><span>角色名称</span><span class="pp-input-count"><input id="ppEditRoleName" type="text" maxlength="50" required placeholder="请输入角色名称"><small><b id="ppEditRoleNameCount">0</b> / 50</small></span></label>
+                <label class="pp-modal-field"><span>角色描述</span><span class="pp-input-count"><input id="ppEditRoleDescription" type="text" maxlength="255" placeholder="请输入角色描述"><small><b id="ppEditRoleDescriptionCount">0</b> / 255</small></span></label>
+                <label class="pp-modal-field pp-required" hidden><span>机构级别</span><select id="ppEditOrgLevel" required><option>部门</option><option>子公司</option><option>集团</option></select></label>
+                <div class="pp-modal-field pp-required pp-modal-radio"><span>状态</span><div><label><input type="radio" name="ppEditRoleStatus" value="启用">启用</label><label><input type="radio" name="ppEditRoleStatus" value="停用" checked>停用</label></div></div>
+                <p class="pp-modal-error" id="ppRoleEditError" role="alert" hidden>请填写角色名称</p>
+              </div>
+              <div class="pp-role-edit-column">
+                <label class="pp-modal-field pp-required"><span>单据权限</span><select id="ppEditDocumentPermission" required><option value="">请选择</option><option>当前用户数据权限</option><option>当前组织数据权限</option><option>当前组织及下级数据权限</option><option>当前所属公司数据权限</option><option>全部数据权限</option><option>自定义数据权限</option></select></label>
+                <label class="pp-modal-field pp-required"><span>应收费用权限</span><select id="ppEditReceivablePermission" required><option>仅费用所属模块可见</option><option>仅本人创建的费用</option><option>自定义模块</option><option>自定义环节</option><option>全部</option></select></label>
+                <label class="pp-modal-field pp-required"><span>应付费用权限</span><select id="ppEditPayablePermission" required><option>仅费用所属模块可见</option><option>仅本人创建的费用</option><option>自定义模块</option><option>自定义环节</option><option>全部</option></select></label>
+              </div>
             </div>
             <footer class="pp-modal-actions"><button type="button" class="pp-btn pp-btn-ghost" data-close-modal="ppRoleEditModal">取消</button><button type="submit" class="pp-btn pp-btn-primary">保存</button></footer>
           </form>
@@ -891,14 +900,16 @@
   #permProto .pp-list-mode-tabs button:hover { color:#2D3C65; }
   #permProto .pp-filter-field select { height:34px; padding:0 30px 0 10px; border:1px solid var(--pp-border); border-radius:4px; background:var(--pp-surface); color:var(--pp-text); outline:0; }
   #permProto .pp-filter-field select:focus { border-color:var(--pp-primary); }
-  #permProto .pp-role-list-table { min-width:1040px; table-layout:fixed; }
+  #permProto .pp-role-list-table { min-width:1180px; table-layout:fixed; }
   #permProto .pp-role-list-table th:nth-child(1) { width:6%; }
   #permProto .pp-role-list-table th:nth-child(2) { width:12%; }
-  #permProto .pp-role-list-table th:nth-child(3) { width:14%; }
-  #permProto .pp-role-list-table th:nth-child(4), #permProto .pp-role-list-table th:nth-child(5) { width:13%; }
-  #permProto .pp-role-list-table th:nth-child(6) { width:8%; }
-  #permProto .pp-role-list-table th:nth-child(7) { width:7%; }
-  #permProto .pp-role-list-table th:nth-child(8) { width:27%; }
+  #permProto .pp-role-list-table th:nth-child(3) { width:18%; }
+  #permProto .pp-role-list-table th:nth-child(4) { width:15%; }
+  #permProto .pp-role-list-table th:nth-child(5), #permProto .pp-role-list-table th:nth-child(6) { width:13%; }
+  #permProto .pp-role-list-table th:nth-child(7) { width:8%; }
+  #permProto .pp-role-list-table th:nth-child(8) { width:7%; }
+  #permProto .pp-role-list-table th:nth-child(9) { width:22%; }
+  #permProto .pp-role-description-cell { overflow:hidden; color:#55657d; text-overflow:ellipsis; white-space:nowrap; }
   #permProto .pp-fee-permission { position:relative; display:inline-flex; align-items:center; gap:5px; min-height:26px; }
   #permProto .pp-fee-permission svg { width:14px; height:14px; color:#359CFD; }
   #permProto .pp-fee-permission[data-tooltip] { cursor:help; color:#1677d2; }
@@ -1167,6 +1178,7 @@
   #permProto .pp-modal form { min-height:0; display:flex; flex:1; flex-direction:column; }
   #permProto .pp-modal-body { min-height:0; flex:1; overflow:auto; padding:24px; }
   #permProto .pp-role-edit-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-content:start; gap:12px 38px; }
+  #permProto .pp-role-edit-column { min-width:0; display:grid; align-content:start; gap:12px; }
   #permProto .pp-modal-field { min-width:0; min-height:36px; display:grid; grid-template-columns:112px minmax(0,1fr); align-items:center; gap:10px; font-size:12px; }
   #permProto .pp-modal-field > span:first-child { padding:0; text-align:right; color:var(--pp-text); }
   #permProto .pp-modal-field.pp-required > span:first-child::before { content:"*"; margin-right:5px; color:var(--pp-red); }
@@ -5330,15 +5342,32 @@
     const tooltip = custom ? (details.length ? details.join('、') : '暂未配置') : '';
     return `<span class="pp-fee-permission"${tooltip ? ` data-tooltip="${tooltip}" tabindex="0"` : ''}><span>${permission}</span>${tooltip ? '<i data-lucide="info" aria-hidden="true"></i>' : ''}</span>`;
   };
+  const roleDescriptions = {
+    'B2B客服':'负责B2B客户订单与客服协同',
+    '海外操作经理':'负责海外操作团队管理与业务审批',
+    '海外操作':'负责海外订单操作与业务跟进',
+    '海运客服':'负责海运客户服务与订单跟进',
+    '客服经理':'负责客服团队及业务管理',
+    '客服助理':'负责客服辅助与资料维护',
+    '文件操作':'负责业务文件处理与维护',
+    '销售人员':'负责客户开发及报价跟进',
+    '系统管理员（业务）':'负责业务系统权限与基础配置'
+  };
   const renderRoleListDataPermissions = row => {
     if (!row) return;
     if (row.cells.length === 6) {
-      row.insertCell(3);
+      row.insertCell(2);
       row.insertCell(4);
+      row.insertCell(5);
     }
     const role = row.dataset.role;
-    row.cells[3].innerHTML = renderRoleFeePermission(role, 'receivable');
-    row.cells[4].innerHTML = renderRoleFeePermission(role, 'payable');
+    const description = row.dataset.description || roleDescriptions[role] || '--';
+    row.dataset.description = description === '--' ? '' : description;
+    row.cells[2].className = 'pp-role-description-cell';
+    row.cells[2].textContent = description;
+    row.cells[2].title = description === '--' ? '' : description;
+    row.cells[4].innerHTML = renderRoleFeePermission(role, 'receivable');
+    row.cells[5].innerHTML = renderRoleFeePermission(role, 'payable');
   };
   $$('tr[data-role]', $('#ppRoleBody')).forEach(renderRoleListDataPermissions);
   const dataPermissionRanks = {
@@ -5705,9 +5734,9 @@
   };
   const openRolePermissionDetail = row => {
     expandedRoleDetailItems.add(row.dataset.role);
-    state.selectedRoleStatus = row.dataset.status || (row.cells[6]?.textContent.includes('停用') ? '停用' : '启用');
+    state.selectedRoleStatus = row.dataset.status || (row.cells[7]?.textContent.includes('停用') ? '停用' : '启用');
     const rolePermission = roleDataPermissionMap[row.dataset.role] || {};
-    state.dataPermissions.document = documentPermissionValues[rolePermission.document || row.cells[2].textContent.trim()] || 'user';
+    state.dataPermissions.document = documentPermissionValues[rolePermission.document || row.cells[3].textContent.trim()] || 'user';
     state.dataPermissions.receivable = feePermissionValues[rolePermission.receivable] || 'module';
     state.dataPermissions.payable = feePermissionValues[rolePermission.payable] || 'module';
     state.feeSelections.receivable = {
@@ -5759,7 +5788,7 @@
       syncRoleMembers();
     }
     roleRow.dataset.status = status;
-    roleRow.cells[6].innerHTML = `<span class="${status === '启用' ? 'pp-enabled' : 'pp-disabled-status'}"><i></i>${status}</span>`;
+    roleRow.cells[7].innerHTML = `<span class="${status === '启用' ? 'pp-enabled' : 'pp-disabled-status'}"><i></i>${status}</span>`;
     renderRoleDetailSidebar();
     return true;
   };
@@ -5798,7 +5827,13 @@
     openChangeLog(button.closest('tr[data-user]'), 'user', button);
   });
   $$('[data-list-mode]').forEach(button => button.addEventListener('click', () => setListMode(button.dataset.listMode)));
-  $$('[data-list-add]').forEach(button => button.addEventListener('click', () => showToast(state.listMode === 'user' ? '新增用户入口已打开' : '新增角色入口已打开')));
+  $$('[data-list-add]').forEach(button => button.addEventListener('click', () => {
+    if (state.listMode === 'user') {
+      showToast('新增用户入口已打开');
+      return;
+    }
+    openRoleEditor($('tr[data-role]', $('#ppRoleBody')), 'create', button);
+  }));
   $$('[data-list-log]').forEach(button => button.addEventListener('click', () => openListChangeLog(state.listMode, button)));
 
   let activeRoleEditRow = null;
@@ -6258,25 +6293,37 @@
     showToast(`已从当前角色移除用户“${member.name}”`);
   });
   const updateRoleNameCount = () => { $('#ppEditRoleNameCount').textContent = String($('#ppEditRoleName').value.length); };
+  const updateRoleDescriptionCount = () => { $('#ppEditRoleDescriptionCount').textContent = String($('#ppEditRoleDescription').value.length); };
   $('#ppEditRoleName').addEventListener('input', () => {
     updateRoleNameCount();
     $('#ppRoleEditError').hidden = !!$('#ppEditRoleName').value.trim();
   });
+  $('#ppEditRoleDescription').addEventListener('input', updateRoleDescriptionCount);
   const openRoleEditor = (row, mode, opener) => {
+    if (!row) return;
     activeRoleEditRow = row;
     activeRoleEditMode = mode;
     const index = $$('tr[data-role]', $('#ppRoleBody')).indexOf(row);
     row.dataset.roleCode ||= String(24 + Math.max(index, 0));
-    $('#ppRoleEditTitle').textContent = mode === 'copy' ? '复制新增角色' : '角色编辑';
-    $('#ppEditRoleCode').value = row.dataset.roleCode;
-    $('#ppEditRoleName').value = mode === 'copy' ? '' : row.dataset.role;
+    const sourcePermission = roleDataPermissionMap[row.dataset.role] || {};
+    const isNew = mode === 'create';
+    const isCopy = mode === 'copy';
+    $('#ppRoleEditTitle').textContent = isNew ? '角色新增' : isCopy ? '复制新增角色' : '角色编辑';
+    $('#ppEditRoleCode').value = isNew ? '自动生成' : row.dataset.roleCode;
+    $('#ppEditRoleName').value = isNew || isCopy ? '' : row.dataset.role;
+    $('#ppEditRoleDescription').value = isNew || isCopy ? '' : (row.dataset.description || '');
     $('#ppEditOrgLevel').value = row.dataset.org;
-    const status = row.cells[6].textContent.trim().includes('停用') ? '停用' : '启用';
+    $('#ppEditDocumentPermission').value = isNew ? '' : (sourcePermission.document || row.cells[3].textContent.trim());
+    $('#ppEditReceivablePermission').value = isNew ? '仅费用所属模块可见' : (sourcePermission.receivable || '仅费用所属模块可见');
+    $('#ppEditPayablePermission').value = isNew ? '仅费用所属模块可见' : (sourcePermission.payable || '仅费用所属模块可见');
+    const status = isNew ? '停用' : (row.cells[7].textContent.trim().includes('停用') ? '停用' : '启用');
     $(`input[name="ppEditRoleStatus"][value="${status}"]`).checked = true;
+    $('#ppRoleEditError').textContent = '请填写角色名称';
     $('#ppRoleEditError').hidden = true;
     updateRoleNameCount();
+    updateRoleDescriptionCount();
     openModal('ppRoleEditModal', opener);
-    if (mode === 'copy') requestAnimationFrame(() => $('#ppEditRoleName').focus());
+    if (isNew || isCopy) requestAnimationFrame(() => $('#ppEditRoleName').focus());
   };
   $('#ppRoleEditForm').addEventListener('submit', event => {
     event.preventDefault();
@@ -6289,16 +6336,46 @@
     if (!activeRoleEditRow) return;
     const sourceRow = activeRoleEditRow;
     const previousRoleName = sourceRow.dataset.role;
-    const targetRow = activeRoleEditMode === 'copy' ? sourceRow.cloneNode(true) : sourceRow;
+    const isNew = activeRoleEditMode === 'create';
+    const isCopy = activeRoleEditMode === 'copy';
+    if ($$('tr[data-role]', $('#ppRoleBody')).some(row => row !== sourceRow && row.dataset.role === roleName) || ((isNew || isCopy) && $$('tr[data-role]', $('#ppRoleBody')).some(row => row.dataset.role === roleName))) {
+      $('#ppRoleEditError').textContent = '角色名称已存在，请更换名称';
+      $('#ppRoleEditError').hidden = false;
+      $('#ppEditRoleName').focus();
+      return;
+    }
+    const targetRow = isNew || isCopy ? sourceRow.cloneNode(true) : sourceRow;
     const status = $('input[name="ppEditRoleStatus"]:checked').value;
+    const description = $('#ppEditRoleDescription').value.trim();
+    const documentPermission = $('#ppEditDocumentPermission').value;
+    const receivablePermission = $('#ppEditReceivablePermission').value;
+    const payablePermission = $('#ppEditPayablePermission').value;
+    if (!documentPermission) {
+      $('#ppRoleEditError').textContent = '请选择单据权限';
+      $('#ppRoleEditError').hidden = false;
+      $('#ppEditDocumentPermission').focus();
+      return;
+    }
     targetRow.dataset.role = roleName;
+    targetRow.dataset.description = description;
     targetRow.dataset.org = $('#ppEditOrgLevel').value;
+    targetRow.dataset.status = status;
     $('strong', targetRow.cells[1]).textContent = roleName;
-    targetRow.cells[5].textContent = $('#ppEditOrgLevel').value;
-    targetRow.cells[6].innerHTML = `<span class="${status === '启用' ? 'pp-enabled' : 'pp-disabled-status'}"><i></i>${status}</span>`;
+    targetRow.cells[2].textContent = description || '--';
+    targetRow.cells[2].title = description;
+    targetRow.cells[3].textContent = documentPermission;
+    targetRow.cells[6].textContent = $('#ppEditOrgLevel').value;
+    targetRow.cells[7].innerHTML = `<span class="${status === '启用' ? 'pp-enabled' : 'pp-disabled-status'}"><i></i>${status}</span>`;
     roleFeaturePermissions[roleName] = cloneFeatureProfile(featureProfileForRole(previousRoleName));
     roleFieldPermissions[roleName] = Object.fromEntries(Object.entries(fieldProfileForRole(previousRoleName)).map(([id, values]) => [id, [...values]]));
-    if (roleDataPermissionMap[previousRoleName]) roleDataPermissionMap[roleName] = { ...roleDataPermissionMap[previousRoleName], organizations:[...(roleDataPermissionMap[previousRoleName].organizations || [])] };
+    const sourcePermission = roleDataPermissionMap[previousRoleName] || {};
+    roleDataPermissionMap[roleName] = {
+      ...sourcePermission,
+      document:documentPermission,
+      receivable:receivablePermission,
+      payable:payablePermission,
+      organizations:[...(sourcePermission.organizations || [])]
+    };
     if (activeRoleEditMode === 'edit' && previousRoleName !== roleName) {
       delete roleFeaturePermissions[previousRoleName];
       delete roleFieldPermissions[previousRoleName];
@@ -6306,7 +6383,7 @@
       roleMembers.forEach(member => { member.roles = member.roles.map(role => role === previousRoleName ? roleName : role); });
       syncRoleMembers();
     }
-    if (activeRoleEditMode === 'copy') {
+    if (isNew || isCopy) {
       const roleCodes = $$('tr[data-role]', $('#ppRoleBody')).map(row => Number(row.dataset.roleCode)).filter(Number.isFinite);
       targetRow.dataset.roleCode = String(Math.max(23, ...roleCodes) + 1);
       $('#ppRoleBody').appendChild(targetRow);
@@ -6316,7 +6393,7 @@
     syncRoleDataPermissions();
     persist();
     closeModal('ppRoleEditModal');
-    showToast(activeRoleEditMode === 'copy' ? '角色复制新增成功' : '角色信息已保存');
+    showToast(isNew ? '角色新增成功' : isCopy ? '角色复制新增成功' : '角色信息已保存');
   });
 
   const renderRoleMembers = members => {
@@ -6384,7 +6461,7 @@
     const status = $('#ppRoleStatusFilter').value;
     let visible = 0;
     $$('tr[data-role]').forEach(row => {
-      const rowStatus = row.dataset.status || (row.cells[6]?.textContent.includes('停用') ? '停用' : '启用');
+      const rowStatus = row.dataset.status || (row.cells[7]?.textContent.includes('停用') ? '停用' : '启用');
       const match = (!term || row.dataset.role.toLowerCase().includes(term)) && (status === 'all' || rowStatus === status);
       row.hidden = !match;
       if (match) visible += 1;
@@ -7148,7 +7225,7 @@
       rolePermission.payableDetails = state.dataPermissions.payable === 'custom-module'
         ? [...state.feeSelections.payable.modules]
         : state.dataPermissions.payable === 'custom-stage' ? [...state.feeSelections.payable.stages] : [];
-      roleRow.cells[2].textContent = rolePermission.document;
+      roleRow.cells[3].textContent = rolePermission.document;
       roleRow.dataset.organizations = state.customOrganizations.join('|');
       renderRoleListDataPermissions(roleRow);
       if (window.lucide) window.lucide.createIcons({ attrs:{ width:16, height:16 } });
@@ -7168,6 +7245,186 @@
   renderFieldModule(state.currentFieldModule || 'customerData', false);
   renderExportModule(state.currentExportModule || 'customerData', false);
   if (window.lucide) window.lucide.createIcons({ attrs:{ width:16, height:16 } });
+})();
+</script>
+<style id="ppRoleCreateEnhancementStyles">
+  .pp-role-description-cell{max-width:220px;color:#55657d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pp-role-create-overlay{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(15,23,42,.42)}
+  .pp-role-create-overlay[hidden]{display:none}
+  .pp-role-create-dialog{width:min(1080px,calc(100vw - 48px));max-height:calc(100vh - 48px);overflow:auto;background:#fff;border-radius:4px;box-shadow:0 20px 55px rgba(15,23,42,.24)}
+  .pp-role-create-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 22px;border-bottom:1px solid #e6eaf0;background:#fff}
+  .pp-role-create-head strong{font-size:16px;font-weight:600;color:#1f2937}
+  .pp-role-create-close{width:32px;height:32px;border:0;background:transparent;color:#7b8798;font-size:22px;cursor:pointer}
+  .pp-role-create-body{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;padding:24px 34px 26px}
+  .pp-role-create-column{display:grid;gap:16px;align-content:start}
+  .pp-role-create-field{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:start;gap:10px}
+  .pp-role-create-field>span{padding-top:8px;text-align:right;color:#374151;font-size:13px}
+  .pp-role-create-field.pp-required>span:before{content:'*';margin-right:5px;color:#e5484d}
+  .pp-role-create-control{min-width:0}
+  .pp-role-create-control input,.pp-role-create-control textarea,.pp-role-create-control select{box-sizing:border-box;width:100%;border:1px solid #d5dce7;border-radius:3px;background:#fff;color:#263247;font:inherit;outline:0}
+  .pp-role-create-control input,.pp-role-create-control select{height:34px;padding:0 10px}
+  .pp-role-create-control textarea{min-height:82px;padding:8px 10px;resize:vertical;line-height:1.5}
+  .pp-role-create-control input:focus,.pp-role-create-control textarea:focus,.pp-role-create-control select:focus{border-color:#2d5bd1;box-shadow:0 0 0 2px rgba(45,91,209,.1)}
+  .pp-role-create-control input[readonly]{background:#f4f6f9;color:#8995a6}
+  .pp-role-create-counter{display:block;margin-top:4px;text-align:right;color:#8a96a8;font-size:12px}
+  .pp-role-create-error{display:block;min-height:17px;margin-top:3px;color:#d43838;font-size:12px}
+  .pp-role-create-status{display:flex;align-items:center;gap:18px;height:34px}
+  .pp-role-create-status label{display:flex;align-items:center;gap:6px;color:#3f4b5f;font-size:13px}
+  .pp-role-create-foot{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid #e6eaf0;background:#fff}
+  .pp-role-create-foot button{height:34px;min-width:76px;border:1px solid #d4dae4;border-radius:4px;background:#fff;color:#344054;cursor:pointer}
+  .pp-role-create-foot .pp-role-create-save{border-color:#263f78;background:#263f78;color:#fff}
+  @media (max-width:850px){.pp-role-create-body{grid-template-columns:1fr}.pp-role-create-dialog{width:min(680px,calc(100vw - 24px))}.pp-role-create-overlay{padding:12px}}
+</style>
+<script type="application/json" id="ppRoleCreateEnhancement" data-version="disabled-native-integration">
+(() => {
+  const initializeRoleCreation = () => {
+  const root = document.getElementById('permProto');
+  const table = root?.querySelector('table.pp-role-table.pp-role-list-table');
+  const body = root?.querySelector('#ppRoleBody');
+  const addButton = root?.querySelector('#ppAddEntry');
+  if (!root || !table || !body || !addButton) {
+    const observer = new MutationObserver(() => {
+      if (document.querySelector('#permProto table.pp-role-table.pp-role-list-table') && document.querySelector('#ppRoleBody') && document.querySelector('#ppAddEntry')) {
+        observer.disconnect();
+        initializeRoleCreation();
+      }
+    });
+    observer.observe(document.documentElement, { childList:true, subtree:true });
+    return;
+  }
+
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[character]);
+  const descriptions = {
+    'B2B客服':'负责B2B客户订单与客服协同',
+    '海外操作经理':'负责海外操作团队管理与业务审批',
+    '海外操作':'负责海外订单操作与业务跟进',
+    '海运客服':'负责海运客户服务与订单跟进',
+    '客服经理':'负责客服团队及业务管理',
+    '客服助理':'负责客服辅助与资料维护',
+    '文件操作':'负责业务文件处理与维护',
+    '销售人员':'负责客户开发及报价跟进',
+    '系统管理员（业务）':'负责业务系统权限与基础配置'
+  };
+
+  const headerRow = table.tHead?.rows[0];
+  const columnIndex = title => [...(headerRow?.cells || [])].find(cell => cell.textContent.trim() === title)?.cellIndex ?? -1;
+  if (headerRow && !headerRow.querySelector('[data-role-description-column]')) {
+    const header = document.createElement('th');
+    header.dataset.roleDescriptionColumn = 'true';
+    header.textContent = '角色描述';
+    const roleHeader = [...headerRow.cells].find(cell => cell.textContent.trim() === '角色名称');
+    (roleHeader || headerRow.cells[0])?.after(header);
+  }
+  [...body.rows].forEach(row => {
+    const roleIndex = columnIndex('角色名称');
+    const role = row.dataset.role || row.querySelector('td strong')?.textContent.trim() || row.cells[roleIndex]?.textContent.trim() || '';
+    const cell = row.querySelector('[data-role-description-cell]') || row.insertCell(Math.max(0, roleIndex + 1));
+    cell.dataset.roleDescriptionCell = 'true';
+    cell.className = 'pp-role-description-cell';
+    cell.title = descriptions[role] || `${role}角色权限说明`;
+    cell.textContent = descriptions[role] || `${role}角色权限说明`;
+  });
+
+  const overlay = document.createElement('div');
+  overlay.className = 'pp-role-create-overlay';
+  overlay.id = 'ppRoleCreateOverlay';
+  overlay.hidden = true;
+  overlay.innerHTML = `
+    <section class="pp-role-create-dialog" role="dialog" aria-modal="true" aria-labelledby="ppRoleCreateTitle">
+      <header class="pp-role-create-head"><strong id="ppRoleCreateTitle">角色新增</strong><button type="button" class="pp-role-create-close" aria-label="关闭">&times;</button></header>
+      <form id="ppRoleCreateForm" novalidate>
+        <div class="pp-role-create-body">
+          <div class="pp-role-create-column">
+            <label class="pp-role-create-field"><span>角色编号</span><span class="pp-role-create-control"><input type="text" value="自动生成" readonly></span></label>
+            <label class="pp-role-create-field pp-required"><span>角色名称</span><span class="pp-role-create-control"><input id="ppNewRoleName" type="text" maxlength="50" placeholder="请输入角色名称" autocomplete="off"><small class="pp-role-create-counter"><b id="ppNewRoleNameCount">0</b> / 50</small><small class="pp-role-create-error" id="ppNewRoleNameError"></small></span></label>
+            <label class="pp-role-create-field"><span>角色描述</span><span class="pp-role-create-control"><input id="ppNewRoleDescription" type="text" maxlength="255" placeholder="请输入角色描述"><small class="pp-role-create-counter"><b id="ppNewRoleDescriptionCount">0</b> / 255</small><small class="pp-role-create-error" id="ppNewRoleDescriptionError"></small></span></label>
+            <div class="pp-role-create-field pp-required"><span>状态</span><div class="pp-role-create-status"><label><input type="radio" name="ppNewRoleStatus" value="启用">启用</label><label><input type="radio" name="ppNewRoleStatus" value="停用" checked>停用</label></div></div>
+          </div>
+          <div class="pp-role-create-column">
+            <label class="pp-role-create-field pp-required"><span>单据权限</span><span class="pp-role-create-control"><select id="ppNewRoleDocument"><option value="">请选择</option><option>当前用户数据权限</option><option>当前组织数据权限</option><option>当前组织及下级数据权限</option><option>当前所属公司数据权限</option><option>全部数据权限</option><option>自定义数据权限</option></select><small class="pp-role-create-error" id="ppNewRoleDocumentError"></small></span></label>
+            <label class="pp-role-create-field pp-required"><span>应收费用权限</span><span class="pp-role-create-control"><select id="ppNewRoleReceivable"><option>仅费用所属模块可见</option><option>仅本人创建的费用</option><option>自定义模块</option><option>自定义环节</option><option>全部</option></select></span></label>
+            <label class="pp-role-create-field pp-required"><span>应付费用权限</span><span class="pp-role-create-control"><select id="ppNewRolePayable"><option>仅费用所属模块可见</option><option>仅本人创建的费用</option><option>自定义模块</option><option>自定义环节</option><option>全部</option></select></span></label>
+          </div>
+        </div>
+        <footer class="pp-role-create-foot"><button type="button" class="pp-role-create-cancel">取消</button><button type="submit" class="pp-role-create-save">保存</button></footer>
+      </form>
+    </section>`;
+  document.body.appendChild(overlay);
+
+  const form = overlay.querySelector('#ppRoleCreateForm');
+  const nameInput = overlay.querySelector('#ppNewRoleName');
+  const descriptionInput = overlay.querySelector('#ppNewRoleDescription');
+  const documentSelect = overlay.querySelector('#ppNewRoleDocument');
+  const updateCounters = () => {
+    overlay.querySelector('#ppNewRoleNameCount').textContent = nameInput.value.length;
+    overlay.querySelector('#ppNewRoleDescriptionCount').textContent = descriptionInput.value.length;
+  };
+  const close = () => { overlay.hidden = true; document.body.style.overflow = ''; };
+  const open = () => {
+    form.reset();
+    overlay.querySelector('[name="ppNewRoleStatus"][value="停用"]').checked = true;
+    overlay.querySelector('#ppNewRoleNameError').textContent = '';
+    overlay.querySelector('#ppNewRoleDescriptionError').textContent = '';
+    overlay.querySelector('#ppNewRoleDocumentError').textContent = '';
+    updateCounters();
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => nameInput.focus());
+  };
+  nameInput.addEventListener('input', updateCounters);
+  descriptionInput.addEventListener('input', updateCounters);
+  overlay.querySelector('.pp-role-create-close').addEventListener('click', close);
+  overlay.querySelector('.pp-role-create-cancel').addEventListener('click', close);
+  overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !overlay.hidden) close(); });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('#ppAddEntry')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    open();
+  }, true);
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = nameInput.value.trim();
+    const description = descriptionInput.value.trim();
+    const roleIndex = columnIndex('角色名称');
+    const duplicate = [...body.rows].some(row => (row.dataset.role || row.cells[roleIndex]?.textContent.trim()) === name);
+    overlay.querySelector('#ppNewRoleNameError').textContent = !name ? '请输入角色名称' : duplicate ? '角色名称已存在' : '';
+    overlay.querySelector('#ppNewRoleDescriptionError').textContent = description.length > 255 ? '角色描述不能超过255个字符' : '';
+    overlay.querySelector('#ppNewRoleDocumentError').textContent = !documentSelect.value ? '请选择单据权限' : '';
+    if (!name || duplicate || description.length > 255 || !documentSelect.value) return;
+
+    const template = body.rows[0];
+    const row = template ? template.cloneNode(true) : document.createElement('tr');
+    row.dataset.role = name;
+    row.dataset.createdRole = 'true';
+    if (template) {
+      const descriptionIndex = columnIndex('角色描述');
+      row.cells[roleIndex].innerHTML = `<strong>${escapeHtml(name)}</strong>`;
+      row.cells[descriptionIndex].textContent = description || '--';
+      row.cells[descriptionIndex].title = description;
+      row.cells[columnIndex('单据权限')].textContent = documentSelect.value;
+      row.cells[columnIndex('应收费用权限')].textContent = overlay.querySelector('#ppNewRoleReceivable').value;
+      row.cells[columnIndex('应付费用权限')].textContent = overlay.querySelector('#ppNewRolePayable').value;
+      const status = overlay.querySelector('[name="ppNewRoleStatus"]:checked').value;
+      row.cells[columnIndex('状态')].innerHTML = `<span class="pp-status-dot${status === '停用' ? ' pp-status-off' : ''}"></span>${status}`;
+      row.querySelectorAll('[data-role]').forEach(element => { element.dataset.role = name; });
+    } else {
+      row.innerHTML = `<td><strong>${escapeHtml(name)}</strong></td><td class="pp-role-description-cell" data-role-description-cell title="${escapeHtml(description)}">${escapeHtml(description || '--')}</td><td>${escapeHtml(documentSelect.value)}</td><td>${escapeHtml(overlay.querySelector('#ppNewRoleReceivable').value)}</td><td>${escapeHtml(overlay.querySelector('#ppNewRolePayable').value)}</td><td>${escapeHtml(overlay.querySelector('[name="ppNewRoleStatus"]:checked').value)}</td><td class="pp-actions"><button type="button">复制新增</button><button type="button">权限编辑</button><button type="button">人员查看</button><button type="button">日志</button><button type="button">删除</button></td>`;
+    }
+    body.appendChild(row);
+    close();
+  });
+
+  body.addEventListener('click', event => {
+    const row = event.target.closest('tr[data-created-role]');
+    if (!row) return;
+    if (event.target.closest('button')?.textContent.trim() === '删除') row.remove();
+  });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeRoleCreation, { once:true });
+  else initializeRoleCreation();
 })();
 </script>
 </body>
