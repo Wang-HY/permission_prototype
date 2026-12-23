@@ -270,6 +270,7 @@
       <section class="pp-role-head">
         <div>
           <div class="pp-title-row"><button type="button" class="pp-status" id="ppRoleStatusToggle" aria-label="切换角色启用状态"><span></span><b id="ppDetailModeStatus">启用</b></button><input type="text" class="pp-role-title-input" id="ppRoleTitle" value="B2B客服" maxlength="20" aria-label="角色名称"></div>
+          <label class="pp-role-description-field" id="ppRoleDescriptionField"><span>角色描述</span><input id="ppRoleDescription" type="text" maxlength="255" placeholder="请输入角色描述" aria-label="角色描述"></label>
           <div class="pp-user-context" id="ppUserContext" hidden>
             <span><b>所属组织</b><em id="ppUserOrganization">-</em></span>
             <span><b>所属公司</b><em id="ppUserCompany">-</em></span>
@@ -444,13 +445,20 @@
         </section>
       </div>
 
+      <div class="pp-modal-layer" id="ppRemoveRoleMemberModal" hidden>
+        <section class="pp-modal pp-confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="ppRemoveRoleMemberTitle" aria-describedby="ppRemoveRoleMemberMessage">
+          <header class="pp-modal-head"><h2 id="ppRemoveRoleMemberTitle">移除员工</h2><button type="button" class="pp-modal-close" data-close-modal="ppRemoveRoleMemberModal" aria-label="关闭"><span aria-hidden="true">&times;</span></button></header>
+          <div class="pp-confirm-body"><span class="pp-confirm-icon" aria-hidden="true">!</span><div><strong>确认移除该员工吗？</strong><p id="ppRemoveRoleMemberMessage"></p></div></div>
+          <footer class="pp-modal-actions"><button type="button" class="pp-btn pp-btn-ghost" data-close-modal="ppRemoveRoleMemberModal">取消</button><button type="button" class="pp-btn pp-btn-danger" id="ppConfirmRemoveRoleMember">确认移除</button></footer>
+        </section>
+      </div>
+
       <div class="pp-modal-layer" id="ppChangeLogModal" hidden>
         <section class="pp-modal pp-log-modal" role="dialog" aria-modal="true" aria-labelledby="ppChangeLogTitle">
-          <header class="pp-modal-head"><div><h2 id="ppChangeLogTitle">变更日志</h2><p id="ppChangeLogSubtitle"></p></div><button type="button" class="pp-modal-close" data-close-modal="ppChangeLogModal" aria-label="关闭"><span aria-hidden="true">&times;</span></button></header>
+          <header class="pp-modal-head"><h2 id="ppChangeLogTitle">日志</h2><button type="button" class="pp-modal-close" data-close-modal="ppChangeLogModal" aria-label="关闭"><span aria-hidden="true">&times;</span></button></header>
           <div class="pp-modal-body pp-log-body">
-            <div class="pp-log-summary" id="ppChangeLogSummary"></div>
             <div class="pp-log-table-wrap">
-              <table class="pp-log-table"><thead><tr><th>操作时间</th><th>操作人</th><th>变更类型</th><th>变更内容</th></tr></thead><tbody id="ppChangeLogBody"></tbody></table>
+              <table class="pp-log-table"><thead><tr><th>操作时间</th><th>操作人</th><th id="ppChangeLogSubjectHeading">角色</th><th>变更类型</th><th>变更内容</th></tr></thead><tbody id="ppChangeLogBody"></tbody></table>
             </div>
           </div>
           <footer class="pp-modal-actions"><button type="button" class="pp-btn pp-btn-primary" data-close-modal="ppChangeLogModal">关闭</button></footer>
@@ -523,6 +531,10 @@
   #permProto .pp-breadcrumb strong { color:var(--pp-text); font-weight:400; }
   #permProto .pp-role-head { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:16px; }
   #permProto .pp-role-head > div { width:100%; min-width:0; display:flex; align-items:center; flex-wrap:wrap; gap:10px 28px; }
+  #permProto .pp-role-description-field { min-width:240px; max-width:600px; flex:1 1 350px; display:flex; align-items:center; gap:8px; color:var(--pp-muted); font-size:12px; }
+  #permProto .pp-role-description-field span { flex:0 0 auto; }
+  #permProto .pp-role-description-field input { width:100%; min-width:0; height:32px; padding:0 10px; border:1px solid var(--pp-border); border-radius:3px; background:var(--pp-surface); color:var(--pp-text); outline:0; }
+  #permProto .pp-role-description-field input:focus { border-color:var(--pp-primary); }
   #permProto .pp-role-member-manage { min-width:0; display:flex; align-items:center; flex:1 1 620px; flex-wrap:wrap; gap:7px; }
   #permProto .pp-role-member-manage > b { color:var(--pp-muted); font-size:12px; font-weight:400; }
   #permProto .pp-role-member-count { color:var(--pp-muted); font-size:12px; }
@@ -1222,14 +1234,27 @@
   #permProto .pp-log-table { width:100%; min-width:690px; border-collapse:collapse; font-size:12px; }
   #permProto .pp-log-table th { height:40px; padding:0 12px; background:var(--pp-surface-soft); text-align:left; font-weight:500; white-space:nowrap; }
   #permProto .pp-log-table td { min-height:48px; padding:12px; border-top:1px solid var(--pp-border); vertical-align:top; line-height:1.6; }
-  #permProto .pp-log-table th:nth-child(1) { width:155px; }
-  #permProto .pp-log-table th:nth-child(2) { width:95px; }
+  #permProto .pp-log-table th:nth-child(1) { width:145px; }
+  #permProto .pp-log-table th:nth-child(2) { width:85px; }
   #permProto .pp-log-table th:nth-child(3) { width:110px; }
+  #permProto .pp-log-table th:nth-child(4) { width:110px; }
   #permProto .pp-log-kind { display:inline-flex; align-items:center; min-height:24px; padding:2px 7px; border:1px solid #bcdcff; border-radius:2px; background:#edf7ff; color:#1677d2; }
-  #permProto .pp-log-detail { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
-  #permProto .pp-log-change { display:inline-flex; align-items:center; min-height:24px; padding:2px 7px; border-radius:2px; }
+  #permProto .pp-log-kinds { display:grid; justify-items:start; gap:6px; }
+  #permProto .pp-log-detail { display:grid; gap:6px; }
+  #permProto .pp-log-section { display:grid; gap:6px; }
+  #permProto .pp-log-section + .pp-log-section { padding-top:8px; margin-top:2px; border-top:1px solid var(--pp-border); }
+  #permProto .pp-log-section-title { color:var(--pp-muted); font-weight:500; }
+  #permProto .pp-log-modification { display:grid; gap:3px; overflow-wrap:anywhere; }
+  #permProto .pp-log-modification-label { color:var(--pp-muted); }
+  #permProto .pp-log-group { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:8px; }
+  #permProto .pp-log-change { display:inline-flex; align-items:center; padding:1px 7px; border-radius:2px; line-height:20px; white-space:nowrap; }
   #permProto .pp-log-change.pp-log-added { background:var(--pp-green-soft); color:var(--pp-green); }
-  #permProto .pp-log-change.pp-log-removed { background:var(--pp-red-soft); color:var(--pp-red); text-decoration:line-through; }
+  #permProto .pp-log-change.pp-log-removed { background:var(--pp-red-soft); color:var(--pp-red); }
+  #permProto .pp-log-content { min-width:0; line-height:22px; overflow-wrap:anywhere; }
+  #permProto .pp-log-values { line-height:22px; max-height:44px; overflow:hidden; }
+  #permProto .pp-log-values.pp-expanded { max-height:none; }
+  #permProto .pp-log-toggle { padding:0; border:0; background:transparent; color:#1677d2; font-size:12px; cursor:pointer; }
+  #permProto .pp-log-toggle:hover { color:#095cb2; text-decoration:underline; }
   #permProto .pp-log-note { color:var(--pp-muted); }
   #permProto .pp-btn-danger { border-color:var(--pp-red); background:var(--pp-red); color:#fff; }
   #permProto .pp-confirm-body { display:flex; align-items:flex-start; gap:14px; padding:24px; }
@@ -5361,7 +5386,8 @@
       row.insertCell(5);
     }
     const role = row.dataset.role;
-    const description = row.dataset.description || roleDescriptions[role] || '--';
+    const savedDescription = state.roleDescriptionOverrides?.[row.dataset.auditId || role];
+    const description = row.hasAttribute('data-description') ? (row.dataset.description || '--') : (savedDescription === undefined ? (roleDescriptions[role] || '--') : (savedDescription || '--'));
     row.dataset.description = description === '--' ? '' : description;
     row.cells[2].className = 'pp-role-description-cell';
     row.cells[2].textContent = description;
@@ -5647,6 +5673,7 @@
     const detailStatus = readOnly ? '只读' : (state.selectedRoleStatus || '启用');
     $('#ppRoleTitle').readOnly = readOnly;
     $('#ppRoleTitle').setAttribute('aria-readonly', String(readOnly));
+    $('#ppRoleDescriptionField').hidden = readOnly;
     $('#ppDetailModeStatus').textContent = detailStatus;
     $('#ppRoleStatusToggle').disabled = readOnly;
     $('#ppRoleStatusToggle').classList.toggle('pp-stopped', detailStatus === '停用');
@@ -5716,6 +5743,7 @@
     $('#ppListView').hidden = true;
     $('#ppDetailView').hidden = false;
     $('#ppRoleTitle').value = state.selectedRole;
+    $('#ppRoleDescription').value = readOnly ? '' : ($$('tr[data-role]', $('#ppRoleBody')).find(row => row.dataset.role === state.selectedRole)?.dataset.description || '');
     $('#ppRoleTitle').style.width = readOnly ? Math.max(4, [...state.selectedRole].length + 1) + 'em' : '';
     renderFeeScopeConfig('receivable');
     renderFeeScopeConfig('payable');
@@ -5773,6 +5801,15 @@
     const roleRow = rows.find(row => row.dataset.role === previousRole);
     if (!roleRow) return false;
     const status = state.selectedRoleStatus === '停用' ? '停用' : '启用';
+    const previousStatus = roleRow.dataset.status || (roleRow.cells[7].textContent.includes('停用') ? '停用' : '启用');
+    const previousDescription = roleRow.dataset.description || '';
+    const description = $('#ppRoleDescription').value.trim();
+    const added = [];
+    const removed = [];
+    if (previousRole !== nextRole) { added.push(`角色名称：${nextRole}`); removed.push(`角色名称：${previousRole}`); }
+    if (previousDescription !== description) { added.push(`角色描述：${description || '无'}`); removed.push(`角色描述：${previousDescription || '无'}`); }
+    if (previousStatus !== status) { added.push(`状态：${status}`); removed.push(`状态：${previousStatus}`); }
+    if (added.length) logRoleChange(roleRow, '角色信息', added, removed, nextRole);
     if (previousRole !== nextRole) {
       roleRow.dataset.role = nextRole;
       $('strong', roleRow.cells[1]).textContent = nextRole;
@@ -5788,6 +5825,10 @@
       syncRoleMembers();
     }
     roleRow.dataset.status = status;
+    roleRow.dataset.description = description;
+    (state.roleDescriptionOverrides ||= {})[roleRow.dataset.auditId || previousRole] = description;
+    roleRow.cells[2].textContent = description || '--';
+    roleRow.cells[2].title = description;
     roleRow.cells[7].innerHTML = `<span class="${status === '启用' ? 'pp-enabled' : 'pp-disabled-status'}"><i></i>${status}</span>`;
     renderRoleDetailSidebar();
     return true;
@@ -5839,6 +5880,7 @@
   let activeRoleEditRow = null;
   let activeRoleEditMode = 'edit';
   let pendingDeleteRoleRow = null;
+  let pendingRemoveRoleMember = null;
   let modalReturnFocus = null;
   let currentRoleMembers = [];
   const defaultRoleMembers = [
@@ -5871,14 +5913,31 @@
   };
   const roleChangeLogs = {
     'B2B客服': [
-      { time:'2026-11-12 16:20', operator:'周管理员', type:'功能权限', added:['订单列表：费用查看','放货管理：审核'], removed:['客商核实：删除'] },
+      { time:'2026-11-12 16:20', operator:'周管理员', type:'功能权限', added:['订单列表：费用查看','订单列表：新增','订单列表：编辑','订单列表：导出','订单详情：查看','订单详情：费用提交','放货管理：审核','放货管理：查看','客商管理：查询','客商管理：详情'], removed:['客商核实：删除','订单列表：批量变更','放货管理：取消审核','订单详情：删除','订单列表：导入','客商管理：编辑'] },
       { time:'2026-10-30 10:12', operator:'李管理员', type:'数据行权限', added:['单据权限：当前用户数据权限'], removed:['单据权限：当前组织数据权限'] },
       { time:'2026-09-18 14:36', operator:'系统管理员', type:'字段列权限', added:['订单列表：客户名称','订单列表：订舱号'], removed:[] }
     ],
     '海外操作经理': [
       { time:'2026-11-08 09:30', operator:'周管理员', type:'功能权限', added:['放舱管理：批量审核'], removed:['放舱管理：删除'] },
-      { time:'2026-10-22 15:14', operator:'李管理员', type:'角色信息', added:['机构级别：部门'], removed:['机构级别：子公司'] }
+      { time:'2026-11-02 11:30', operator:'李管理员', type:'角色信息', added:['角色名称：海外操作经理','角色描述：负责海外操作团队管理与业务审批','状态：启用'], removed:['角色名称：海外操作主管','角色描述：负责海外操作业务','状态：停用'] },
+      { time:'2026-10-22 15:14', operator:'李管理员', changes:[
+        { type:'功能权限', added:['订单列表：查看','放货管理：审核'], removed:['订单列表：删除'] },
+        { type:'数据行权限', added:['单据权限：当前组织及下级数据权限'], removed:['单据权限：当前用户数据权限'] }
+      ] }
     ]
+  };
+  const roleAuditLogs = Array.isArray(state.roleAuditLogs) ? state.roleAuditLogs : [];
+  const sampleRoleLifecycleLogs = [
+    { subject:'海运订舱专员（示例）', time:'2026-11-10 15:20', operator:'周管理员', type:'新增角色', added:['角色名称：海运订舱专员','角色描述：负责海运订舱业务','状态：启用'], removed:[] },
+    { subject:'临时客服（已删除示例）', time:'2026-11-03 10:15', operator:'李管理员', type:'删除角色', added:[], removed:['角色名称：临时客服','角色描述：临时客服业务','状态：停用'] }
+  ];
+  state.roleAuditLogs = roleAuditLogs;
+  $$('tr[data-role]', $('#ppRoleBody')).forEach(row => { row.dataset.auditId ||= row.dataset.role; });
+  const logRoleChange = (row, type, added, removed, subject = row.dataset.role) => {
+    const now = new Date();
+    const pad = value => String(value).padStart(2, '0');
+    const time = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    roleAuditLogs.unshift({ roleId:row.dataset.auditId, subject, time, operator:'当前用户', type, added, removed });
   };
   const fallbackUserLogs = roles => [
     { time:'2026-11-06 10:30', operator:'周管理员', type:'角色调整', added:roles.length ? roles : ['未分配角色'], removed:[] },
@@ -5895,27 +5954,82 @@
       const row = document.createElement('tr');
       const time = document.createElement('td');
       const operator = document.createElement('td');
+      const subject = document.createElement('td');
       const type = document.createElement('td');
       const detail = document.createElement('td');
       time.textContent = record.time;
       operator.textContent = record.operator;
-      const kind = document.createElement('span');
-      kind.className = 'pp-log-kind';
-      kind.textContent = record.type;
-      type.appendChild(kind);
+      subject.textContent = record.subject || '—';
+      const sections = record.changes || [record];
+      const kinds = document.createElement('div');
+      kinds.className = 'pp-log-kinds';
+      sections.forEach(section => {
+        const kind = document.createElement('span');
+        kind.className = 'pp-log-kind';
+        kind.textContent = section.type;
+        kinds.appendChild(kind);
+      });
+      type.appendChild(kinds);
       const changes = document.createElement('div');
       changes.className = 'pp-log-detail';
-      (record.added || []).forEach(value => {
+      const appendGroup = (container, values, label, className) => {
+        if (!values?.length) return;
+        const group = document.createElement('div');
+        group.className = 'pp-log-group';
         const tag = document.createElement('span');
-        tag.className = 'pp-log-change pp-log-added';
-        tag.textContent = `新增：${value}`;
-        changes.appendChild(tag);
-      });
-      (record.removed || []).forEach(value => {
-        const tag = document.createElement('span');
-        tag.className = 'pp-log-change pp-log-removed';
-        tag.textContent = `移除：${value}`;
-        changes.appendChild(tag);
+        tag.className = `pp-log-change ${className}`;
+        tag.textContent = `${label} ${values.length}`;
+        const content = document.createElement('div');
+        content.className = 'pp-log-content';
+        const text = document.createElement('div');
+        text.className = 'pp-log-values';
+        text.textContent = values.join('、');
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'pp-log-toggle';
+        toggle.textContent = '展开';
+        toggle.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.addEventListener('click', () => {
+          const expanded = text.classList.toggle('pp-expanded');
+          toggle.textContent = expanded ? '收起' : '展开';
+          toggle.setAttribute('aria-expanded', String(expanded));
+        });
+        content.append(text, toggle);
+        group.append(tag, content);
+        container.appendChild(group);
+      };
+      sections.forEach(section => {
+        const container = document.createElement('div');
+        container.className = 'pp-log-section';
+        if (sections.length > 1) {
+          const heading = document.createElement('div');
+          heading.className = 'pp-log-section-title';
+          heading.textContent = section.type;
+          container.appendChild(heading);
+        }
+        if (section.type === '角色信息') {
+          const parseField = value => {
+            const separator = value.indexOf('：');
+            return separator < 0 ? [value, ''] : [value.slice(0, separator), value.slice(separator + 1)];
+          };
+          const before = new Map((section.removed || []).map(parseField));
+          const after = new Map((section.added || []).map(parseField));
+          [...new Set([...before.keys(), ...after.keys()])].forEach(field => {
+            const line = document.createElement('div');
+            line.className = 'pp-log-modification';
+            const title = document.createElement('strong');
+            title.textContent = field;
+            const values = document.createElement('div');
+            values.textContent = `${before.get(field) || '无'} → ${after.get(field) || '无'}`;
+            line.append(title, values);
+            container.appendChild(line);
+          });
+        } else {
+          appendGroup(container, section.added, '新增', 'pp-log-added');
+          appendGroup(container, section.removed, '删除', 'pp-log-removed');
+        }
+        changes.appendChild(container);
       });
       if (record.note) {
         const note = document.createElement('span');
@@ -5924,36 +6038,42 @@
         changes.appendChild(note);
       }
       detail.appendChild(changes);
-      row.append(time, operator, type, detail);
+      row.append(time, operator, subject, type, detail);
       body.appendChild(row);
+    });
+  };
+  const updateLogOverflow = () => {
+    $$('.pp-log-values', $('#ppChangeLogBody')).forEach(values => {
+      const toggle = values.nextElementSibling;
+      toggle.hidden = !values.classList.contains('pp-expanded') && values.scrollHeight <= values.clientHeight + 1;
     });
   };
   const openChangeLog = (row, kind, opener) => {
     const isUser = kind === 'user';
     const subject = isUser ? row.dataset.user : row.dataset.role;
     const roles = isUser ? $$('.pp-role-tag', row).map(tag => tag.textContent.trim()) : [];
-    const records = isUser ? (userRoleChangeLogs[subject] || fallbackUserLogs(roles)) : (roleChangeLogs[subject] || fallbackRoleLogs(subject));
-    $('#ppChangeLogTitle').textContent = `${subject} · ${isUser ? '员工角色变更日志' : '角色变更日志'}`;
-    $('#ppChangeLogSubtitle').textContent = isUser ? '查看当前员工角色的历史变更记录' : '查看当前角色的信息及权限变更记录';
-    const changedRoles = new Set(records.flatMap(record => [...(record.added || []), ...(record.removed || [])]));
-    $('#ppChangeLogSummary').innerHTML = `<span>共 <strong>${records.length}</strong> 条记录</span><span>${isUser ? '涉及角色' : '涉及配置'} <strong>${changedRoles.size}</strong> 项</span><span>最近更新 <strong>${records[0].time}</strong></span>`;
+    const roleId = row.dataset.auditId || subject;
+    const records = isUser
+      ? (userRoleChangeLogs[subject] || fallbackUserLogs(roles)).map(record => ({ ...record, subject }))
+      : [...roleAuditLogs.filter(record => record.roleId === roleId), ...(roleChangeLogs[roleId] || []).map(record => ({ ...record, subject:roleId }))].sort((a, b) => b.time.localeCompare(a.time));
+    $('#ppChangeLogSubjectHeading').textContent = isUser ? '员工' : '角色';
     renderChangeLogRows(records);
     openModal('ppChangeLogModal', opener);
+    requestAnimationFrame(updateLogOverflow);
   };
   const openListChangeLog = (kind, opener) => {
     const isUser = kind === 'user';
     const source = isUser ? userRoleChangeLogs : roleChangeLogs;
-    const records = Object.entries(source).flatMap(([subject, items]) => items.map(record => ({
+    const records = [...(isUser ? [] : [...roleAuditLogs, ...sampleRoleLifecycleLogs]), ...Object.entries(source).flatMap(([subject, items]) => items.map(record => ({
       ...record,
-      subject,
-      note:record.note ? `${subject}：${record.note}` : subject
-    }))).sort((a, b) => b.time.localeCompare(a.time));
-    $('#ppChangeLogTitle').textContent = isUser ? '员工变更日志' : '角色变更日志';
-    $('#ppChangeLogSubtitle').textContent = isUser ? '查看员工角色的历史变更记录' : '查看角色信息及权限的历史变更记录';
-    $('#ppChangeLogSummary').innerHTML = `<span>共 <strong>${records.length}</strong> 条记录</span><span>涉及${isUser ? '员工' : '角色'} <strong>${new Set(records.map(record => record.subject)).size}</strong> 个</span><span>最近更新 <strong>${records[0]?.time || '-'}</strong></span>`;
+      subject
+    })))].sort((a, b) => b.time.localeCompare(a.time));
+    $('#ppChangeLogSubjectHeading').textContent = isUser ? '员工' : '角色';
     renderChangeLogRows(records);
     openModal('ppChangeLogModal', opener);
+    requestAnimationFrame(updateLogOverflow);
   };
+  window.addEventListener('resize', () => { if (!$('#ppChangeLogModal').hidden) updateLogOverflow(); });
   const organizationTree = [
     { id:'group', name:'宁波网优达集团有限公司', code:'0001', children:[
       { id:'wyd-nb', name:'无忧达（宁波）物流科技有限公司', code:'0002', children:[
@@ -6148,12 +6268,22 @@
       const member = roleMembers.find(item => item.login === button.dataset.roleDetailMemberRemove);
       const role = button.dataset.roleDetailMemberRole;
       if (!member || !member.roles.includes(role)) return;
-      member.roles = member.roles.filter(item => item !== role);
-      syncRoleMembers();
-      showToast(`已从${role}移除${member.name}`);
+      pendingRemoveRoleMember = { login:member.login, role };
+      $('#ppRemoveRoleMemberMessage').textContent = `确认将“${member.name}”从角色“${role}”中移除吗？`;
+      openModal('ppRemoveRoleMemberModal', button);
     }));
     if (window.lucide) window.lucide.createIcons({ attrs:{ width:16, height:16 } });
   };
+  $('#ppConfirmRemoveRoleMember').addEventListener('click', () => {
+    const pending = pendingRemoveRoleMember;
+    const member = pending && roleMembers.find(item => item.login === pending.login);
+    closeModal('ppRemoveRoleMemberModal');
+    pendingRemoveRoleMember = null;
+    if (!member || !member.roles.includes(pending.role)) return;
+    member.roles = member.roles.filter(role => role !== pending.role);
+    syncRoleMembers();
+    showToast(`已从${pending.role}移除${member.name}`);
+  });
   const roleMemberPickerDraft = new Set();
   $('#ppRoleDetailSearch').addEventListener('input', renderRoleDetailSidebar);
   $('#ppRoleDetailSearch').addEventListener('search', renderRoleDetailSidebar);
@@ -6347,6 +6477,8 @@
     const targetRow = isNew || isCopy ? sourceRow.cloneNode(true) : sourceRow;
     const status = $('input[name="ppEditRoleStatus"]:checked').value;
     const description = $('#ppEditRoleDescription').value.trim();
+    const previousDescription = sourceRow.dataset.description || '';
+    const previousStatus = sourceRow.dataset.status || (sourceRow.cells[7].textContent.includes('停用') ? '停用' : '启用');
     const documentPermission = $('#ppEditDocumentPermission').value;
     const receivablePermission = $('#ppEditReceivablePermission').value;
     const payablePermission = $('#ppEditPayablePermission').value;
@@ -6356,8 +6488,20 @@
       $('#ppEditDocumentPermission').focus();
       return;
     }
+    if (isNew || isCopy) {
+      targetRow.dataset.auditId = `role-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+      logRoleChange(targetRow, '新增角色', [`角色名称：${roleName}`, `角色描述：${description || '无'}`, `状态：${status}`], [], roleName);
+    } else {
+      const added = [];
+      const removed = [];
+      if (previousRoleName !== roleName) { added.push(`角色名称：${roleName}`); removed.push(`角色名称：${previousRoleName}`); }
+      if (previousDescription !== description) { added.push(`角色描述：${description || '无'}`); removed.push(`角色描述：${previousDescription || '无'}`); }
+      if (previousStatus !== status) { added.push(`状态：${status}`); removed.push(`状态：${previousStatus}`); }
+      if (added.length) logRoleChange(targetRow, '角色信息', added, removed, roleName);
+    }
     targetRow.dataset.role = roleName;
     targetRow.dataset.description = description;
+    (state.roleDescriptionOverrides ||= {})[targetRow.dataset.auditId || roleName] = description;
     targetRow.dataset.org = $('#ppEditOrgLevel').value;
     targetRow.dataset.status = status;
     $('strong', targetRow.cells[1]).textContent = roleName;
@@ -6449,10 +6593,12 @@
       return;
     }
     const roleName = pendingDeleteRoleRow.dataset.role;
+    logRoleChange(pendingDeleteRoleRow, '删除角色', [], [`角色名称：${roleName}`, `角色描述：${pendingDeleteRoleRow.dataset.description || '无'}`, `状态：${pendingDeleteRoleRow.dataset.status || (pendingDeleteRoleRow.cells[7].textContent.includes('停用') ? '停用' : '启用')}`]);
     pendingDeleteRoleRow.remove();
     pendingDeleteRoleRow = null;
     $('#ppRoleEmpty').hidden = $$('tr[data-role]:not([hidden])', $('#ppRoleBody')).length > 0;
     closeModal('ppDeleteRoleModal');
+    persist();
     showToast(`角色“${roleName}”已删除`);
   });
 
